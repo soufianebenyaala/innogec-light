@@ -20,9 +20,18 @@ Pour déployer, copier `index.html`, `css/`, `js/` et `assets/` sur un serveur w
 | `index.html` | Structure et textes |
 | `css/styles.css` | Styles, couleurs en variables en tête de fichier |
 | `js/config.js` | Plans, limites, prix, valeurs du simulateur, options du formulaire |
+| `js/hero.js` | Scène animée du hero : la lampe et la foule de participants |
+| `js/motion.js` | Animations liées au défilement et au survol |
 | `js/preview.js` | Aperçu illustratif d'une instance (données fictives) |
 | `js/main.js` | Navigation, simulateur, formulaire et validation |
-| `assets/fonts/` | Montserrat et Open Sans, licence OFL |
+| `assets/logo.svg`, `assets/logo-inverse.svg` | Logo sur fond clair et sur fond foncé |
+| `assets/fonts/` | Familjen Grotesk et Atkinson Hyperlegible Next, licence OFL |
+
+## Identité visuelle
+
+Innogec Light a sa propre identité, volontairement distincte de celle d'Innogec et d'Innosoft. L'idée vient du mot « light » : une lampe qui éclaire les participants d'un essai. Le logo reprend la lampe et son faisceau. Le prune représente l'ombre, le jaune la lumière, et tout ce qui est actif ou choisi s'éclaire.
+
+Les animations s'arrêtent si le système demande de réduire les mouvements, et celle du hero a son bouton d'arrêt.
 
 ### Renseigner les prix
 
@@ -61,5 +70,5 @@ L'enregistrement vidéo de référence n'a pas de piste audio et ne montre aucun
 - Taille maximale du logo : 2 Mo.
 - Textes comparant Innogec Light et Innogec (section « L'essentiel d'Innogec »).
 - Nom de domaine des instances, pour compléter le champ « Sous-domaine souhaité ».
-- Pages « Mentions légales » et « Données personnelles », dont les liens restent à créer.
-- Logo officiel : le nom est composé en texte, comme dans le prototype.
+- Nouveau logo et nouvelle identité visuelle.
+- Page « Mentions légales », à créer. Le lien « Données personnelles » mène à la page du site Innosoft.

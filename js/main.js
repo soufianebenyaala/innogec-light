@@ -39,7 +39,7 @@
 
   function describeLimits(plan) {
     if (plan.limits.trials !== null) {
-      return [`Jusqu'à ${plural(plan.limits.trials, 'essai')}`, `Jusqu'à ${plural(plan.limits.users, 'utilisateur')}`];
+      return [`Jusqu’à ${plural(plan.limits.trials, 'essai')}`, `Jusqu’à ${plural(plan.limits.users, 'utilisateur')}`];
     }
     const previous = plans[plans.indexOf(plan) - 1];
     return [`Au-delà de ${plural(previous.limits.trials, 'essai')} ou ${plural(previous.limits.users, 'utilisateur')}`];
@@ -65,16 +65,37 @@
     return node;
   }
 
+  function replayAnimation(node, className) {
+    node.classList.remove(className);
+    void node.offsetWidth; // Force le navigateur à repartir du début.
+    node.classList.add(className);
+  }
+
   function createList(className, items) {
     const list = createElement('ul', { className });
     items.forEach((text) => list.append(createElement('li', { text })));
     return list;
   }
 
+  /* Plus le plan est grand, plus la lampe éclaire de personnes. */
+  const lampSpread = (plan) => `${12 + (plans.indexOf(plan) / (plans.length - 1)) * 38}%`;
+
+  function createPlanLamp(plan) {
+    const lamp = createElement('div', { className: 'lamp', attributes: { 'aria-hidden': 'true' } });
+    lamp.style.setProperty('--spread', lampSpread(plan));
+    const size = plans.length * 2 - 1;
+    const reach = plans.indexOf(plan);
+    for (let index = 0; index < size; index += 1) {
+      const isLit = Math.abs(index - (size - 1) / 2) <= reach;
+      lamp.append(createElement('span', { className: `person${isLit ? ' is-lit' : ''}` }));
+    }
+    return lamp;
+  }
+
   function createPlanCard(plan) {
     const card = createElement('article', {
       className: `plan${plan.highlighted ? ' plan--highlighted' : ''}`,
-      attributes: { 'data-plan': plan.id },
+      attributes: { 'data-plan': plan.id, 'data-spotlight': '' },
     });
 
     const head = createElement('div', { className: 'plan__head' });
@@ -96,6 +117,7 @@
     cta.addEventListener('click', () => choosePlan(plan));
 
     card.append(
+      createPlanLamp(plan),
       head,
       createList('plan__limits', describeLimits(plan)),
       price,
@@ -108,7 +130,7 @@
   }
 
   function choosePlan(plan) {
-    // Les volumes déjà simulés sont conservés s'ils correspondent à ce plan.
+    // Les volumes déjà simulés sont conservés s’ils correspondent à ce plan.
     const matchesSimulation = state.hasChosen && recommendPlan(state.trials, state.users) === plan;
     if (!matchesSimulation) Object.assign(state, plan.preset);
     state.hasChosen = true;
@@ -139,8 +161,34 @@
       });
   }
 
+  /* Une silhouette ou un dossier par unité, jusqu’au maximum du curseur. */
+  const crowds = {};
+
+  function createCrowd(name) {
+    const marks = Array.from({ length: simulator.sliderMax }, () => createElement('span'));
+    byId(`${name}-crowd`).append(...marks);
+    crowds[name] = { marks, lit: 0 };
+  }
+
+  function renderCrowd(name) {
+    const crowd = crowds[name];
+    const target = Math.min(state[name], crowd.marks.length);
+    const start = Math.min(crowd.lit, target);
+    const end = Math.max(crowd.lit, target);
+    const step = Math.min(6, 500 / Math.max(end - start, 1));
+    for (let index = start; index < end; index += 1) {
+      const order = target > crowd.lit ? index - start : end - 1 - index;
+      crowd.marks[index].style.transitionDelay = `${Math.round(order * step)}ms`;
+      crowd.marks[index].classList.toggle('is-lit', index < target);
+    }
+    crowd.lit = target;
+    const overflow = state[name] - crowd.marks.length;
+    byId(`${name}-overflow`).textContent = overflow > 0 ? `+ ${overflow}` : '';
+  }
+
   function initSimulator() {
     VOLUMES.forEach((name) => {
+      createCrowd(name);
       const range = byId(`${name}-range`);
       const number = byId(`${name}-number`);
       Object.assign(range, { min: simulator.min, max: simulator.sliderMax });
@@ -166,6 +214,7 @@
       range.style.setProperty('--fill', `${ratio * 100}%`);
       // Ne pas réécrire le champ pendant la frappe (ex. saisie provisoire hors limites).
       if (document.activeElement !== number) number.value = state[name];
+      renderCrowd(name);
     });
   }
 
@@ -174,7 +223,12 @@
     const plan = recommendPlan(state.trials, state.users);
     renderVolumeInputs();
 
-    byId('result-plan').textContent = plan.name;
+    const resultPlan = byId('result-plan');
+    if (resultPlan.textContent !== plan.name) {
+      resultPlan.textContent = plan.name;
+      replayAnimation(resultPlan, 'is-new');
+    }
+    byId('result').style.setProperty('--spread', lampSpread(plan));
     byId('result-volumes').textContent = volumesText();
     byId('result-price').textContent = formatPrice(plan);
     byId('result-price-note').textContent = isPricePending(plan) ? pricing.placeholderNote : '';
@@ -206,6 +260,7 @@
     byId('request-hint').textContent = config.requestTypes[type].hint;
     byId('submit-button').textContent = config.requestTypes[type].submitLabel;
     byId('form-status').textContent = '';
+    renderProgress();
     showForm();
   }
 
@@ -300,7 +355,7 @@
     if (!readable) {
       URL.revokeObjectURL(url);
       clearLogo();
-      setFieldError(input, "Ce fichier n'est pas une image lisible. Essayez un PNG, un JPG ou un SVG.");
+      setFieldError(input, "Ce fichier n’est pas une image lisible. Essayez un PNG, un JPG ou un SVG.");
       return;
     }
 
@@ -321,7 +376,7 @@
       .replace(/[^a-z0-9]+/g, '-').slice(0, 63).replace(/^-+|-+$/g, '');
   }
 
-  /* Propose un sous-domaine d'après le nom, tant que le visiteur ne l'a pas saisi lui-même. */
+  /* Propose un sous-domaine d’après le nom, tant que le visiteur ne l’a pas saisi lui-même. */
   function initSubdomainSuggestion() {
     const { instanceName, subdomain } = form.elements;
     let suggestion = '';
@@ -355,7 +410,7 @@
       return /^\+?[\d\s().-]+$/.test(value) && digits >= 8 && digits <= 15
         ? '' : 'Saisissez 8 à 15 chiffres, par exemple +33 1 23 45 67 89.';
     },
-    instanceName: required("Donnez un nom à l'instance."),
+    instanceName: required("Donnez un nom à l’instance."),
     subdomain(value) {
       if (!value) return 'Indiquez le sous-domaine souhaité.';
       if (value.length > 63) return 'Le sous-domaine est limité à 63 caractères.';
@@ -365,7 +420,7 @@
     },
     startDate(value, field) {
       if (field.validity.badInput) return 'Cette date est incomplète.';
-      return value && value < todayIso() ? "Choisissez une date à partir d'aujourd'hui." : '';
+      return value && value < todayIso() ? "Choisissez une date à partir d’aujourd’hui." : '';
     },
     consent: (value, field) => (field.checked ? '' : 'Votre accord est nécessaire pour traiter la demande.'),
   };
@@ -387,6 +442,19 @@
       .map((name) => form.elements[name])
       .filter((field) => !field.matches(':disabled'))
       .filter((field) => !validateField(field));
+  }
+
+  /* Une silhouette s’éclaire pour chaque champ obligatoire correctement rempli. */
+  function renderProgress() {
+    const fields = [...form.querySelectorAll('[required]')].filter((field) => !field.matches(':disabled'));
+    const done = fields.map((field) => !VALIDATORS[field.name](field.value.trim(), field));
+    const count = done.filter(Boolean).length;
+    const people = byId('progress-people');
+    if (people.children.length !== fields.length) {
+      people.replaceChildren(...fields.map(() => createElement('span', { className: 'person' })));
+    }
+    [...people.children].forEach((person, index) => person.classList.toggle('is-lit', done[index]));
+    byId('progress-text').textContent = `${count} champ${count > 1 ? 's' : ''} obligatoire${count > 1 ? 's' : ''} sur ${fields.length}`;
   }
 
   function clearErrors() {
@@ -475,7 +543,7 @@
       return;
     }
     byId('form-status').textContent = '';
-    // Démonstration : c'est ici que se branchera l'envoi réel de la demande.
+    // Démonstration : c’est ici que se branchera l’envoi réel de la demande.
     showSuccess();
   }
 
@@ -488,7 +556,7 @@
     byId('request-title').focus({ preventScroll: true });
   }
 
-  /* Sur petit écran, l'aperçu suit la section Affichage au lieu de rester sur le côté. */
+  /* Sur petit écran, l’aperçu suit la section Affichage au lieu de rester sur le côté. */
   function initPreviewPlacement() {
     const compact = window.matchMedia('(max-width: 1023px)');
     const place = () => {
@@ -510,7 +578,10 @@
     form.querySelectorAll('[name="requestType"]').forEach((radio) => {
       radio.addEventListener('change', () => setRequestType(radio.value));
     });
-    form.addEventListener('input', renderFormPreview);
+    form.addEventListener('input', () => {
+      renderFormPreview();
+      renderProgress();
+    });
     form.addEventListener('submit', handleSubmit);
     form.elements.logo.addEventListener('change', handleLogoChange);
     byId('logo-remove').addEventListener('click', () => {
@@ -528,6 +599,60 @@
     initValidation();
     initPreviewPlacement();
     renderFormPreview();
+  }
+
+  /* ---------- Démonstration du vocabulaire ---------- */
+
+  const demo = { color: config.demo.colors[0].value };
+
+  function createChoice(name, value, label, checked) {
+    const choice = createElement('label', { className: 'choice' });
+    const input = createElement('input', { attributes: { type: 'radio', name: `demo-${name}`, value } });
+    input.checked = checked;
+    input.addEventListener('change', () => {
+      demo[name] = value;
+      renderDemo();
+    });
+    choice.append(input, createElement('span', { text: label }));
+    return choice;
+  }
+
+  function createChoiceGroup(legend, choices) {
+    const group = createElement('fieldset', { className: 'choices' });
+    group.append(createElement('legend', { text: legend }), ...choices);
+    return group;
+  }
+
+  function renderDemo() {
+    InstancePreview.render(byId('demo-preview'), {
+      ...demo, name: 'CHU Exemple', language: 'fr', visitAlerts: true, dateFormat: config.form.dateFormats[0],
+    });
+  }
+
+  /* Reporte les choix de la démonstration dans le formulaire de demande d’achat. */
+  function applyDemoToForm() {
+    config.demo.words.forEach(({ field, options }) => {
+      form.elements[field].value = demo[field] === options[0] ? '' : demo[field];
+    });
+    form.elements.color.value = demo.color;
+    setRequestType('purchase');
+    renderFormPreview();
+  }
+
+  function initDemo() {
+    const groups = config.demo.words.map(({ field, legend, options }) => {
+      [demo[field]] = options;
+      return createChoiceGroup(legend, options.map((option, index) => createChoice(field, option, option, index === 0)));
+    });
+    const swatches = config.demo.colors.map(({ value, label }, index) => {
+      const choice = createChoice('color', value, label, index === 0);
+      choice.classList.add('choice--color');
+      choice.style.setProperty('--swatch', value);
+      return choice;
+    });
+    byId('demo-choices').append(...groups, createChoiceGroup('Votre couleur', swatches));
+    byId('demo-apply').addEventListener('click', applyDemoToForm);
+    renderDemo();
   }
 
   /* ---------- Navigation ---------- */
@@ -571,20 +696,11 @@
 
   /* ---------- Démarrage ---------- */
 
-  InstancePreview.render(byId('hero-preview'), {
-    name: 'CHU Exemple',
-    language: 'fr',
-    trialLabel: 'Étude',
-    patientLabel: 'Participant',
-    visitLabel: 'Consultation',
-    visitAlerts: true,
-    color: config.form.defaultColor,
-    dateFormat: 'JJ/MM/AAAA',
-  });
   byId('plan-list').append(...plans.map(createPlanCard));
   initNavigation();
   initSimulator();
   initForm();
+  initDemo();
   setRequestType(state.requestType);
   renderOffer();
 })();

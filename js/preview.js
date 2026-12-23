@@ -1,12 +1,12 @@
 /*
- * Aperçu illustratif d'une instance, utilisé dans le hero et dans le formulaire.
+ * Aperçu illustratif d’une instance, utilisé dans la démonstration et dans le formulaire.
  * Les données affichées sont fictives.
  */
 const InstancePreview = (() => {
   const TEXTS = {
     fr: {
       trial: 'Essai', patient: 'Patient', visit: 'Visite',
-      included: 'inclus', criteria: "Critères d'inclusion", preBilling: 'Préfacturation',
+      included: 'inclus', criteria: "Critères d’inclusion", preBilling: 'Préfacturation',
       alert: 'dans 3 jours', defaultName: 'Votre instance',
     },
     en: {
@@ -49,7 +49,7 @@ const InstancePreview = (() => {
       return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
     });
     const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-    return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.0653 ? '#FFFFFF' : '#0B2545';
+    return 1.05 / (luminance + 0.05) >= (luminance + 0.05) / 0.0605 ? '#FFFFFF' : '#2B0D28';
   }
 
   function buildBar(settings, texts) {
@@ -64,9 +64,17 @@ const InstancePreview = (() => {
     return bar;
   }
 
-  function buildTabs(settings, labels, texts) {
+  /* Libellés du rendu précédent, pour n’animer que les mots qui changent. */
+  const previousLabels = new WeakMap();
+
+  function buildTabs(settings, labels, texts, previous) {
     const tabs = el('div', 'instance__tabs');
-    tabs.append(el('span', 'is-current', labels.trial), el('span', '', labels.patient), el('span', '', labels.visit));
+    ['trial', 'patient', 'visit'].forEach((key) => {
+      const tab = el('span', '', labels[key]);
+      tab.classList.toggle('is-current', key === 'trial');
+      tab.classList.toggle('is-new', Boolean(previous) && previous[key] !== labels[key]);
+      tabs.append(tab);
+    });
     if (settings.preBilling) tabs.append(el('span', '', texts.preBilling));
     return tabs;
   }
@@ -108,7 +116,8 @@ const InstancePreview = (() => {
 
     container.style.setProperty('--instance-color', settings.color);
     container.style.setProperty('--instance-on-color', readableTextColor(settings.color));
-    container.replaceChildren(buildBar(settings, texts), buildTabs(settings, labels, texts), body);
+    container.replaceChildren(buildBar(settings, texts), buildTabs(settings, labels, texts, previousLabels.get(container)), body);
+    previousLabels.set(container, labels);
   }
 
   return { render, formatDate };
