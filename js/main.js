@@ -3,7 +3,7 @@
 
   const config = INNOGEC_CONFIG;
   const { plans, pricing, simulator } = config;
-  const byId = (id) => document.getElementById(id);
+  const { byId, createElement, fillSummary, setFieldError } = Dom;
 
   /* Source unique de vérité : le plan est toujours déduit des volumes. */
   const state = {
@@ -56,14 +56,6 @@
   }
 
   /* ---------- Cartes des plans ---------- */
-
-  function createElement(tag, { className, text, attributes = {} } = {}) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined) node.textContent = text;
-    Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
-    return node;
-  }
 
   function replayAnimation(node, className) {
     node.classList.remove(className);
@@ -241,6 +233,7 @@
       card.classList.toggle('is-selected', state.hasChosen && card.dataset.plan === plan.id);
     });
     renderBehaviorNotes(plan);
+    renderCheckout();
   }
 
   /* ---------- Formulaire : type de demande et options ---------- */
@@ -258,10 +251,18 @@
     });
     byId('request-layout').classList.toggle('is-contact', !isPurchase);
     byId('request-hint').textContent = config.requestTypes[type].hint;
-    byId('submit-button').textContent = config.requestTypes[type].submitLabel;
     byId('form-status').textContent = '';
     renderProgress();
     showForm();
+  }
+
+  /* Une demande d’achat passe par le paiement, sauf si le plan est sur devis. */
+  const needsPayment = () => state.requestType === 'purchase' && !recommendPlan(state.trials, state.users).onQuote;
+
+  function renderCheckout() {
+    const type = config.requestTypes[state.requestType];
+    byId('submit-button').textContent = needsPayment() ? type.checkoutLabel : type.submitLabel;
+    if (!byId('request-layout').hidden) byId('checkout-steps').hidden = !needsPayment();
   }
 
   function fillSelect(id, options) {
@@ -425,12 +426,6 @@
     consent: (value, field) => (field.checked ? '' : 'Votre accord est nécessaire pour traiter la demande.'),
   };
 
-  function setFieldError(field, message) {
-    byId(`${field.id}-error`).textContent = message;
-    if (message) field.setAttribute('aria-invalid', 'true');
-    else field.removeAttribute('aria-invalid');
-  }
-
   function validateField(field) {
     const message = VALIDATORS[field.name](field.value.trim(), field);
     setFieldError(field, message);
@@ -483,6 +478,25 @@
 
   const selectedLabel = (name) => form.elements[name].selectedOptions[0].textContent;
 
+  function describeInstance() {
+    const wording = [['Essai', 'trialLabel'], ['Patient', 'patientLabel'], ['Visite', 'visitLabel']]
+      .filter(([, name]) => textValue(name))
+      .map(([original, name]) => `${original} → ${textValue(name)}`);
+    const behaviors = config.form.behaviors.filter(({ id }) => isChecked(id)).map(({ label }) => label);
+    return [
+      ['Instance', textValue('instanceName')],
+      ['Sous-domaine', textValue('subdomain')],
+      ['Type de structure', selectedLabel('structureType')],
+      ['Langue', selectedLabel('language')],
+      ['Mise en service', textValue('startDate') && formatIsoDate(textValue('startDate'))],
+      ['Wording', wording.join(', ')],
+      ['Comportement', behaviors.join(', ')],
+      ['Couleur principale', textValue('color').toUpperCase()],
+      ['Logo', state.logoName],
+      ['Format de date', textValue('dateFormat')],
+    ].filter(([, value]) => value);
+  }
+
   function collectSummary() {
     const plan = recommendPlan(state.trials, state.users);
     const rows = [
@@ -494,35 +508,17 @@
       ['Téléphone', textValue('phone')],
     ];
     if (state.requestType === 'purchase') {
-      const wording = [['Essai', 'trialLabel'], ['Patient', 'patientLabel'], ['Visite', 'visitLabel']]
-        .filter(([, name]) => textValue(name))
-        .map(([original, name]) => `${original} → ${textValue(name)}`);
-      const behaviors = config.form.behaviors.filter(({ id }) => isChecked(id)).map(({ label }) => label);
-      rows.push(
-        ['Instance', textValue('instanceName')],
-        ['Sous-domaine', textValue('subdomain')],
-        ['Type de structure', selectedLabel('structureType')],
-        ['Langue', selectedLabel('language')],
-        ['Mise en service', textValue('startDate') && formatIsoDate(textValue('startDate'))],
-        ['Wording', wording.join(', ')],
-        ['Comportement', behaviors.join(', ')],
-        ['Couleur principale', textValue('color').toUpperCase()],
-        ['Logo', state.logoName],
-        ['Format de date', textValue('dateFormat')],
-      );
+      rows.push(...describeInstance());
     }
     rows.push(['Message', textValue('message')]);
     return rows.filter(([, value]) => value);
   }
 
   function showSuccess() {
-    byId('summary-list').replaceChildren(...collectSummary().map(([term, value]) => {
-      const row = createElement('div');
-      row.append(createElement('dt', { text: term }), createElement('dd', { text: value }));
-      return row;
-    }));
+    fillSummary(byId('summary-list'), collectSummary());
     byId('request-layout').hidden = true;
     byId('request-success').hidden = false;
+    byId('checkout-steps').hidden = true;
     byId('success-title').focus({ preventScroll: true });
     byId('demande').scrollIntoView();
   }
@@ -530,6 +526,27 @@
   function showForm() {
     byId('request-layout').hidden = false;
     byId('request-success').hidden = true;
+    PaymentFlow.hide();
+    renderCheckout();
+  }
+
+  function startPayment() {
+    const plan = recommendPlan(state.trials, state.users);
+    try {
+      PaymentFlow.start({
+        customer: Object.fromEntries(['fullName', 'organization', 'email', 'phone', 'message'].map((name) => [name, textValue(name)])),
+        subscription: { planId: plan.id, planName: plan.name, trials: state.trials, users: state.users, priceLabel: formatPrice(plan) },
+        instance: describeInstance(),
+      });
+    } catch {
+      byId('form-status').textContent = 'La demande n’a pas pu être enregistrée dans ce navigateur. Vérifiez que le stockage local est autorisé.';
+    }
+  }
+
+  function returnToForm() {
+    showForm();
+    byId('demande').scrollIntoView();
+    byId('request-title').focus({ preventScroll: true });
   }
 
   function handleSubmit(event) {
@@ -543,6 +560,10 @@
       return;
     }
     byId('form-status').textContent = '';
+    if (needsPayment()) {
+      startPayment();
+      return;
+    }
     // Démonstration : c’est ici que se branchera l’envoi réel de la demande.
     showSuccess();
   }
@@ -588,11 +609,7 @@
       clearLogo();
       form.elements.logo.focus();
     });
-    byId('edit-request').addEventListener('click', () => {
-      showForm();
-      byId('demande').scrollIntoView();
-      byId('request-title').focus({ preventScroll: true });
-    });
+    byId('edit-request').addEventListener('click', returnToForm);
     byId('new-request').addEventListener('click', startNewRequest);
 
     initSubdomainSuggestion();
@@ -703,4 +720,5 @@
   initDemo();
   setRequestType(state.requestType);
   renderOffer();
+  PaymentFlow.init({ onBack: returnToForm });
 })();

@@ -11,19 +11,28 @@ Ouvrir `index.html` dans un navigateur, ou servir le dossier :
 python3 -m http.server 8000
 ```
 
-Pour déployer, copier `index.html`, `css/`, `js/` et `assets/` sur un serveur web.
+Pour déployer, copier les pages `.html`, `css/`, `js/` et `assets/` sur un serveur web. Ne pas publier `verification.html` : cette page de démonstration n'a aucune protection d'accès.
 
 ## Organisation
 
 | Fichier | Rôle |
 | --- | --- |
 | `index.html` | Structure et textes |
+| `suivi.html` | Suivi d'une demande par le client |
+| `verification.html` | Vérification interne des paiements (démonstration) |
 | `css/styles.css` | Styles, couleurs en variables en tête de fichier |
+| `css/payment.css` | Styles du paiement, du suivi et de la vérification |
 | `js/config.js` | Plans, limites, prix, valeurs du simulateur, options du formulaire |
 | `js/hero.js` | Scène animée du hero : la lampe et la foule de participants |
 | `js/motion.js` | Animations liées au défilement et au survol |
 | `js/preview.js` | Aperçu illustratif d'une instance (données fictives) |
 | `js/main.js` | Navigation, simulateur, formulaire et validation |
+| `js/dom.js` | Utilitaires d'affichage partagés |
+| `js/payment-config.js` | Moyens de paiement, coordonnées bancaires, fréquence, formats acceptés, statuts et textes |
+| `js/payment-model.js` | Modèle d'une demande, changements de statut et stockage de démonstration |
+| `js/payment-proof.js` | Dépôt et contrôle du justificatif |
+| `js/payment.js` | Parcours de paiement du client |
+| `js/tracking.js`, `js/review.js` | Pages de suivi et de vérification |
 | `assets/logo.svg`, `assets/logo-inverse.svg` | Logo sur fond clair et sur fond foncé |
 | `assets/fonts/` | Familjen Grotesk et Atkinson Hyperlegible Next, licence OFL |
 
@@ -43,7 +52,8 @@ Dans `js/config.js`, remplacer `monthlyPrice: null` par un nombre. Tant que la v
 2. Il choisit un plan ou simule ses volumes. Le plan est toujours déduit du nombre d'essais et d'utilisateurs.
 3. Le plan et les volumes sont repris dans le formulaire.
 4. Il demande à être recontacté (formulaire court) ou fait une demande d'achat (configuration complète).
-5. Un commercial confirme l'offre, puis l'instance est livrée.
+5. Pour un achat Essentiel ou Pro, il règle sa commande, ajoute son justificatif, vérifie le récapitulatif et le soumet. Entreprise est sur devis et ne passe pas par le paiement.
+6. L'équipe vérifie le paiement à la main, puis l'instance peut être préparée.
 
 | Plan | Condition |
 | --- | --- |
@@ -51,14 +61,41 @@ Dans `js/config.js`, remplacer `monthlyPrice: null` par un nombre. Tant que la v
 | Pro | 50 essais au plus et 50 utilisateurs au plus |
 | Entreprise | Plus de 50 essais ou plus de 50 utilisateurs |
 
-## Démonstration uniquement
+## Paiement et justificatif
 
-La demande n'est ni envoyée ni enregistrée, et l'écran final le dit. L'envoi réel se branche dans `handleSubmit` (`js/main.js`).
+Coordonnées bancaires, moyens de paiement, fréquence et textes se règlent dans `js/payment-config.js`. Une valeur `null` s'affiche comme « [… à renseigner] ». Ce fichier est public : n'y mettre aucun accès bancaire.
+
+Le montant à payer est `monthlyPrice` (`js/config.js`) multiplié par `billing.monthsBilled`. Tant que le prix est `null`, le montant versé ne peut pas être comparé au montant attendu.
+
+| Statut | Changements possibles |
+| --- | --- |
+| En attente de paiement | Le client ajoute son justificatif |
+| Justificatif transmis, En cours de vérification | L'équipe valide, refuse ou demande des informations |
+| Paiement refusé, Informations complémentaires demandées | Le client renvoie un justificatif, ou l'équipe rouvre la vérification |
+| Paiement validé | L'équipe peut rouvrir la vérification |
+
+Aucun statut ne change tout seul, et valider un paiement n'active aucune instance.
+
+### Ce qui fonctionne sans serveur, et ce qui en demande un
+
+| Dans ce navigateur | Avec un serveur |
+| --- | --- |
+| Récapitulatif, copie des coordonnées, calcul de l'écart de montant | Recalcul du plan et du montant côté serveur |
+| Contrôle du fichier : extension, type MIME, premiers octets, taille | Nouveau contrôle, analyse antivirus et stockage privé chiffré |
+| Référence de démonstration, numérotée dans ce navigateur | Référence unique pour tous les clients |
+| Suivi et vérification dans le même navigateur | Comptes, droits d'accès et journal des décisions |
+| Statuts et messages affichés à l'écran | E-mails au client et à l'équipe |
+| Décision manuelle, sans contrôle bancaire | Rapprochement bancaire, par une intégration autorisée |
+| | Préparation et activation de l'instance |
+
+Rien n'est transmis. La demande est gardée dans `localStorage` et le fichier dans IndexedDB, jamais en Base64. Ce stockage n'est pas sécurisé : ne pas y mettre de vrai document bancaire. Le bouton « Effacer les données de démonstration » de `verification.html` supprime tout.
+
+Pour brancher un serveur, remplacer les fonctions de stockage de `js/payment-model.js`, puis passer `demoMode` à `false`. Les demandes de contact et Entreprise ne sont ni envoyées ni enregistrées : leur envoi se branche dans `handleSubmit` (`js/main.js`).
 
 ## Préfacturation
 
 Le prototype en montre deux éléments, repris ici : la fonction incluse dans le plan Entreprise et l'option « Activer la préfacturation ».
-L'enregistrement vidéo de référence n'a pas de piste audio et ne montre aucun autre écran de facturation pour Innogec Light. Aucun calcul, paiement ou facture n'a donc été ajouté.
+L'enregistrement vidéo de référence n'a pas de piste audio et ne montre aucun autre écran de facturation pour Innogec Light. Aucune facture ni taxe n'est calculée. L'étape de paiement a été ajoutée ensuite, à la demande d'Innosoft.
 
 ## À valider par Innosoft
 
@@ -72,3 +109,7 @@ L'enregistrement vidéo de référence n'a pas de piste audio et ne montre aucun
 - Nom de domaine des instances, pour compléter le champ « Sous-domaine souhaité ».
 - Nouveau logo et nouvelle identité visuelle.
 - Page « Mentions légales », à créer. Le lien « Données personnelles » mène à la page du site Innosoft.
+- Coordonnées bancaires, autres moyens de paiement acceptés, fréquence de paiement, prix HT ou TTC.
+- Ordre des étapes : le client paie-t-il avant ou après la confirmation du commercial ?
+- Motifs de refus et textes des statuts.
+- Durée de conservation des justificatifs.

@@ -83,6 +83,8 @@ const INNOGEC_CONFIG = {
     },
     purchase: {
       submitLabel: "Envoyer ma demande d’achat",
+      // Plans avec un prix : la demande continue vers le paiement. Un plan sur devis n’a pas de montant à régler.
+      checkoutLabel: 'Continuer vers le paiement',
       summaryLabel: "Demande d’achat",
       hint: "Décrivez l’instance souhaitée. Un commercial confirme l’offre avant tout lancement.",
     },
