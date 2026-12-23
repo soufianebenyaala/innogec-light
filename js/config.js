@@ -1,0 +1,110 @@
+/*
+ * Configuration métier d'Innogec Light.
+ * Limites, noms, prix et options se modifient ici, sans toucher au HTML ni à main.js.
+ * Les points marqués « À VALIDER » attendent une décision d'Innosoft (voir README.md).
+ */
+const INNOGEC_CONFIG = {
+  /*
+   * Les plans vont du plus petit au plus grand. Le premier plan dont toutes les
+   * limites sont respectées est recommandé ; `null` signifie « sans limite ».
+   */
+  plans: [
+    {
+      id: 'essentiel',
+      name: 'Essentiel',
+      limits: { trials: 10, users: 10 },
+      // À VALIDER : remplacer null par un nombre, par exemple 100.
+      monthlyPrice: null,
+      features: [
+        'Suivi des essais, inclusions et visites',
+        'Wording personnalisable',
+        'Support par e-mail',
+      ],
+      cta: 'Choisir Essentiel',
+      requestType: 'purchase',
+      // Valeurs reportées dans le simulateur quand le visiteur choisit ce plan.
+      preset: { trials: 10, users: 10 },
+    },
+    {
+      id: 'pro',
+      name: 'Pro',
+      highlighted: true,
+      limits: { trials: 50, users: 50 },
+      // À VALIDER
+      monthlyPrice: null,
+      features: [
+        'Tout Essentiel',
+        'Comportement et affichage des champs',
+        'Statistiques et exports',
+        'Support prioritaire',
+      ],
+      cta: 'Choisir Pro',
+      requestType: 'purchase',
+      preset: { trials: 50, users: 50 },
+    },
+    {
+      id: 'entreprise',
+      name: 'Entreprise',
+      limits: { trials: null, users: null },
+      onQuote: true,
+      features: [
+        'Tout Pro',
+        'Préfacturation',
+        'Interfaçage DPI / e-CRF',
+        'Accompagnement dédié',
+      ],
+      cta: 'Nous contacter',
+      requestType: 'contact',
+      preset: { trials: 100, users: 100 },
+    },
+  ],
+
+  pricing: {
+    currency: 'EUR', // À VALIDER
+    placeholder: '[PRIX]',
+    placeholderNote: 'Tarif à définir',
+    period: '/ mois',
+    onQuote: 'Sur devis',
+  },
+
+  simulator: {
+    defaults: { trials: 10, users: 8 },
+    min: 1,
+    sliderMax: 200,
+    // La saisie au clavier accepte des volumes supérieurs au curseur.
+    inputMax: 9999,
+  },
+
+  requestTypes: {
+    contact: {
+      submitLabel: 'Être recontacté',
+      summaryLabel: 'Contact commercial',
+      hint: 'Laissez vos coordonnées, un commercial reprend votre simulation avec vous.',
+    },
+    purchase: {
+      submitLabel: "Envoyer ma demande d'achat",
+      summaryLabel: "Demande d'achat",
+      hint: "Décrivez l'instance souhaitée. Un commercial confirme l'offre avant tout lancement.",
+    },
+  },
+
+  form: {
+    structureTypes: ['Centre investigateur', 'Promoteur / CRO / Biotech'],
+    languages: [
+      { value: 'fr', label: 'Français' },
+      { value: 'en', label: 'Anglais' },
+    ],
+    dateFormats: ['JJ/MM/AAAA', 'AAAA-MM-JJ'],
+    /*
+     * `fromPlan` : premier plan qui inclut l'option d'après la grille des plans.
+     * Le prototype n'interdit pas ces choix : on informe, on ne bloque pas. À VALIDER.
+     */
+    behaviors: [
+      { id: 'mandatoryCriteria', label: "Critères d'inclusion obligatoires", fromPlan: 'pro' },
+      { id: 'visitAlerts', label: 'Alertes de visites', fromPlan: 'pro' },
+      { id: 'preBilling', label: 'Activer la préfacturation', fromPlan: 'entreprise' },
+    ],
+    defaultColor: '#0B5FA5',
+    logoMaxBytes: 2 * 1024 * 1024,
+  },
+};
