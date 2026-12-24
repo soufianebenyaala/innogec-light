@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Profil, Innogec Light</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shared/components.css">
+  <link rel="stylesheet" href="../css/shared/console.css">
+  <link rel="stylesheet" href="../css/console-theme.css">
+</head>
+<body class="console" data-page="profile" data-role="customer" data-root="../">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <main class="content" id="contenu" tabindex="-1">
+    <p class="demo-banner"><span data-icon="info"></span><span>Démonstration : les données restent dans ce navigateur. Aucun e-mail, paiement ou document n’est transmis.</span></p>
+    <div class="page-head">
+      <div>
+        <h1>Profil</h1>
+        <p class="page-head__lead">Ces coordonnées préremplissent vos prochaines demandes.</p>
+      </div>
+    </div>
+    <form class="panel form-panel" id="profile-form" novalidate>
+      <div class="fields">
+        <div class="field">
+          <label for="fullName">Nom du contact <span class="required" aria-hidden="true">*</span></label>
+          <input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error">
+          <p class="error" id="fullName-error"></p>
+        </div>
+        <div class="field">
+          <label for="organization">Organisation <span class="required" aria-hidden="true">*</span></label>
+          <input id="organization" name="organization" autocomplete="organization" required aria-describedby="organization-error">
+          <p class="error" id="organization-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">E-mail de contact <span class="required" aria-hidden="true">*</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help email-error">
+          <p class="help" id="email-help">L’e-mail de connexion de la démonstration ne change pas.</p>
+          <p class="error" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label for="phone">Téléphone</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+          <p class="error" id="phone-error"></p>
+        </div>
+        <div class="field">
+          <label for="address">Adresse</label>
+          <input id="address" name="address" autocomplete="street-address">
+        </div>
+        <div class="field">
+          <label for="country">Pays <span class="required" aria-hidden="true">*</span></label>
+          <input id="country" name="country" autocomplete="country-name" required aria-describedby="country-error">
+          <p class="error" id="country-error"></p>
+        </div>
+      </div>
+      <p class="form-status" id="profile-status" role="alert"></p>
+      <div class="actions">
+        <button class="button button--primary" type="submit">Enregistrer</button>
+        <button class="button button--outline" id="profile-cancel" type="button">Annuler les modifications</button>
+      </div>
+    </form>
+  </main>
+  <noscript><p class="noscript">Activez JavaScript pour utiliser la console de démonstration.</p></noscript>
+
+  <script src="../js/theme/proposition.js"></script>
+  <script src="../js/core/config.js"></script>
+  <script src="../js/core/payment-config.js"></script>
+  <script src="../js/core/workflow-config.js"></script>
+  <script src="../js/core/dom.js"></script>
+  <script src="../js/core/icons.js"></script>
+  <script src="../js/core/format.js"></script>
+  <script src="../js/core/validation.js"></script>
+  <script src="../js/core/pricing.js"></script>
+  <script src="../js/core/workflow.js"></script>
+  <script src="../js/core/seed.js"></script>
+  <script src="../js/core/store.js"></script>
+  <script src="../js/core/auth.js"></script>
+  <script src="../js/core/requests.js"></script>
+  <script src="../js/core/describe.js"></script>
+  <script src="../js/core/upload.js"></script>
+  <script src="../js/console/components.js"></script>
+  <script src="../js/console/shell.js"></script>
+  <script src="../js/console/profile.js"></script>
+</body>
+</html>

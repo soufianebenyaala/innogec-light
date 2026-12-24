@@ -1,7 +1,42 @@
 # Innogec Light
 
 Site de présentation et de demande d'instance pour Innogec Light, version simplifiée et plus accessible d'Innogec.
-Site statique en HTML, CSS et JavaScript, sans dépendance ni étape de build.
+HTML, CSS et JavaScript, sans dépendance ni étape de build.
+
+## Trois propositions à comparer
+
+Chaque dossier contient un site public, une console client et une console d'administration. Le parcours, les règles, les comptes et les données de démonstration sont identiques. Seule l'identité visuelle change.
+
+| Proposition | Identité | Ouvrir |
+| --- | --- | --- |
+| [A, Innogec Light original](proposition-a-original-innogec-light/README.md) | Le site actuel, prune et jaune, complété par les consoles | `proposition-a-original-innogec-light/index.html` |
+| [B, Green Innogec](proposition-b-green-innogec/README.md) | Verte, claire et aérée, autour du calendrier de visites | `proposition-b-green-innogec/index.html` |
+| [C, Blue InnoSoft-inspired](proposition-c-blue-innosoft-inspired/README.md) | Bleue, structurée et dense, autour du planning des essais | `proposition-c-blue-innosoft-inspired/index.html` |
+
+Pour les présenter, lancer un serveur à la racine :
+
+```
+python3 -m http.server 8000
+```
+
+Puis ouvrir <http://localhost:8000/propositions.html>. Cette page de choix sert à la présentation interne et aucune proposition n'y renvoie. Pour lancer une seule proposition :
+
+```
+cd proposition-a-original-innogec-light && python3 -m http.server 8001
+cd proposition-b-green-innogec && python3 -m http.server 8002
+cd proposition-c-blue-innosoft-inspired && python3 -m http.server 8003
+```
+
+| Compte de démonstration | E-mail | Mot de passe |
+| --- | --- | --- |
+| Client | `customer@demo-innogec.fr` | `Demo123!` |
+| Administration | `admin@demo-innogec.fr` | `Admin123!` |
+
+Le README de chaque proposition décrit le parcours complet et les limites du prototype. Tout est simulé dans le navigateur : aucun e-mail, paiement ou document n'est transmis, et rien n'est activé.
+
+# Site d'origine
+
+La suite décrit le site d'origine, à la racine du dépôt. Il est inchangé et reste indépendant des trois propositions.
 
 ## Lancer et déployer
 

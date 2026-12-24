@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Paiements, Innogec Light</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/shared/components.css">
+  <link rel="stylesheet" href="../css/shared/console.css">
+  <link rel="stylesheet" href="../css/console-theme.css">
+</head>
+<body class="console" data-page="payments" data-role="customer" data-root="../">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <main class="content" id="contenu" tabindex="-1">
+    <p class="demo-banner"><span data-icon="info"></span><span>Démonstration : les données restent dans ce navigateur. Aucun e-mail, paiement ou document n’est transmis.</span></p>
+    <div class="page-head">
+      <div>
+        <h1 id="payment-heading" tabindex="-1">Paiements</h1>
+        <p class="page-head__lead">Consultez les instructions, puis envoyez votre justificatif.</p>
+      </div>
+      <div class="field page-head__picker" id="payment-picker-field">
+        <label for="payment-picker">Commande</label>
+        <select id="payment-picker"></select>
+      </div>
+    </div>
+    <div id="payment-empty" hidden></div>
+    <div id="payment-content">
+      <section class="panel payment-state" id="payment-status" aria-label="État du paiement"></section>
+      <div class="callout callout--danger" id="payment-rejection" hidden>
+        <strong>Motif du refus</strong>
+        <p id="payment-rejection-text"></p>
+      </div>
+      <div class="split">
+        <div class="split__main">
+          <section class="panel">
+            <h2>Instructions de paiement</h2>
+            <p id="payment-notice"></p>
+            <dl class="bank-details" id="payment-details"></dl>
+            <div class="callout" id="payment-extra">
+              <strong>Précisions de notre équipe</strong>
+              <p id="payment-extra-text"></p>
+            </div>
+            <p class="callout callout--warning" id="payment-placeholder-note">Coordonnées bancaires à renseigner par Innosoft. N’effectuez aucun virement.</p>
+          </section>
+          <section class="panel" id="proof-section">
+            <h2>Envoyer mon justificatif</h2>
+            <form id="proof-form" novalidate>
+              <div id="proof-upload"></div>
+              <h3>Informations sur le paiement</h3>
+              <p class="muted">Facultatif, mais utile pour retrouver votre règlement plus vite.</p>
+              <div class="fields">
+                <div class="field">
+                  <label for="method">Moyen de paiement</label>
+                  <select id="method" name="method"></select>
+                </div>
+                <div class="field">
+                  <label for="paymentDate">Date du paiement</label>
+                  <input id="paymentDate" name="paymentDate" type="date" aria-describedby="paymentDate-error">
+                  <p class="error" id="paymentDate-error"></p>
+                </div>
+                <div class="field">
+                  <label for="transferReference">Référence du virement</label>
+                  <input id="transferReference" name="transferReference" maxlength="60" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="accountHolder">Titulaire du compte</label>
+                  <input id="accountHolder" name="accountHolder" maxlength="80" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="paidAmount">Montant versé</label>
+                  <input id="paidAmount" name="paidAmount" inputmode="decimal" autocomplete="off" placeholder="1200,50" aria-describedby="paidAmount-error">
+                  <p class="error" id="paidAmount-error"></p>
+                </div>
+              </div>
+              <div class="callout callout--warning" id="amount-warning" role="status" hidden>
+                <p id="amount-warning-text"></p>
+                <label class="check" for="amountConfirmed">
+                  <input id="amountConfirmed" name="amountConfirmed" type="checkbox" aria-describedby="amountConfirmed-error">
+                  <span>Je confirme avoir versé ce montant.</span>
+                </label>
+                <p class="error" id="amountConfirmed-error"></p>
+              </div>
+              <div class="field">
+                <label for="paymentComment">Commentaire</label>
+                <textarea id="paymentComment" name="paymentComment" rows="3"></textarea>
+              </div>
+              <p class="form-status" id="proof-status" role="alert"></p>
+              <button class="button button--primary" type="submit">Envoyer mon justificatif</button>
+            </form>
+          </section>
+        </div>
+        <section class="panel split__side">
+          <h2>Justificatifs envoyés</h2>
+          <div id="payment-history"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <noscript><p class="noscript">Activez JavaScript pour utiliser la console de démonstration.</p></noscript>
+
+  <script src="../js/theme/proposition.js"></script>
+  <script src="../js/core/config.js"></script>
+  <script src="../js/core/payment-config.js"></script>
+  <script src="../js/core/workflow-config.js"></script>
+  <script src="../js/core/dom.js"></script>
+  <script src="../js/core/icons.js"></script>
+  <script src="../js/core/format.js"></script>
+  <script src="../js/core/validation.js"></script>
+  <script src="../js/core/pricing.js"></script>
+  <script src="../js/core/workflow.js"></script>
+  <script src="../js/core/seed.js"></script>
+  <script src="../js/core/store.js"></script>
+  <script src="../js/core/auth.js"></script>
+  <script src="../js/core/requests.js"></script>
+  <script src="../js/core/describe.js"></script>
+  <script src="../js/core/upload.js"></script>
+  <script src="../js/console/components.js"></script>
+  <script src="../js/console/shell.js"></script>
+  <script src="../js/console/payments.js"></script>
+</body>
+</html>

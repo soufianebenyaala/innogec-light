@@ -1,0 +1,64 @@
+/* ---------- Polices (hébergées localement, licence dans assets/fonts/OFL.txt) ---------- */
+@font-face {
+  font-family: 'Familjen Grotesk';
+  src: url('../assets/fonts/familjen-grotesk-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('../assets/fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* ---------- Variables : prune pour l'ombre, jaune pour la lumière ---------- */
+:root {
+  --plum: #3b1236;
+  --violet: #6d2f69;
+  --yellow: #ffc928;
+  --soft: #f6eff5;
+  --soft-strong: #eadce8;
+  --white: #fff;
+  --ink: #2b0d28;
+  --text: #46303f;
+  --muted: #6b5566;
+  --line: #e0d0dd;
+  --control: #94798f;
+  --error: #b42318;
+
+  --title-font: 'Familjen Grotesk', 'Segoe UI', sans-serif;
+  --body-font: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+  --radius: 20px;
+  --radius-small: 12px;
+  --shadow: 0 1px 2px rgb(59 18 54 / 6%), 0 10px 28px rgb(59 18 54 / 8%);
+
+  /* Rôles utilisés par la console et les composants communs */
+  --primary: var(--plum);
+  --primary-dark: var(--ink);
+  --primary-light: var(--soft);
+  --on-primary: var(--white);
+  --accent: var(--yellow);
+  --background: var(--soft);
+  --surface: var(--white);
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --border: var(--line);
+  --control-border: var(--control);
+  --focus: var(--violet);
+  --link: var(--violet);
+  --radius-panel: 20px;
+  --radius-control: 12px;
+  --radius-button: 26px;
+  --radius-badge: 18px;
+  --neutral-bg: #eadce8; --neutral-text: #46303f;
+  --active-bg: #ffe9a8; --active-text: #4a3000;
+  --warning-bg: #ffe3c7; --warning-text: #7a3a00;
+  --success-bg: #dcf1e1; --success-text: #1a5a30;
+  --danger-bg: #fbe1dd; --danger-text: #94200f;
+  --danger: #b42318;
+
+  --header-height: 72px;
+  --spring: cubic-bezier(.3, 1.5, .5, 1);
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}

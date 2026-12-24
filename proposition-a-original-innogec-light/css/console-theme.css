@@ -1,0 +1,59 @@
+/* Console de la proposition A : prune pour le cadre, jaune pour ce qui est actif ou franchi. */
+:root {
+  --topbar-bg: var(--plum);
+  --topbar-text: var(--white);
+  --topbar-hover: #5b2358;
+  --sidebar-active-bg: var(--yellow);
+  --sidebar-active-text: var(--ink);
+  --count-bg: var(--yellow);
+  --count-text: var(--ink);
+  --avatar-bg: var(--yellow);
+  --avatar-text: var(--ink);
+}
+.topbar :focus-visible { outline-color: var(--yellow); }
+.sidebar nav a { border-radius: 23px; }
+.sidebar nav a[aria-current] .count { background: var(--plum); color: var(--white); }
+h1, h2, h3 { color: var(--plum); }
+h1 { letter-spacing: -0.03em; }
+.panel, .stat, .table-wrap, .notification { border-color: transparent; box-shadow: var(--shadow); }
+.internal { border-color: var(--control); box-shadow: none; }
+
+/* Même éclat que sur le site : il traverse le bouton au survol. */
+.button { position: relative; isolation: isolate; overflow: hidden; }
+.button::before { content: ''; position: absolute; inset: -2px; z-index: -1; background: var(--yellow); clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); transition: clip-path .4s var(--ease-out); }
+.button:hover { color: var(--ink); }
+.button:hover::before { clip-path: polygon(0 0, 130% 0, 100% 100%, 0 100%); }
+.button--danger::before, .button--danger-outline::before { display: none; }
+.button--danger:hover { color: var(--white); }
+.button--danger-outline:hover { color: var(--danger-text); }
+.copy-button:hover { background: var(--yellow); color: var(--ink); }
+
+/* Une lampe éclaire la demande en cours. */
+.stat--work { background: var(--yellow); }
+.stat--work .stat__label { color: var(--ink); }
+
+/* Les étapes sont des silhouettes : franchies, elles sont éclairées. */
+.tracker__step { padding-bottom: 14px; border-bottom: 6px solid var(--soft-strong); }
+.tracker__step.is-done { border-color: var(--plum); }
+.tracker__step.is-current { border-color: var(--yellow); }
+.tracker__mark { width: 22px; height: 40px; border: 0 !important; border-radius: 0; background: none !important; color: #d9c5d6; }
+.tracker__mark::before { content: ''; position: absolute; top: 0; left: 4.5px; width: 13px; height: 13px; border-radius: 50%; background: currentColor; }
+.tracker__mark::after { content: ''; position: absolute; inset: 15px 0 0; border-radius: 11px 11px 2px 2px; background: currentColor; }
+.is-done > .tracker__mark { color: var(--plum); }
+.is-current > .tracker__mark { color: #e0a800; }
+
+.timeline__item::before { background: var(--tone, var(--yellow)); box-shadow: 0 0 0 2px var(--plum); }
+
+/* Connexion : la lampe et les participants. */
+.login__art { position: relative; display: flex; align-items: flex-end; justify-content: space-between; width: 320px; height: 260px; padding-inline: 18px; }
+.login__art::before { content: ''; position: absolute; top: 0; left: 50%; width: 48px; height: 48px; margin-left: -24px; border-radius: 50%; background: var(--white); }
+.login__art::after { content: ''; position: absolute; inset: 62px 0 0; background: var(--yellow); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+.login__art span { position: relative; z-index: 1; width: 40px; height: 54px; border-radius: 20px 20px 0 0; background: var(--plum); }
+.login__art span::before { content: ''; position: absolute; bottom: calc(100% + 5px); left: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--plum); }
+.login__art span:is(:first-child, :last-child), .login__art span:is(:first-child, :last-child)::before { background: #8a4a85; }
+
+@media (max-width: 899px) {
+  .tracker__step { height: auto; padding-block: 8px; border-bottom-width: 1px; }
+  .tracker__step.is-done, .tracker__step.is-current { border-color: var(--soft-strong); }
+  .tracker__mark { height: 36px; }
+}

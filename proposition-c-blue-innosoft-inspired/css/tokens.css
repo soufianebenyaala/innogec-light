@@ -1,0 +1,41 @@
+/* Proposition C : bleus d’entreprise, angles nets et structure visible. */
+@font-face {
+  font-family: 'Archivo';
+  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+:root {
+  --primary: #2463a6;
+  --primary-dark: #174574;
+  --primary-light: #edf4fc;
+  --on-primary: #fff;
+  --accent: #7fb0e3;
+  --background: #f8fafc;
+  --surface: #fff;
+  --text-primary: #1f2937;
+  --text-secondary: #5b6474; /* Un peu plus foncé que #6B7280, pour rester lisible sur le bleu clair. */
+  --border: #dfe5ec;
+  --control-border: #8592a3;
+  --focus: #2463a6;
+  --link: #1d5590;
+
+  --title-font: 'Archivo', 'Segoe UI', sans-serif;
+  --body-font: 'Archivo', 'Segoe UI', sans-serif;
+  --radius-panel: 4px;
+  --radius-control: 4px;
+  --radius-button: 4px;
+  --radius-badge: 3px;
+  --radius-track: 0;
+  --radius-thumb: 3px;
+
+  --neutral-bg: #e8edf3; --neutral-text: #3a4656;
+  --active-bg: #d6e6f8; --active-text: #123c68;
+  --warning-bg: #fff0cf; --warning-text: #764700;
+  --success-bg: #d9f0e3; --success-text: #14532f;
+  --danger-bg: #fde7e4; --danger-text: #8f2015;
+  --danger: #b42318;
+  --header-height: 68px;
+}
+h1, h2, h3 { font-stretch: 110%; }
