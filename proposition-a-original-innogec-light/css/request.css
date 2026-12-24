@@ -1,0 +1,31 @@
+/* Parcours de demande : étapes, récapitulatif et confirmation. */
+
+/* ---------- Étapes de la demande ---------- */
+.checkout-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 40px; counter-reset: checkout; }
+.checkout-steps li { padding-top: 14px; border-top: 6px solid var(--soft-strong); color: var(--muted); font-weight: 600; line-height: 1.3; counter-increment: checkout; transition: border-color .4s, color .4s; }
+.checkout-steps li::before { content: counter(checkout) '. '; }
+.checkout-steps .is-done { border-color: var(--plum); color: var(--plum); }
+.checkout-steps .is-current { border-color: var(--yellow); color: var(--plum); font-weight: 700; }
+
+/* ---------- Abonnement et options ---------- */
+.request-plan { margin-top: 18px; padding: 14px 18px; border-radius: var(--radius-small); background: #fff3cc; color: var(--ink); font-weight: 600; }
+#pre-billing-needs { margin-top: 12px; }
+#request-draft { max-width: 720px; }
+
+/* ---------- Récapitulatif ---------- */
+.recap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-block: 32px 20px; align-items: start; }
+.recap .summary { margin-block: 12px 0; }
+.recap .summary div { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.recap .summary div:last-child { border-bottom: 0; }
+.request-review .notice { margin: 0 0 20px; }
+.request-review .form-status { flex-basis: 100%; }
+
+/* ---------- Confirmation ---------- */
+.done-reference { margin-block: 18px; font-size: 1.25rem; }
+.done-reference strong { color: var(--plum); }
+.done-actions { margin-top: 28px; }
+
+@media (max-width: 699px) {
+  .recap { grid-template-columns: minmax(0, 1fr); }
+  .checkout-steps { margin-bottom: 32px; font-size: .9375rem; }
+}
