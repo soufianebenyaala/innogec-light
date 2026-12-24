@@ -10,8 +10,8 @@ Chaque dossier contient un site public, une console client et une console d'admi
 | Proposition | Identité | Ouvrir |
 | --- | --- | --- |
 | [A, Innogec Light original](proposition-a-original-innogec-light/README.md) | Le site actuel, prune et jaune, complété par les consoles | `proposition-a-original-innogec-light/index.html` |
-| [B, Green Innogec](proposition-b-green-innogec/README.md) | Verte, claire et aérée, autour du calendrier de visites | `proposition-b-green-innogec/index.html` |
-| [C, Blue InnoSoft-inspired](proposition-c-blue-innosoft-inspired/README.md) | Bleue, structurée et dense, autour du planning des essais | `proposition-c-blue-innosoft-inspired/index.html` |
+| [B, Green Innogec](proposition-b-green-innogec/README.md) | Verte, douce et animée, autour du calendrier de visites | `proposition-b-green-innogec/index.html` |
+| [C, Blue InnoSoft-inspired](proposition-c-blue-innosoft-inspired/README.md) | Bleu nuit et technologique, autour du planning des essais | `proposition-c-blue-innosoft-inspired/index.html` |
 
 Pour les présenter, lancer un serveur à la racine :
 
