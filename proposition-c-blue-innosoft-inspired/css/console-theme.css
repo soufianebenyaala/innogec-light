@@ -1,0 +1,78 @@
+/* Console de la proposition C : menu bleu nuit, angles nets, informations denses et alignées. */
+:root {
+  --sidebar-bg: var(--primary-dark);
+  --sidebar-text: #dce9f7;
+  --sidebar-hover: #1f558c;
+  --sidebar-active-bg: #fff;
+  --sidebar-active-text: var(--primary-dark);
+  --sidebar-line: rgb(255 255 255 / 22%);
+  --count-bg: var(--primary);
+}
+.console { background: #f1f5f9; }
+.topbar { padding-left: 0; border-bottom: 1px solid var(--border); }
+.topbar__brand { display: grid; place-items: center start; align-self: stretch; width: var(--sidebar-width); padding-left: 24px; background: #0f2f50; }
+.topbar__space { border-left: 0; padding-left: 12px; }
+.topbar__brand:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.sidebar { padding: 16px 0; }
+.sidebar :focus-visible { outline-color: #fff; outline-offset: -4px; }
+.sidebar nav a[aria-current]:focus-visible { outline-color: var(--primary); }
+.sidebar ul { gap: 0; }
+.sidebar nav a, .sidebar__logout, .sidebar__action { min-height: 48px; padding-inline: 24px; border-radius: 0; }
+.sidebar nav a[aria-current] { background: var(--sidebar-active-bg); clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+.sidebar .count { border-radius: 3px; background: var(--accent); color: #0f2f50; }
+.icon-button .count { border-radius: 3px; }
+.avatar { border-radius: 4px; }
+
+.demo-banner { border-left: 4px solid var(--control-border); }
+.page-head { padding-bottom: 18px; border-bottom: 1px solid #cbd5e1; }
+.panel > h2 { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.table th { background: var(--primary-light); color: var(--primary-dark); }
+
+/* Chiffres clés : libellé d’abord, valeur ensuite, filet bleu en tête. */
+.stats { gap: 10px; }
+.stat { grid-template-rows: 1fr auto; border-top: 3px solid var(--primary); }
+.stat__label { grid-area: 1 / 1; color: var(--text-primary); font-weight: 600; }
+.stat__value { grid-area: 2 / 1; font-stretch: 110%; }
+.stat .icon { margin-top: 1px; }
+.stat--work { border-top-color: var(--primary-dark); background: var(--primary-dark); color: #fff; }
+.stat--work .stat__label { color: #fff; }
+.stat--work .icon { color: var(--accent); }
+
+.current { border-left: 4px solid var(--primary); }
+.facts { gap: 0; border: 1px solid var(--border); }
+.facts > div { padding: 10px 14px; }
+.facts > div + div { border-left: 1px solid var(--border); }
+.step--todo { padding-inline: 0; }
+
+/* Avancement : segments inclinés, comme les barres du planning. */
+.tracker { gap: 5px; padding-inline: 6px; }
+.tracker__step { padding-right: 0; }
+.tracker__mark { width: 100%; height: 14px; border: 0; border-radius: 0; background: #d9e1ea; transform: skewX(-24deg); }
+.is-done > .tracker__mark { background: var(--primary-dark); }
+.is-current > .tracker__mark { background: repeating-linear-gradient(90deg, var(--primary) 0 10px, var(--accent) 10px 20px); }
+.is-stopped > .tracker__mark { background: none; box-shadow: inset 0 0 0 2px #b9c4d1; }
+.timeline__item::before { border-radius: 2px; }
+
+/* Connexion */
+.login__aside { background: var(--primary-dark); }
+.login__art { display: grid; gap: 12px; width: min(100%, 340px); }
+.login__art span { height: 26px; background: #3f77b4; transform: skewX(-24deg); }
+.login__art span:nth-child(1) { width: 45%; background: #fff; }
+.login__art span:nth-child(2) { width: 60%; margin-left: 12%; background: var(--accent); }
+.login__art span:nth-child(3) { width: 40%; margin-left: 30%; }
+.login__art span:nth-child(4) { width: 52%; margin-left: 42%; background: var(--accent); }
+.login__art span:nth-child(5) { width: 30%; margin-left: 66%; background: #fff; }
+
+@media (max-width: 1023px) {
+  .topbar { padding-left: 16px; background: #0f2f50; color: #fff; --topbar-hover: #1f558c; }
+  .topbar :focus-visible { outline-color: #fff; }
+  .topbar__brand { width: auto; padding-left: 0; background: none; }
+}
+@media (max-width: 899px) {
+  .tracker { gap: 0; }
+  .tracker__mark { width: 26px; }
+}
+@media (max-width: 699px) {
+  .facts > div:nth-child(3) { border-left: 0; }
+  .facts > div:nth-child(n + 3) { border-top: 1px solid var(--border); }
+}

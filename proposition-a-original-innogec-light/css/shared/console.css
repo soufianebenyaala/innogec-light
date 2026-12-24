@@ -188,11 +188,14 @@
 .login__aside p { font: 700 1.75rem/1.2 var(--title-font); }
 
 /* ---------- Écrans plus petits ---------- */
+@media (max-width: 1399px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1299px) {
   .stats--admin { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 1199px) {
-  .split, .dashboard { grid-template-columns: minmax(0, 1fr); }
+  .split { grid-template-columns: minmax(0, 1fr); }
   .split__side { grid-row: auto; }
 }
 @media (max-width: 1023px) {

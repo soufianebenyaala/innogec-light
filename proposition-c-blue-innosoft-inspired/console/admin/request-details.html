@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Examen de la demande, Innogec Light</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/shared/console.css">
+  <link rel="stylesheet" href="../../css/console-theme.css">
+</head>
+<body class="console" data-page="requests" data-role="admin" data-root="../../">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <main class="content" id="contenu" tabindex="-1">
+    <p class="demo-banner"><span data-icon="info"></span><span>Démonstration : les données restent dans ce navigateur. Aucun e-mail, paiement ou document n’est transmis.</span></p>
+    <nav class="breadcrumb" aria-label="Fil d’Ariane"><a href="requests.html">Demandes</a></nav>
+    <div id="request-missing" hidden></div>
+    <div id="request-content">
+      <div class="page-head">
+        <div>
+          <h1 id="request-title"></h1>
+          <p class="page-head__lead" id="request-subtitle"></p>
+        </div>
+        <p id="request-badge"></p>
+      </div>
+      <section class="panel decision">
+        <h2>Décision</h2>
+        <p class="callout" id="admin-hint"></p>
+        <div class="actions" id="admin-actions"></div>
+        <p class="help">Vos décisions changent un statut dans cette démonstration. Elles ne contrôlent aucune opération bancaire et n’activent aucune instance.</p>
+      </section>
+      <section class="panel" id="request-tracker" aria-label="Avancement"></section>
+      <div class="split">
+        <div class="split__main">
+          <section class="panel">
+            <div class="panel__head"><h2>Paiement</h2><span id="admin-payment-badge"></span></div>
+            <dl class="summary" id="admin-payment"></dl>
+            <p class="callout callout--warning" id="amount-gap">Le montant déclaré est différent du montant demandé.</p>
+            <h3>Justificatif</h3>
+            <p id="proof-meta"></p>
+            <img class="proof-image" id="proof-image" alt="Justificatif envoyé par le client" hidden>
+            <p class="callout" id="proof-unavailable" hidden></p>
+            <a class="button button--outline" id="proof-open" target="_blank" rel="noopener" hidden>Ouvrir le justificatif</a>
+          </section>
+          <section class="panel">
+            <h2>Échanges avec le client</h2>
+            <div id="request-conversation"></div>
+            <form class="reply" id="comment-form" novalidate>
+              <div class="field">
+                <label for="comment">Message visible par le client</label>
+                <textarea id="comment" name="comment" rows="3" aria-describedby="comment-error"></textarea>
+                <p class="error" id="comment-error"></p>
+              </div>
+              <button class="button button--outline" type="submit">Envoyer au client</button>
+            </form>
+          </section>
+          <div class="cards" id="request-cards"></div>
+        </div>
+        <div class="split__side">
+          <section class="panel internal">
+            <div class="panel__head"><h2>Commentaires internes</h2><span class="tag tag--private"><span data-icon="lock"></span>Privé</span></div>
+            <p class="help">Le client ne les voit jamais.</p>
+            <ul class="internal__list" id="internal-comments"></ul>
+            <form class="reply" id="internal-form" novalidate>
+              <div class="field">
+                <label for="internal">Nouveau commentaire interne</label>
+                <textarea id="internal" name="internal" rows="2" aria-describedby="internal-error"></textarea>
+                <p class="error" id="internal-error"></p>
+              </div>
+              <button class="button button--outline" type="submit">Ajouter</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>Documents</h2>
+            <div id="request-documents"></div>
+          </section>
+          <section class="panel">
+            <h2>Historique</h2>
+            <div id="request-timeline"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+  <noscript><p class="noscript">Activez JavaScript pour utiliser la console de démonstration.</p></noscript>
+
+  <script src="../../js/theme/proposition.js"></script>
+  <script src="../../js/core/config.js"></script>
+  <script src="../../js/core/payment-config.js"></script>
+  <script src="../../js/core/workflow-config.js"></script>
+  <script src="../../js/core/dom.js"></script>
+  <script src="../../js/core/icons.js"></script>
+  <script src="../../js/core/format.js"></script>
+  <script src="../../js/core/validation.js"></script>
+  <script src="../../js/core/pricing.js"></script>
+  <script src="../../js/core/workflow.js"></script>
+  <script src="../../js/core/seed.js"></script>
+  <script src="../../js/core/store.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script src="../../js/core/requests.js"></script>
+  <script src="../../js/core/describe.js"></script>
+  <script src="../../js/core/upload.js"></script>
+  <script src="../../js/console/components.js"></script>
+  <script src="../../js/console/shell.js"></script>
+  <script src="../../js/console/admin/request-details.js"></script>
+</body>
+</html>

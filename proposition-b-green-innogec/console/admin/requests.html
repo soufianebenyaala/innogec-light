@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Demandes, Innogec Light</title>
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/shared/components.css">
+  <link rel="stylesheet" href="../../css/shared/console.css">
+  <link rel="stylesheet" href="../../css/console-theme.css">
+</head>
+<body class="console" data-page="requests" data-role="admin" data-root="../../">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <main class="content" id="contenu" tabindex="-1">
+    <p class="demo-banner"><span data-icon="info"></span><span>Démonstration : les données restent dans ce navigateur. Aucun e-mail, paiement ou document n’est transmis.</span></p>
+    <div class="page-head">
+      <div>
+        <h1>Demandes</h1>
+        <p class="page-head__lead" id="result-count" role="status"></p>
+      </div>
+    </div>
+    <form class="panel filters" id="filters" role="search">
+      <div class="field filters__search">
+        <label for="search">Référence, organisation ou e-mail</label>
+        <input id="search" name="search" type="search" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="status">Statut</label>
+        <select id="status" name="status"></select>
+      </div>
+      <div class="field">
+        <label for="payment">Paiement</label>
+        <select id="payment" name="payment"></select>
+      </div>
+      <div class="field">
+        <label for="plan">Plan</label>
+        <select id="plan" name="plan"></select>
+      </div>
+      <div class="field">
+        <label for="organization">Organisation</label>
+        <select id="organization" name="organization"></select>
+      </div>
+      <div class="field">
+        <label for="from">Du</label>
+        <input id="from" name="from" type="date">
+      </div>
+      <div class="field">
+        <label for="to">Au</label>
+        <input id="to" name="to" type="date">
+      </div>
+      <button class="link-button" type="reset">Effacer les filtres</button>
+    </form>
+    <div id="admin-request-list"></div>
+  </main>
+  <noscript><p class="noscript">Activez JavaScript pour utiliser la console de démonstration.</p></noscript>
+
+  <script src="../../js/theme/proposition.js"></script>
+  <script src="../../js/core/config.js"></script>
+  <script src="../../js/core/payment-config.js"></script>
+  <script src="../../js/core/workflow-config.js"></script>
+  <script src="../../js/core/dom.js"></script>
+  <script src="../../js/core/icons.js"></script>
+  <script src="../../js/core/format.js"></script>
+  <script src="../../js/core/validation.js"></script>
+  <script src="../../js/core/pricing.js"></script>
+  <script src="../../js/core/workflow.js"></script>
+  <script src="../../js/core/seed.js"></script>
+  <script src="../../js/core/store.js"></script>
+  <script src="../../js/core/auth.js"></script>
+  <script src="../../js/core/requests.js"></script>
+  <script src="../../js/core/describe.js"></script>
+  <script src="../../js/core/upload.js"></script>
+  <script src="../../js/console/components.js"></script>
+  <script src="../../js/console/shell.js"></script>
+  <script src="../../js/console/admin/requests.js"></script>
+</body>
+</html>
