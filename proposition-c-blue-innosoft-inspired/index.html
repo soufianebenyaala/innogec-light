@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/shared/components.css">
   <link rel="stylesheet" href="css/site-base.css">
+  <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -34,7 +35,14 @@
   </header>
 
   <main id="contenu">
-    <section class="hero" id="accueil">
+    <section class="hero" id="accueil" data-ambient>
+      <div class="hero__backdrop" aria-hidden="true">
+        <span class="glow glow--one ambient"></span>
+        <span class="glow glow--two ambient"></span>
+        <span class="shape shape--one layer"><i class="ambient"></i></span>
+        <span class="shape shape--two layer"><i class="ambient"></i></span>
+        <span class="shape shape--three layer"><i class="ambient"></i></span>
+      </div>
       <div class="container hero__inner">
         <div class="hero__text">
           <p class="hero__origin">Une solution Innosoft</p>
@@ -43,15 +51,28 @@
         <div class="hero__side">
           <p class="hero__lead">Innogec Light est la version simplifiée et plus abordable d’Innogec, pour les petites structures de recherche clinique. Gérez vos essais cliniques sur votre propre espace, dimensionné selon vos études et vos équipes, et adapté à votre vocabulaire.</p>
           <div class="actions">
-            <a class="button button--light" href="#tarifs">Découvrir nos plans</a>
+            <a class="button button--light" href="#tarifs">Découvrir nos plans <span data-icon="chevron"></span></a>
             <a class="button button--ghost" href="#demande">Commencer</a>
           </div>
           <p class="hero__note" id="note-delai">* Délai indicatif après validation de l’offre par un commercial.</p>
         </div>
       </div>
-      <figure class="planning container">
-        <div id="planning" aria-hidden="true"></div>
-        <figcaption>Portefeuille d’essais, illustration avec données fictives.</figcaption>
+      <figure class="cockpit container">
+        <div class="cockpit__scene" aria-hidden="true">
+          <div class="cockpit__window">
+            <div class="cockpit__rail"><span data-icon="home"></span><span data-icon="clipboard"></span><span data-icon="user"></span><span data-icon="chart"></span></div>
+            <div class="cockpit__main">
+              <div class="cockpit__kpis" id="cockpit-kpis"></div>
+              <div class="cockpit__planning" id="planning"></div>
+              <div class="cockpit__chart" id="cockpit-chart"></div>
+            </div>
+          </div>
+          <div class="chip-card layer"><div class="ambient" id="next-closing"></div></div>
+        </div>
+        <figcaption>
+          <span>Illustration interactive avec données fictives.</span>
+          <button class="motion-toggle" id="motion-toggle" type="button" hidden>Arrêter l’animation</button>
+        </figcaption>
       </figure>
     </section>
 
@@ -112,7 +133,7 @@
       </div>
     </section>
 
-    <section class="section section--soft" id="tarifs">
+    <section class="section section--night" id="tarifs">
       <div class="container">
         <h2>Nos plans</h2>
         <p class="section__lead">Deux chiffres suffisent pour choisir : vos essais et vos utilisateurs.</p>
@@ -193,11 +214,8 @@
 
     <section class="section section--soft" id="demande">
       <div class="container">
-        <ol class="checkout-steps" id="checkout-steps" aria-label="Étapes de la demande">
-          <li>Configuration</li>
-          <li>Récapitulatif</li>
-          <li>Envoi</li>
-        </ol>
+        <ol class="form-progress" id="form-progress" aria-label="Étapes de la demande"></ol>
+        <ol id="checkout-steps" hidden></ol>
 
         <div class="request-review" id="request-review" hidden>
           <h2 id="request-review-title" tabindex="-1">Vérifiez votre demande</h2>
@@ -214,7 +232,7 @@
         </div>
 
         <div class="request-success" id="request-done" hidden>
-          <div class="done-art" aria-hidden="true"><span></span><span></span><span></span></div>
+          <span class="confirm-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7"/></svg></span>
           <h2 id="request-done-title" tabindex="-1"></h2>
           <p class="done-reference">Référence <strong id="done-reference"></strong></p>
           <p id="done-next"></p>
@@ -235,171 +253,185 @@
           <form class="request__form" id="request-form" novalidate>
             <p class="required-note">Les champs marqués <span class="required">*</span> sont obligatoires.</p>
 
-            <fieldset class="panel">
-              <legend>Votre organisation</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="organization">Nom de l’organisation <span class="required" aria-hidden="true">*</span></label>
-                  <input id="organization" name="organization" autocomplete="organization" required aria-describedby="organization-error">
-                  <p class="error" id="organization-error"></p>
-                </div>
-                <div class="field">
-                  <label for="structureType">Type de structure</label>
-                  <select id="structureType" name="structureType"></select>
-                </div>
-                <div class="field">
-                  <label for="country">Pays <span class="required" aria-hidden="true">*</span></label>
-                  <input id="country" name="country" autocomplete="country-name" required aria-describedby="country-error">
-                  <p class="error" id="country-error"></p>
-                </div>
-                <div class="field">
-                  <label for="address">Adresse</label>
-                  <input id="address" name="address" autocomplete="street-address">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Votre contact</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="fullName">Nom complet <span class="required" aria-hidden="true">*</span></label>
-                  <input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error">
-                  <p class="error" id="fullName-error"></p>
-                </div>
-                <div class="field">
-                  <label for="email">E-mail professionnel <span class="required" aria-hidden="true">*</span></label>
-                  <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
-                  <p class="error" id="email-error"></p>
-                </div>
-                <div class="field">
-                  <label for="phone">Téléphone</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
-                  <p class="error" id="phone-error"></p>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Votre abonnement</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="request-trials">Essais cliniques</label>
-                  <input id="request-trials" type="number" inputmode="numeric" step="1">
-                </div>
-                <div class="field">
-                  <label for="request-users">Utilisateurs</label>
-                  <input id="request-users" type="number" inputmode="numeric" step="1">
-                </div>
-              </div>
-              <p class="request-plan" id="request-plan" role="status"></p>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Instance</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="instanceName">Nom de l’instance <span class="required" aria-hidden="true">*</span></label>
-                  <input id="instanceName" name="instanceName" placeholder="CHU Exemple" autocomplete="off" maxlength="80" required aria-describedby="instanceName-error">
-                  <p class="error" id="instanceName-error"></p>
-                </div>
-                <div class="field">
-                  <label for="subdomain">Sous-domaine souhaité <span class="required" aria-hidden="true">*</span></label>
-                  <input id="subdomain" name="subdomain" placeholder="chu-exemple" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="subdomain-help subdomain-error">
-                  <p class="help" id="subdomain-help">Minuscules, chiffres et tirets. Disponibilité à confirmer.</p>
-                  <p class="error" id="subdomain-error"></p>
-                </div>
-                <div class="field">
-                  <label for="language">Langue</label>
-                  <select id="language" name="language"></select>
-                </div>
-                <div class="field">
-                  <label for="startDate">Date de mise en service souhaitée</label>
-                  <input id="startDate" name="startDate" type="date" aria-describedby="startDate-error">
-                  <p class="error" id="startDate-error"></p>
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Wording</legend>
-              <p class="panel__intro">Remplacez nos termes par les vôtres. Laissez vide pour garder le terme d’origine.</p>
-              <div class="fields fields--three">
-                <div class="field">
-                  <label for="trialLabel">Libellé « Essai »</label>
-                  <input id="trialLabel" name="trialLabel" placeholder="Étude, Protocole..." maxlength="30" autocomplete="off">
-                </div>
-                <div class="field">
-                  <label for="patientLabel">Libellé « Patient »</label>
-                  <input id="patientLabel" name="patientLabel" placeholder="Participant, Sujet..." maxlength="30" autocomplete="off">
-                </div>
-                <div class="field">
-                  <label for="visitLabel">Libellé « Visite »</label>
-                  <input id="visitLabel" name="visitLabel" placeholder="Consultation..." maxlength="30" autocomplete="off">
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Comportement</legend>
-              <div class="checks" id="behavior-options"></div>
-            </fieldset>
-
-            <fieldset class="panel">
-              <legend>Préfacturation</legend>
-              <p class="panel__intro">Les modalités et le tarif de cette option restent à confirmer avec un commercial.</p>
-              <div class="checks" id="pre-billing-option"></div>
-              <div class="field" id="pre-billing-needs" hidden>
-                <label for="preBillingNeeds">Vos besoins</label>
-                <textarea id="preBillingNeeds" name="preBillingNeeds" rows="3"></textarea>
-              </div>
-            </fieldset>
-
-            <fieldset class="panel" id="display-section">
-              <legend>Affichage</legend>
-              <div class="fields">
-                <div class="field">
-                  <label for="color">Couleur principale</label>
-                  <div class="color">
-                    <input id="color" name="color" type="color">
-                    <output id="color-value" for="color"></output>
+            <section class="form-step" data-label="Organisation" aria-labelledby="step-title-1">
+              <h3 class="form-step__title" id="step-title-1" tabindex="-1">Votre organisation et votre contact</h3>
+              <fieldset class="panel">
+                <legend>Votre organisation</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="organization">Nom de l’organisation <span class="required" aria-hidden="true">*</span></label>
+                    <input id="organization" name="organization" autocomplete="organization" required aria-describedby="organization-error">
+                    <p class="error" id="organization-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="structureType">Type de structure</label>
+                    <select id="structureType" name="structureType"></select>
+                  </div>
+                  <div class="field">
+                    <label for="country">Pays <span class="required" aria-hidden="true">*</span></label>
+                    <input id="country" name="country" autocomplete="country-name" required aria-describedby="country-error">
+                    <p class="error" id="country-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="address">Adresse</label>
+                    <input id="address" name="address" autocomplete="street-address">
                   </div>
                 </div>
-                <div class="field">
-                  <label for="dateFormat">Format de date</label>
-                  <select id="dateFormat" name="dateFormat"></select>
-                </div>
-                <div class="field field--wide">
-                  <label for="logo">Logo</label>
-                  <input id="logo" name="logo" type="file" accept="image/*" aria-describedby="logo-help logo-error">
-                  <p class="help" id="logo-help">PNG, JPG ou SVG, 2 Mo maximum. Le fichier sert à l’aperçu et reste sur votre appareil.</p>
-                  <p class="error" id="logo-error" role="alert"></p>
-                  <div class="logo-preview" id="logo-preview" hidden>
-                    <img id="logo-image" alt="Aperçu de votre logo">
-                    <span id="logo-name"></span>
-                    <button class="link-button" id="logo-remove" type="button">Retirer le logo</button>
+              </fieldset>
+              <fieldset class="panel">
+                <legend>Votre contact</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="fullName">Nom complet <span class="required" aria-hidden="true">*</span></label>
+                    <input id="fullName" name="fullName" autocomplete="name" required aria-describedby="fullName-error">
+                    <p class="error" id="fullName-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="email">E-mail professionnel <span class="required" aria-hidden="true">*</span></label>
+                    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    <p class="error" id="email-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="phone">Téléphone</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error">
+                    <p class="error" id="phone-error"></p>
                   </div>
                 </div>
-              </div>
-            </fieldset>
+              </fieldset>
+            </section>
 
-            <fieldset class="panel">
-              <legend>Informations complémentaires</legend>
-              <div class="field">
-                <label for="message">Besoins particuliers ou commentaire</label>
-                <textarea id="message" name="message" rows="4"></textarea>
-              </div>
-              <div class="field">
-                <label class="check" for="consent">
-                  <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
-                  <span>J’accepte que ces informations soient utilisées pour traiter ma demande. <span class="required" aria-hidden="true">*</span></span>
-                </label>
-                <p class="error" id="consent-error"></p>
-              </div>
-            </fieldset>
+            <section class="form-step" data-label="Abonnement" aria-labelledby="step-title-2" hidden>
+              <h3 class="form-step__title" id="step-title-2" tabindex="-1">Votre abonnement et votre instance</h3>
+              <fieldset class="panel">
+                <legend>Votre abonnement</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="request-trials">Essais cliniques</label>
+                    <input id="request-trials" type="number" inputmode="numeric" step="1">
+                  </div>
+                  <div class="field">
+                    <label for="request-users">Utilisateurs</label>
+                    <input id="request-users" type="number" inputmode="numeric" step="1">
+                  </div>
+                </div>
+                <p class="request-plan" id="request-plan" role="status"></p>
+              </fieldset>
+              <fieldset class="panel">
+                <legend>Instance</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="instanceName">Nom de l’instance <span class="required" aria-hidden="true">*</span></label>
+                    <input id="instanceName" name="instanceName" placeholder="CHU Exemple" autocomplete="off" maxlength="80" required aria-describedby="instanceName-error">
+                    <p class="error" id="instanceName-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="subdomain">Sous-domaine souhaité <span class="required" aria-hidden="true">*</span></label>
+                    <input id="subdomain" name="subdomain" placeholder="chu-exemple" autocomplete="off" autocapitalize="none" spellcheck="false" required aria-describedby="subdomain-help subdomain-error">
+                    <p class="help" id="subdomain-help">Minuscules, chiffres et tirets. Disponibilité à confirmer.</p>
+                    <p class="error" id="subdomain-error"></p>
+                  </div>
+                  <div class="field">
+                    <label for="language">Langue</label>
+                    <select id="language" name="language"></select>
+                  </div>
+                  <div class="field">
+                    <label for="startDate">Date de mise en service souhaitée</label>
+                    <input id="startDate" name="startDate" type="date" aria-describedby="startDate-error">
+                    <p class="error" id="startDate-error"></p>
+                  </div>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-step" data-label="Personnalisation" aria-labelledby="step-title-3" hidden>
+              <h3 class="form-step__title" id="step-title-3" tabindex="-1">Vos mots, vos options, votre affichage</h3>
+              <fieldset class="panel">
+                <legend>Wording</legend>
+                <p class="panel__intro">Remplacez nos termes par les vôtres. Laissez vide pour garder le terme d’origine.</p>
+                <div class="fields fields--three">
+                  <div class="field">
+                    <label for="trialLabel">Libellé « Essai »</label>
+                    <input id="trialLabel" name="trialLabel" placeholder="Étude, Protocole..." maxlength="30" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="patientLabel">Libellé « Patient »</label>
+                    <input id="patientLabel" name="patientLabel" placeholder="Participant, Sujet..." maxlength="30" autocomplete="off">
+                  </div>
+                  <div class="field">
+                    <label for="visitLabel">Libellé « Visite »</label>
+                    <input id="visitLabel" name="visitLabel" placeholder="Consultation..." maxlength="30" autocomplete="off">
+                  </div>
+                </div>
+              </fieldset>
+              <fieldset class="panel">
+                <legend>Comportement</legend>
+                <div class="checks" id="behavior-options"></div>
+              </fieldset>
+              <fieldset class="panel">
+                <legend>Préfacturation</legend>
+                <p class="panel__intro">Les modalités et le tarif de cette option restent à confirmer avec un commercial.</p>
+                <div class="checks" id="pre-billing-option"></div>
+                <div class="field" id="pre-billing-needs" hidden>
+                  <label for="preBillingNeeds">Vos besoins</label>
+                  <textarea id="preBillingNeeds" name="preBillingNeeds" rows="3"></textarea>
+                </div>
+              </fieldset>
+              <fieldset class="panel" id="display-section">
+                <legend>Affichage</legend>
+                <div class="fields">
+                  <div class="field">
+                    <label for="color">Couleur principale</label>
+                    <div class="color">
+                      <input id="color" name="color" type="color">
+                      <output id="color-value" for="color"></output>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="dateFormat">Format de date</label>
+                    <select id="dateFormat" name="dateFormat"></select>
+                  </div>
+                  <div class="field field--wide">
+                    <label for="logo">Logo</label>
+                    <div class="logo-drop">
+          <span data-icon="upload"></span>
+                    <strong>Déposez votre logo ici</strong>
+                    <span>ou cliquez pour choisir une image</span>
+                    <input id="logo" name="logo" type="file" accept="image/*" aria-describedby="logo-help logo-error">
+                  </div>
+                    <p class="help" id="logo-help">PNG, JPG ou SVG, 2 Mo maximum. Le fichier sert à l’aperçu et reste sur votre appareil.</p>
+                    <p class="error" id="logo-error" role="alert"></p>
+                    <div class="logo-preview" id="logo-preview" hidden>
+                      <img id="logo-image" alt="Aperçu de votre logo">
+                      <span id="logo-name"></span>
+                      <button class="link-button" id="logo-remove" type="button">Retirer le logo</button>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class="form-step" data-label="Finalisation" aria-labelledby="step-title-4" hidden>
+              <h3 class="form-step__title" id="step-title-4" tabindex="-1">Un dernier mot avant de relire</h3>
+              <fieldset class="panel">
+                <legend>Informations complémentaires</legend>
+                <div class="field">
+                  <label for="message">Besoins particuliers ou commentaire</label>
+                  <textarea id="message" name="message" rows="4"></textarea>
+                </div>
+                <div class="field">
+                  <label class="check" for="consent">
+                    <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error">
+                    <span>J’accepte que ces informations soient utilisées pour traiter ma demande. <span class="required" aria-hidden="true">*</span></span>
+                  </label>
+                  <p class="error" id="consent-error"></p>
+                </div>
+              </fieldset>
+            </section>
 
             <div class="submit">
-              <button class="button button--primary" type="submit">Relire ma demande</button>
+              <button class="button button--outline" id="step-previous" type="button" hidden>Précédent</button>
+              <button class="button button--primary" id="step-next" type="button">Continuer <span data-icon="chevron"></span></button>
+              <button class="button button--primary" id="step-submit" type="submit" hidden>Relire ma demande</button>
               <p class="form-status" id="form-status" role="alert"></p>
             </div>
           </form>
@@ -514,6 +546,12 @@
   <script src="js/site/request-form.js"></script>
   <script src="js/site/vocabulary.js"></script>
   <script src="js/site/contact-form.js"></script>
+  <script src="js/motion/motion.js"></script>
   <script src="js/theme/hero.js"></script>
+  <script src="js/motion/scroll.js"></script>
+  <script src="js/motion/pointer.js"></script>
+  <script src="js/motion/offer-motion.js"></script>
+  <script src="js/motion/form-feedback.js"></script>
+  <script src="js/motion/request-steps.js"></script>
 </body>
 </html>
