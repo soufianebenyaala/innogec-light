@@ -52,3 +52,24 @@
   .tracker__step:not(:last-child)::before { top: 50%; left: 14.5px; width: 3px; height: 100%; }
   .tracker__mark, .is-done > .tracker__mark, .is-current > .tracker__mark { justify-self: center; margin-block: 0; }
 }
+
+/* ---------- Finitions : profondeur douce, dégradés légers ---------- */
+.console { background: radial-gradient(900px circle at 100% 0, #dcf1e6, transparent) no-repeat var(--background); }
+.panel, .stats, .table-wrap, .notification { box-shadow: 0 2px 4px rgb(11 59 42 / 3%), 0 10px 26px rgb(11 59 42 / 6%); }
+.notification:hover { border-color: #7cc7a4; transform: translateY(-2px); }
+.sidebar nav a, .sidebar__logout { border-radius: 23px; }
+.sidebar nav a[aria-current] { background: linear-gradient(90deg, #cdebdc, var(--primary-light)); box-shadow: none; }
+.sidebar__action { background: linear-gradient(120deg, var(--primary), var(--primary-dark)); box-shadow: 0 8px 20px rgb(22 132 91 / 24%); }
+.button--primary { box-shadow: 0 6px 16px rgb(22 132 91 / 24%); }
+.button--primary:hover { box-shadow: 0 10px 24px rgb(22 132 91 / 36%); }
+.current { border-color: #7cc7a4; background: linear-gradient(180deg, #edf8f2, var(--surface) 46%); }
+.dropzone { border-radius: 26px; }
+.payment-state.is-confirmed { border-color: var(--primary); background: radial-gradient(420px circle at 0 0, #cdebdc, transparent), var(--surface); }
+.bank-detail--key { background: linear-gradient(110deg, #d8efe4, var(--primary-light)); }
+
+.login__aside { position: relative; overflow: hidden; background: radial-gradient(620px circle at 80% 12%, #1f9a6c, transparent), radial-gradient(560px circle at 10% 100%, #1b7f5a, transparent), var(--forest); }
+.login__art span { animation: pop .6s var(--ease) backwards; }
+.login__art span:nth-child(2) { animation-delay: .12s; }
+.login__art span:nth-child(3) { animation-delay: .24s; }
+.login__art span:nth-child(4) { animation-delay: .36s; }
+.login__art span:nth-child(5) { animation-delay: .48s; }

@@ -60,7 +60,7 @@ La session est propre à chaque onglet. On peut donc suivre le parcours en se d�
 | `js/site/`, `js/console/` | Interface du site et de la console |
 | `js/theme/` | Nom de la proposition, espace de stockage, visuels et animations |
 
-`console/`, `css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions. Une correction dans l'un de ces dossiers se copie dans les deux autres propositions.
+`css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions : une correction s'y copie dans les deux autres. Les propositions B et C partagent aussi `console/`, `css/site-base.css`, `css/motion.css` et `js/motion/`. Les pages `console/` de A sont les mêmes, sans les fichiers de mouvement.
 
 ### Réglages
 

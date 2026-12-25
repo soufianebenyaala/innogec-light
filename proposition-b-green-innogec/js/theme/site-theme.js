@@ -9,7 +9,11 @@ const SiteTheme = (() => {
     const max = Math.max(...plans.map(({ preset }) => preset.trials));
     const lit = Math.round((plan.preset.trials / max) * DOTS);
     return createElement('div', { className: 'plan-dots', attributes: { 'aria-hidden': 'true' } },
-      ...Array.from({ length: DOTS }, (item, index) => createElement('span', { className: index < lit ? 'is-on' : '' })));
+      ...Array.from({ length: DOTS }, (item, index) => {
+        const dot = createElement('span', { className: index < lit ? 'is-on' : '' });
+        dot.style.setProperty('--index', index);
+        return dot;
+      }));
   }
 
   /* Position d’un volume : chaque plan occupe un tiers de l’échelle. */

@@ -76,3 +76,33 @@
   .facts > div:nth-child(3) { border-left: 0; }
   .facts > div:nth-child(n + 3) { border-top: 1px solid var(--border); }
 }
+
+/* ---------- Finitions : bleu nuit en dégradé, bords lumineux ---------- */
+:root { --sidebar-bg: linear-gradient(180deg, var(--primary-dark), var(--night)); }
+.topbar__brand { background: var(--night); }
+@media (max-width: 1023px) { .topbar { background: var(--night); } }
+.panel, .table-wrap, .stat { box-shadow: 0 1px 2px rgb(11 36 68 / 5%), 0 8px 22px rgb(11 36 68 / 6%); }
+.stat { position: relative; overflow: hidden; }
+.stat::after { content: ''; position: absolute; top: -3px; left: 0; width: 100%; height: 3px; background: var(--bright); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.stat:hover { box-shadow: var(--shadow-lift); transform: translateY(-3px); }
+.stat:hover::after { transform: none; }
+.stat--work { background: linear-gradient(150deg, var(--primary), var(--primary-dark)); }
+.sidebar nav a:not([aria-current]) { position: relative; }
+.sidebar nav a:not([aria-current])::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--sky); transform: scaleY(0); transition: transform var(--medium) var(--ease); }
+.sidebar nav a:not([aria-current]):hover::before { transform: none; }
+.button--primary { background: linear-gradient(180deg, #2c70ba, var(--primary)); }
+.button--primary:hover { background: var(--primary-dark); box-shadow: 0 10px 24px rgb(36 99 166 / 32%); }
+.is-done > .tracker__mark { background: linear-gradient(90deg, var(--primary-dark), var(--primary)); }
+.is-current > .tracker__mark::after { display: none; }
+.is-current > .tracker__mark { animation: march 1s linear 6; }
+@keyframes march { to { background-position-x: 20px; } }
+.payment-state.is-confirmed { border-top: 4px solid var(--bright); background: linear-gradient(100deg, #dbeafb, var(--surface) 60%); }
+.bank-detail--key { background: linear-gradient(100deg, #dbeafb, var(--primary-light)); }
+
+.login__aside { position: relative; overflow: hidden; background: radial-gradient(720px circle at 90% 10%, rgb(47 134 234 / 70%), transparent), var(--grid), var(--night); background-size: auto, 56px 56px, 56px 56px, auto; }
+.login__art span { transform-origin: left; animation: login-bar .8s var(--ease) backwards; }
+.login__art span:nth-child(2) { animation-delay: .1s; }
+.login__art span:nth-child(3) { animation-delay: .2s; }
+.login__art span:nth-child(4) { animation-delay: .3s; }
+.login__art span:nth-child(5) { animation-delay: .4s; }
+@keyframes login-bar { from { transform: skewX(-24deg) scaleX(0); } }

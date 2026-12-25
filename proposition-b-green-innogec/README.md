@@ -7,7 +7,7 @@ HTML, CSS et JavaScript, sans dépendance ni étape de build. Ce dossier ne dép
 
 Une direction claire et rassurante aux couleurs d'Innogec : vert `#16845B`, vert foncé `#116344`, surfaces blanches et vert très clair, police Figtree, formes arrondies.
 
-Le fil conducteur est le calendrier de visites d'un essai : un point par visite. On le retrouve dans le hero, la taille des plans, l'échelle du simulateur et l'avancement des demandes. La console est blanche et aérée, avec un menu clair.
+Le fil conducteur est le calendrier de visites d'un essai : un point par visite. On le retrouve dans le hero, la taille des plans, l'échelle du simulateur, la barre de la demande et l'avancement des demandes. Dans le hero, le calendrier se remplit puis suit le pointeur, avec ses cartes flottantes.
 
 Le gris des textes secondaires est un peu plus foncé que le `#6B7280` proposé, pour rester lisible sur le vert clair.
 
@@ -36,7 +36,7 @@ La session est propre à chaque onglet. On peut donc suivre le parcours en se d�
 
 1. **Découvrir.** Parcourir la page d'accueil, les fonctions, les étapes et les plans.
 2. **Simuler.** Dans « Simulez votre offre », régler les essais et les utilisateurs. Le plan conseillé et son explication changent aussitôt. Cliquer sur « Continuer ma demande ».
-3. **Demander.** Remplir le formulaire, « Relire ma demande », puis « Confirmer et envoyer ». Une référence `IL-…` s'affiche. Cliquer sur « Accéder à mon espace client ».
+3. **Demander.** Remplir les quatre étapes avec « Continuer », « Relire ma demande », puis « Confirmer et envoyer ». Une référence `IL-…` s'affiche. Cliquer sur « Accéder à mon espace client ».
 4. **Client.** Se connecter avec le compte Client. La demande est sur le tableau de bord et dans « Mes demandes », avec son historique.
 5. **Administration.** Se connecter avec le compte Administration, ouvrir la demande, puis « Demander le paiement ». Le montant et les instructions complémentaires sont facultatifs.
 6. **Client.** Dans « Paiements », lire les instructions, copier la référence `PAY-IL-…`, déposer un PDF, JPG ou PNG de 10 Mo au plus, puis confirmer l'envoi.
@@ -56,13 +56,22 @@ La session est propre à chaque onglet. On peut donc suivre le parcours en se d�
 | `index.html` | Site public |
 | `console/` | Pages du client, et de l'administration dans `console/admin/` |
 | `css/site-base.css`, `css/site.css` | Site public : structure, puis identité visuelle |
+| `css/motion.css`, `js/motion/` | Mouvement : entrées, compteurs, curseurs, demande étape par étape |
 | `css/tokens.css`, `css/console-theme.css` | Couleurs, polices et identité de la console |
 | `css/shared/` | Composants et structure de la console |
 | `js/core/` | Règles métier, configuration, stockage |
 | `js/site/`, `js/console/` | Interface du site et de la console |
 | `js/theme/` | Nom de la proposition, espace de stockage, visuels et animations |
 
-`console/`, `css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions. Une correction dans l'un de ces dossiers se copie dans les deux autres propositions.
+`css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions : une correction s'y copie dans les deux autres. Les propositions B et C partagent aussi `console/`, `css/site-base.css`, `css/motion.css` et `js/motion/`. Les pages `console/` de A sont les mêmes, sans les fichiers de mouvement.
+
+### Mouvement
+
+Les scripts de `js/motion/` habillent les pages sans contenir de règle métier : prix, limites, contrôles de saisie et statuts restent dans `js/core/` et `js/site/`. Durées et courbe se règlent en tête de `css/motion.css`.
+
+- Si le système demande moins d'animations, tout s'affiche directement, sans mouvement.
+- Le bouton « Arrêter l'animation » du hero met les décors en pause. Ils s'arrêtent aussi quand ils sortent de l'écran.
+- Si les prix sont renseignés, le tarif défile d'un montant à l'autre quand le plan conseillé change.
 
 ### Réglages
 

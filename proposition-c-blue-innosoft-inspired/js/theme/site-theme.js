@@ -27,14 +27,16 @@ const SiteTheme = (() => {
       return zone;
     });
     const point = createElement('div', { className: 'plan-map__point' });
+    const area = createElement('div', { className: 'plan-map__area' }, ...zones, point,
+      createElement('p', { className: 'plan-map__axis plan-map__axis--y', text: 'Utilisateurs' }));
     byId('plan-map').append(
-      createElement('div', { className: 'plan-map__area' }, ...zones, point, createElement('p', { className: 'plan-map__axis plan-map__axis--y', text: 'Utilisateurs' })),
+      area,
       createElement('p', { className: 'plan-map__axis', text: 'Essais cliniques' }),
     );
     Offer.onChange((volumes, current) => {
       zones.forEach((zone) => zone.classList.toggle('is-active', zone.dataset.zone === current.id));
-      point.style.setProperty('--x', `${scale(volumes.trials)}%`);
-      point.style.setProperty('--y', `${scale(volumes.users)}%`);
+      area.style.setProperty('--x', `${scale(volumes.trials)}%`);
+      area.style.setProperty('--y', `${scale(volumes.users)}%`);
     });
   }
 
