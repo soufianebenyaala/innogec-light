@@ -1,11 +1,11 @@
-/* Visuels propres à la proposition C : barres inclinées et carte des plans. */
+/* Visuels propres à la proposition C : tiges à point et carte des plans. */
 const SiteTheme = (() => {
   const { byId, createElement } = Dom;
   const { plans } = INNOGEC_CONFIG;
   // La carte s’arrête à 100 : au-delà, le point reste au bord.
   const MAP_MAX = 100;
 
-  /* Deux barres : la part d’essais et la part d’utilisateurs couvertes par le plan. */
+  /* Deux tiges : la part d’essais et la part d’utilisateurs couvertes par le plan. */
   function planVisual(plan) {
     const bars = ['trials', 'users'].map((name) => {
       const bar = createElement('span');

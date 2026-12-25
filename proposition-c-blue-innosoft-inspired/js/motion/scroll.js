@@ -6,7 +6,7 @@
   const root = document.documentElement;
   const REVEALED = [
     '.section h2', '.section__lead', '.benefit', '.feature', '.plan', '.compare tbody tr', '.limits', '.demo__inner figure',
-    '.simulator', '.steps li', '.form-progress', '.request__aside', '.contact__form',
+    '.simulator', '.plan-compare', '.step-detail', '.faq__item', '.steps li', '.form-progress', '.request__aside', '.contact__form',
   ].join(',');
 
   // Longueur ramenée à 1, pour que toutes les icônes se tracent à la même vitesse (motion.css).
@@ -45,11 +45,13 @@
   const items = [...steps.children];
 
   function updateSteps() {
+    if (steps.dataset.chosen) return; // Le visiteur a choisi une étape.
     const box = steps.getBoundingClientRect();
     const start = window.innerHeight * 0.85;
     const distance = window.innerHeight * 0.4 + box.height * 0.6;
     const progress = Motion.canMove ? Math.min(Math.max((start - box.top) / distance, 0), 1) : 1;
     const reached = Math.round(progress * items.length);
+    steps.style.setProperty('--reached', reached / items.length);
     steps.style.setProperty('--progress', reached ? (reached - 1) / (items.length - 1) : 0);
     items.forEach((item, index) => {
       item.classList.toggle('is-lit', index < reached);
@@ -79,11 +81,14 @@
     const indicator = createElement('span', { className: 'nav__indicator', attributes: { 'aria-hidden': 'true' } });
     nav.prepend(indicator);
     function place() {
-      const link = nav.querySelector('[aria-current]:not(.button)');
+      const active = nav.querySelector('[aria-current]:not(.button)');
+      const link = active?.closest('.nav__group') ?? active;
       indicator.classList.toggle('is-visible', Boolean(link));
       if (!link) return;
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
+      const box = link.getBoundingClientRect();
+      const origin = indicator.offsetParent?.getBoundingClientRect().left ?? 0;
+      indicator.style.width = `${box.width}px`;
+      indicator.style.transform = `translateX(${box.left - origin}px)`;
     }
     new MutationObserver(place).observe(nav, { subtree: true, attributeFilter: ['aria-current'] });
     window.addEventListener('resize', place);
