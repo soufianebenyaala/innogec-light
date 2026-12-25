@@ -19,7 +19,7 @@ Pour les présenter, lancer un serveur à la racine :
 python3 -m http.server 8000
 ```
 
-Puis ouvrir <http://localhost:8000/propositions.html>. Cette page de choix sert à la présentation interne et aucune proposition n'y renvoie. Pour lancer une seule proposition :
+Puis ouvrir <http://localhost:8000>, qui mène à `propositions.html`. GitHub Pages fonctionne de la même façon. Cette page de choix sert à la présentation interne et aucune proposition n'y renvoie. Pour lancer une seule proposition :
 
 ```
 cd proposition-a-original-innogec-light && python3 -m http.server 8001
