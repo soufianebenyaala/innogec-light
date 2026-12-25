@@ -35,10 +35,8 @@
 
   /* ---------- Cartes flottantes ---------- */
 
-  const ringValue = createElement('strong');
-  const ring = createElement('div', { className: 'ring' }, ringValue);
-  ring.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 78 78"><circle cx="39" cy="39" r="33"/><circle cx="39" cy="39" r="33" pathLength="1"/></svg>');
-  byId('visit-ring').append(ring, createElement('small', { text: 'visites faites' }));
+  const gauge = Brand.createGauge('visites faites');
+  byId('visit-ring').append(gauge.node);
 
   const nextVisit = createElement('strong');
   byId('next-visit').append(
@@ -67,8 +65,8 @@
     nextVisit.textContent = next ?? 'Calendrier terminé';
 
     const ratio = Math.round((done / TOTAL) * 100);
-    ring.style.setProperty('--ratio', ratio / 100);
-    Motion.count(ringValue, { from: shownRatio, to: ratio, duration: 500, format: (value) => `${value} %` });
+    gauge.setRatio(ratio / 100);
+    Motion.count(gauge.value, { from: shownRatio, to: ratio, duration: 500, format: (value) => `${value} %` });
     shownRatio = ratio;
   }
 

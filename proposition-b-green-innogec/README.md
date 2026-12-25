@@ -5,9 +5,9 @@ HTML, CSS et JavaScript, sans dépendance ni étape de build. Ce dossier ne dép
 
 ## Design
 
-Une direction claire et rassurante aux couleurs d'Innogec : vert `#16845B`, vert foncé `#116344`, surfaces blanches et vert très clair, police Figtree, formes arrondies.
+Le nouveau logo vert d'Innogec Light donne le ton : vert forêt `#0C3B2E`, émeraude `#08805A`, menthe `#93E2B6`, police Lexend, surfaces blanches et formes arrondies.
 
-Le fil conducteur est le calendrier de visites d'un essai : un point par visite. On le retrouve dans le hero, la taille des plans, l'échelle du simulateur, la barre de la demande et l'avancement des demandes. Dans le hero, le calendrier se remplit puis suit le pointeur, avec ses cartes flottantes.
+L'arche du logo est le fil conducteur. Les étapes suivent une vague d'arches, chaque plan se mesure en arches, l'avancement des demandes se lit sur une arche, et les questions fréquentes s'ouvrent en la retournant. À l'arrivée, le logo se trace, puis son nom apparaît. Dans le hero, le calendrier de visites d'un essai se remplit puis suit le pointeur.
 
 Le gris des textes secondaires est un peu plus foncé que le `#6B7280` proposé, pour rester lisible sur le vert clair.
 
@@ -56,22 +56,33 @@ La session est propre à chaque onglet. On peut donc suivre le parcours en se d�
 | `index.html` | Site public |
 | `console/` | Pages du client, et de l'administration dans `console/admin/` |
 | `css/site-base.css`, `css/site.css` | Site public : structure, puis identité visuelle |
-| `css/motion.css`, `js/motion/` | Mouvement : entrées, compteurs, curseurs, demande étape par étape |
+| `css/motion.css`, `js/motion/` | Mouvement et confort : entrées, compteurs, sous-menus, questions fréquentes, demande étape par étape, aperçu des fichiers |
 | `css/tokens.css`, `css/console-theme.css` | Couleurs, polices et identité de la console |
 | `css/shared/` | Composants et structure de la console |
 | `js/core/` | Règles métier, configuration, stockage |
 | `js/site/`, `js/console/` | Interface du site et de la console |
 | `js/theme/` | Nom de la proposition, espace de stockage, visuels et animations |
 
-`css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions : une correction s'y copie dans les deux autres. Les propositions B et C partagent aussi `console/`, `css/site-base.css`, `css/motion.css` et `js/motion/`. Les pages `console/` de A sont les mêmes, sans les fichiers de mouvement.
+`css/shared/`, `js/core/`, `js/site/` et `js/console/` sont identiques dans les trois propositions : une correction s'y copie dans les deux autres. Les propositions B et C partagent aussi `console/` (sauf `login.html`, qui contient le logo), `css/site-base.css`, `css/motion.css` et `js/motion/`. Les pages `console/` de A sont les mêmes, sans les fichiers de mouvement.
 
 ### Mouvement
 
-Les scripts de `js/motion/` habillent les pages sans contenir de règle métier : prix, limites, contrôles de saisie et statuts restent dans `js/core/` et `js/site/`. Durées et courbe se règlent en tête de `css/motion.css`.
+Les scripts de `js/motion/` habillent les pages sans contenir de règle métier : prix, limites, contrôles de saisie et statuts restent dans `js/core/` et `js/site/`. Durées et courbe se règlent en tête de `css/motion.css`. Dans `js/theme/`, `brand.js` dessine la jauge en arche.
 
 - Si le système demande moins d'animations, tout s'affiche directement, sans mouvement.
 - Le bouton « Arrêter l'animation » du hero met les décors en pause. Ils s'arrêtent aussi quand ils sortent de l'écran.
+- La progression affichée au dépôt d'un fichier est sa lecture sur l'appareil. L'aperçu s'ouvre depuis le navigateur, et le fichier n'est pas transmis.
 - Si les prix sont renseignés, le tarif défile d'un montant à l'autre quand le plan conseillé change.
+
+### Logo
+
+Les tracés viennent du kit, sans modification. Le logo de l'en-tête et de la connexion est intégré à la page pour pouvoir s'animer, avec les mêmes tracés.
+
+| Fichier de `assets/` | Source dans le kit du logo |
+| --- | --- |
+| `logo.svg`, `logo-console.svg` | Arches, version horizontale |
+| `logo-inverse.svg` | Arches, version horizontale pour fond foncé |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png` | Arches, icônes |
 
 ### Réglages
 

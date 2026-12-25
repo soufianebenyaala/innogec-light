@@ -1,19 +1,18 @@
-/* Visuels propres à la proposition B : un point par essai, et une échelle commune aux volumes. */
+/* Visuels propres à la proposition B : une chaîne d’arches, et une échelle commune aux volumes. */
 const SiteTheme = (() => {
   const { byId, createElement } = Dom;
   const { plans } = INNOGEC_CONFIG;
-  const DOTS = 60;
+  const ARCHES = 16;
 
-  /* Points allumés en proportion du nombre d’essais proposé par le plan. */
+  /* Chaîne d’arches, comme celles du logo : sa longueur suit le nombre d’essais proposé par le plan. */
+  const CHAIN = `M0 24${Array.from({ length: ARCHES }, (item, index) => `a12 12 0 0 ${index % 2 ? 0 : 1} 24 0`).join('')}`;
+
   function planVisual(plan) {
     const max = Math.max(...plans.map(({ preset }) => preset.trials));
-    const lit = Math.round((plan.preset.trials / max) * DOTS);
-    return createElement('div', { className: 'plan-dots', attributes: { 'aria-hidden': 'true' } },
-      ...Array.from({ length: DOTS }, (item, index) => {
-        const dot = createElement('span', { className: index < lit ? 'is-on' : '' });
-        dot.style.setProperty('--index', index);
-        return dot;
-      }));
+    const visual = createElement('div', { className: 'plan-chain', attributes: { 'aria-hidden': 'true' } });
+    visual.innerHTML = `<svg viewBox="-5 6 394 36"><path d="${CHAIN}"/><path pathLength="1" d="${CHAIN}"/></svg>`;
+    visual.style.setProperty('--ratio', plan.preset.trials / max);
+    return visual;
   }
 
   /* Position d’un volume : chaque plan occupe un tiers de l’échelle. */

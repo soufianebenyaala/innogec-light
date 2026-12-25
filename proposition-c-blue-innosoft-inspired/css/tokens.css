@@ -1,49 +1,64 @@
-/* Proposition C : bleus d’entreprise, angles nets et structure visible. */
+/* Proposition C : bleus du logo « ig », approfondis pour l’interface. Police de sa charte. */
 @font-face {
-  font-family: 'Archivo';
-  src: url('../assets/fonts/archivo-latin.woff2') format('woff2');
-  font-weight: 100 900;
-  font-stretch: 62% 125%;
+  font-family: 'Figtree';
+  src: url('../assets/fonts/figtree-latin.woff2') format('woff2');
+  font-weight: 300 900;
   font-display: swap;
 }
+/* Police système aux mêmes dimensions : le texte ne bouge pas quand la police arrive. */
+@font-face {
+  font-family: 'Figtree repli';
+  src: local('Arial'), local('Liberation Sans');
+  font-weight: 100 500;
+  size-adjust: 100.8%;
+  ascent-override: 94.2%;
+  descent-override: 24.8%;
+  line-gap-override: 0.0%;
+}
+@font-face {
+  font-family: 'Figtree repli';
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  font-weight: 600 900;
+  size-adjust: 94.8%;
+  ascent-override: 100.2%;
+  descent-override: 26.4%;
+  line-gap-override: 0.0%;
+}
 :root {
-  --primary: #2463a6;
-  --primary-dark: #174574;
-  --primary-light: #edf4fc;
+  --primary: #1f69a0;
+  --primary-dark: #1c4568;
+  --primary-light: #eaf3fa;
   --on-primary: #fff;
-  --accent: #7fb0e3;
-  --background: #f8fafc;
+  --accent: #7dbbe4;
+  --background: #f1f4f7;
   --surface: #fff;
-  --text-primary: #1f2937;
-  --text-secondary: #5b6474; /* Un peu plus foncé que #6B7280, pour rester lisible sur le bleu clair. */
-  --border: #dfe5ec;
-  --control-border: #8592a3;
-  --focus: #2463a6;
-  --link: #1d5590;
+  --text-primary: #17293a;
+  --text-secondary: #526476;
+  --border: #d9e2ea;
+  --control-border: #7d90a2;
+  --focus: #1f69a0;
+  --link: #1b5c8e;
 
-  --title-font: 'Archivo', 'Segoe UI', sans-serif;
-  --body-font: 'Archivo', 'Segoe UI', sans-serif;
-  --radius-panel: 4px;
-  --radius-control: 4px;
-  --radius-button: 4px;
-  --radius-badge: 3px;
-  --radius-track: 0;
-  --radius-thumb: 3px;
+  --title-font: 'Figtree', 'Figtree repli', system-ui, 'Segoe UI', sans-serif;
+  --body-font: 'Figtree', 'Figtree repli', system-ui, 'Segoe UI', sans-serif;
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --radius-button: 8px;
+  --radius-badge: 6px;
 
-  --neutral-bg: #e8edf3; --neutral-text: #3a4656;
-  --active-bg: #d6e6f8; --active-text: #123c68;
+  --neutral-bg: #e5ebf1; --neutral-text: #364757;
+  --active-bg: #d2e7f7; --active-text: #143f61;
   --warning-bg: #fff0cf; --warning-text: #764700;
   --success-bg: #d9f0e3; --success-text: #14532f;
   --danger-bg: #fde7e4; --danger-text: #8f2015;
   --danger: #b42318;
-  --header-height: 68px;
+  --header-height: 72px;
 
-  --night: #0b2444;
-  --bright: #2f86ea;
-  --sky: #8cc4ff;
-  --radius-mark: 6px;
-  --shadow-soft: 0 1px 2px rgb(11 36 68 / 8%), 0 10px 28px rgb(11 36 68 / 9%);
-  --shadow-lift: 0 2px 4px rgb(11 36 68 / 8%), 0 24px 48px rgb(11 36 68 / 20%);
-  --grid: linear-gradient(rgb(140 196 255 / 9%) 1px, transparent 1px), linear-gradient(90deg, rgb(140 196 255 / 9%) 1px, transparent 1px);
+  --slate: #254560;
+  --night: #0c2740;
+  --bright: #2a8ad0;
+  --sky: #8ccbf2;
+  --radius-mark: 50%;
+  --shadow-soft: 0 1px 2px rgb(12 39 64 / 7%), 0 10px 28px rgb(12 39 64 / 8%);
+  --shadow-lift: 0 2px 4px rgb(12 39 64 / 8%), 0 24px 48px rgb(12 39 64 / 19%);
 }
-h1, h2, h3 { font-stretch: 110%; }

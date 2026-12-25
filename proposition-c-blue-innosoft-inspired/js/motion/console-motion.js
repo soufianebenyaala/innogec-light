@@ -14,6 +14,26 @@
     });
   }
 
+  /* Tableau de bord : part du parcours déjà franchie. La page est redessinée à chaque changement. */
+  const request = byId('current-request');
+  function addGauge() {
+    const head = request.querySelector('.current__head');
+    if (!head || request.querySelector('.gauge')) return;
+    const steps = [...request.querySelectorAll('.tracker__step')];
+    const done = steps.filter((step) => step.classList.contains('is-done')).length;
+    const gauge = Brand.createGauge('étapes franchies');
+    gauge.value.textContent = `${done}/${steps.length}`;
+    gauge.setRatio(0);
+    head.append(gauge.node);
+    request.classList.add('has-gauge');
+    void gauge.node.offsetWidth; // L’arrivée part de zéro.
+    gauge.setRatio(done / steps.length);
+  }
+  if (request) {
+    addGauge();
+    new MutationObserver(addGauge).observe(request, { childList: true });
+  }
+
   /* Le formulaire disparaît après l’envoi : l’état du paiement prend le relais, avec une coche. */
   const proof = byId('proof-section');
   if (!proof) return;
