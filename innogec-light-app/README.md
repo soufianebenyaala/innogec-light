@@ -81,11 +81,24 @@ npm start
 
 Le site est alors sur http://localhost:4200.
 
+## Organisation du frontend
+
+Un dossier par composant, avec ses quatre fichiers (`login.component.ts`, `.html`, `.css`, `.spec.ts`). `ng generate component` crée les mêmes.
+
+| Dossier de `src/app` | Contenu |
+| --- | --- |
+| `core` | Règles, modèles et état partagé. `core/services` : un service par domaine pour appeler le backend |
+| `shared` | Composants réutilisables |
+| `site` | Site public, avec une étape de la demande par composant dans `site/request` |
+| `console` | Connexion, espace client (`customer`) et administration (`admin`) |
+
+Les styles communs à plusieurs composants sont dans `src/styles`, les aides des tests dans `src/testing`.
+
 ## Tester
 
 ```sh
 cd innogec-light-backend && ./mvnw verify                  # Docker doit tourner
-cd innogec-light-frontend && npm test -- --watch=false
+cd innogec-light-frontend && npm run lint && npm test -- --watch=false
 ```
 
 Sur GitHub, les workflows « Backend » et « Frontend » lancent ces tests séparément, chacun quand son dossier change.

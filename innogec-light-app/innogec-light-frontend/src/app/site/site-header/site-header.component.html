@@ -1,0 +1,61 @@
+<div class="container header__inner">
+  <a class="brand" routerLink="/" fragment="accueil"><app-logo label="Innogec Light, haut de page" [width]="203" [height]="36" /></a>
+  <button
+    #toggle
+    class="menu-toggle"
+    type="button"
+    aria-controls="main-nav"
+    [attr.aria-label]="isMenuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+    [attr.aria-expanded]="isMenuOpen()"
+    (click)="isMenuOpen.set(!isMenuOpen())"
+  >
+    <span></span><span></span><span></span>
+  </button>
+  <nav #nav class="nav" id="main-nav" aria-label="Navigation principale" [class.is-open]="isMenuOpen()">
+    <span #indicator class="nav__indicator" aria-hidden="true"></span>
+    @for (item of items; track item.id) {
+      @if (item.links) {
+        <!-- Survol et Échap complètent le bouton du sous-menu, qui reçoit le focus. -->
+        <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+        <div
+          class="nav__group"
+          [attr.data-section]="item.id"
+          (pointerenter)="hover($event, item.id)"
+          (pointerleave)="leave($event)"
+          (focusout)="blur($event)"
+          (keydown.escape)="closeGroup($event, item.id, more)"
+        >
+          <a routerLink="/" [fragment]="item.id" [attr.aria-current]="active() === item.id || null" (click)="closeAll()">{{ item.label }}</a>
+          <button
+            #more
+            class="nav__more"
+            type="button"
+            [attr.aria-controls]="'menu-' + item.id"
+            [attr.aria-label]="'Rubriques de « ' + item.label + ' »'"
+            [attr.aria-expanded]="openGroup() === item.id"
+            (click)="toggleGroup($event, item.id)"
+          >
+            <app-icon name="chevron" />
+          </button>
+          <div class="nav__panel" [id]="'menu-' + item.id">
+            @for (link of item.links; track link.id) {
+              <a routerLink="/" [fragment]="link.id" (click)="closeAll()">
+                <app-icon [name]="link.icon" />
+                <span><strong>{{ link.label }}</strong><small>{{ link.text }}</small></span>
+              </a>
+            }
+          </div>
+        </div>
+      } @else {
+        <a routerLink="/" [fragment]="item.id" [attr.data-section]="item.id" [attr.aria-current]="active() === item.id || null" (click)="closeAll()">{{ item.label }}</a>
+      }
+    }
+    @if (session.account()) {
+      <a class="nav__account" [routerLink]="session.home()">Mon compte</a>
+    } @else {
+      <a class="nav__account" routerLink="/connexion">Connexion</a>
+    }
+    <a class="button button--primary" routerLink="/" fragment="demande" (click)="closeAll()">Commencer</a>
+  </nav>
+</div>
+<span class="scroll-progress" aria-hidden="true"></span>

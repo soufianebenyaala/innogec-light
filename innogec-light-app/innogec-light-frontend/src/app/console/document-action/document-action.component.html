@@ -1,0 +1,11 @@
+@switch (row().action) {
+  @case ('instructions') {
+    <a class="text-link" routerLink="/espace/paiements" [queryParams]="{ ref: row().request.reference }">Consulter</a>
+  }
+  @case ('download') {
+    <button class="link-button" type="button" [attr.aria-label]="'Télécharger ' + row().name" (click)="download()">Télécharger</button>
+  }
+  @case ('open') {
+    <button class="link-button" type="button" [attr.aria-label]="'Ouvrir ' + row().name" (click)="open()">Ouvrir</button>
+  }
+}

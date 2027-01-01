@@ -1,0 +1,126 @@
+.steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  margin-top: 52px;
+  counter-reset: step;
+}
+.steps::before,
+.steps::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -10px;
+  right: -10px;
+  aspect-ratio: 1220 / 210;
+  background: #c9e2d6;
+  mask: var(--wave-steps) 0 0 / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.steps::after {
+  background: linear-gradient(90deg, var(--forest), var(--primary) 60%, #35b083);
+  clip-path: inset(0 calc(100% - var(--reached, 0) * 100%) 0 0);
+  transition: clip-path 0.7s var(--ease);
+}
+.steps li {
+  position: relative;
+  z-index: 1;
+  padding: 0 8px;
+  counter-increment: step;
+  text-align: center;
+}
+.steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  aspect-ratio: 1;
+  margin: calc(8.6vw - 28px) auto;
+  margin-block: calc((min(100vw - 40px, 1200px) * 0.175 - 56px) / 2)
+    calc((min(100vw - 40px, 1200px) * 0.175 - 56px) / 2 + 14px);
+  border-radius: 50%;
+  color: #587268;
+  font-size: 1.75rem;
+  font-weight: 500;
+  transition:
+    color var(--medium),
+    background-color var(--medium),
+    scale var(--medium) var(--spring);
+}
+.steps li.is-lit::before {
+  color: var(--forest);
+}
+.steps li.is-current::before {
+  background: var(--primary);
+  color: #fff;
+}
+.steps li:hover::before {
+  scale: 1.14;
+}
+.steps h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.steps p {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+@media (max-width: 1139px) {
+  /* Deux colonnes, puis une : la ligne d’arches devient une ligne simple. */
+  .steps {
+    grid-template: repeat(4, auto) / repeat(2, minmax(0, 1fr));
+    grid-auto-flow: column;
+    column-gap: 48px;
+  }
+  .steps::before,
+  .steps::after {
+    display: none;
+  }
+  .steps li {
+    min-height: 104px;
+    padding: 4px 8px 16px 78px;
+    text-align: left;
+  }
+  .steps li::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 54px;
+    margin: 0;
+    border-radius: var(--arch);
+    background: #d5e9df;
+    font-size: 1.25rem;
+  }
+  .steps li:nth-child(even)::before {
+    border-radius: var(--arch-turned);
+  }
+  .steps li.is-lit::before {
+    background: var(--primary);
+    color: #fff;
+  }
+  .steps li::after {
+    content: '';
+    position: absolute;
+    top: 54px;
+    bottom: 0;
+    left: 24px;
+    width: 6px;
+    background: #d5e9df;
+  }
+  .steps li.is-lit:not(.is-current)::after {
+    background: var(--primary);
+  }
+  .steps li:nth-child(4n)::after {
+    display: none;
+  }
+}
+@media (max-width: 699px) {
+  .steps {
+    display: block;
+  }
+  .steps li:nth-child(4)::after {
+    display: block;
+  }
+}

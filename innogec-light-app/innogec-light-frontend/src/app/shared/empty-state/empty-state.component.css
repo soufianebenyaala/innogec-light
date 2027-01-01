@@ -1,0 +1,12 @@
+.empty__icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-light);
+  color: var(--primary);
+}
+:host h3 {
+  margin: 6px 0 0;
+}

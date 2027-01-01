@@ -1,0 +1,20 @@
+.button--danger:hover {
+  background: var(--danger-text);
+}
+.dialog > p {
+  margin-top: 10px;
+}
+.dialog .field {
+  margin-top: 18px;
+}
+.dialog .form-status {
+  margin-top: 14px;
+}
+.dialog .actions {
+  margin-top: 20px;
+}
+@media (max-width: 599px) {
+  .dialog .button {
+    width: 100%;
+  }
+}

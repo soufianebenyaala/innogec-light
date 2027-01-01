@@ -1,0 +1,9 @@
+.google {
+  width: 100%;
+  border: 1px solid var(--control-border);
+  background: #fff;
+  color: #1f1f1f;
+}
+.google:hover {
+  background: var(--primary-light);
+}

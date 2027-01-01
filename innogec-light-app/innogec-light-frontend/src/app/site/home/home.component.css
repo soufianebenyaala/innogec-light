@@ -1,0 +1,10 @@
+.section {
+  padding-block: clamp(60px, 8vw, 112px);
+}
+.section--soft {
+  background: var(--background);
+}
+.section--soft,
+.section--tint {
+  border-radius: clamp(28px, 5vw, 72px);
+}

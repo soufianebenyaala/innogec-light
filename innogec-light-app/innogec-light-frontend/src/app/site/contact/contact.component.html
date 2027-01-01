@@ -1,0 +1,32 @@
+<div class="container">
+  <div class="contact">
+    <div>
+      <h2>Parlez-nous de votre projet</h2>
+      <p class="section__lead">Une question sur les plans, les volumes ou une fonction ? Un commercial reprend votre simulation avec vous.</p>
+      <p><a href="mailto:Communication@innosoft.fr">Communication&#64;innosoft.fr</a></p>
+    </div>
+    <div>
+      @if (sentBy(); as name) {
+        <div class="panel contact__done">
+          <h3 tabindex="-1">Votre message est envoyé</h3>
+          <p>Merci {{ name }}. Notre équipe vous répondra par e-mail.</p>
+          <button class="button button--outline" type="button" (click)="sentBy.set('')">Écrire un autre message</button>
+        </div>
+      } @else {
+        <form class="panel contact__form" novalidate [formGroup]="form" (ngSubmit)="send()">
+          <div class="fields">
+            <app-field fieldId="contactName" label="Nom complet" autocomplete="name" [maxlength]="160" [required]="true" [control]="form.controls.name" />
+            <app-field fieldId="contactEmail" label="E-mail professionnel" type="email" autocomplete="email" [required]="true" [control]="form.controls.email" />
+            <app-field fieldId="contactOrganization" label="Organisation" autocomplete="organization" [maxlength]="160" [control]="form.controls.organization" />
+            <app-field fieldId="contactTopic" label="Sujet" type="select" [options]="topics" [control]="form.controls.topic" />
+          </div>
+          <app-field fieldId="contactMessage" label="Message" type="textarea" [rows]="5" [maxlength]="4000" [required]="true" [control]="form.controls.message" />
+          <div class="submit">
+            <button class="button button--primary" type="submit" [disabled]="isBusy()">Envoyer mon message</button>
+            <p class="form-status" role="alert">{{ status() }}</p>
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</div>

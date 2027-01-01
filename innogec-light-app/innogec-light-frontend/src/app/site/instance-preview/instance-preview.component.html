@@ -1,0 +1,35 @@
+<div class="instance__bar">
+  @if (settings().logoUrl) {
+    <img class="instance__logo" alt="" [src]="settings().logoUrl" />
+  }
+  <span class="instance__name">{{ settings().name || texts().defaultName }}</span>
+</div>
+<div class="instance__tabs">
+  <span class="is-current" [appReplay]="labels().trial">{{ labels().trial }}</span>
+  <span [appReplay]="labels().patient">{{ labels().patient }}</span>
+  <span [appReplay]="labels().visit">{{ labels().visit }}</span>
+  @if (settings().preBilling) {
+    <span>{{ texts().preBilling }}</span>
+  }
+</div>
+<div class="instance__body">
+  @if (settings().visitAlerts) {
+    <p class="instance__alert">{{ labels().visit }} CARDIO-01 {{ texts().alert }}</p>
+  }
+  @for (trial of trials(); track trial.code) {
+    <div class="instance__row">
+      <div class="instance__trial">
+        <strong>{{ trial.code }}</strong>
+        <span>{{ labels().patient }} : {{ trial.included }}/{{ trial.target }} {{ texts().included }}</span>
+      </div>
+      <div class="instance__progress"><span [style.width.%]="trial.percent"></span></div>
+      <div class="instance__visit">
+        <span>{{ labels().visit }}</span>
+        <strong>{{ trial.day }}</strong>
+      </div>
+    </div>
+  }
+  @if (settings().mandatoryCriteria) {
+    <p class="instance__criteria">{{ texts().criteria }} *</p>
+  }
+</div>

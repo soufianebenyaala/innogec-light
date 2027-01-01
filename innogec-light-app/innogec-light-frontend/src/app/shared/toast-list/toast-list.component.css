@@ -1,0 +1,12 @@
+.toasts {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 50;
+  display: grid;
+  gap: 10px;
+  width: min(100% - 40px, 400px);
+}
+.toast--danger {
+  background: var(--danger);
+}

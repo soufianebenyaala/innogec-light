@@ -1,0 +1,15 @@
+.status-card {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.status-card__text {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.status-card .callout {
+  width: 100%;
+}
+.status-card .actions:empty {
+  display: none;
+}

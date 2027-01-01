@@ -1,0 +1,8 @@
+<span class="confirm-mark" aria-hidden="true"><app-icon name="check" /></span>
+<h2 tabindex="-1">{{ result().title }}</h2>
+<p class="done-reference">Référence <strong id="done-reference">{{ result().reference }}</strong></p>
+<p>{{ result().text }}</p>
+<div class="actions done-actions">
+  <a class="button button--primary" [routerLink]="['/espace/demandes', result().reference]">Accéder à mon espace client</a>
+  <button class="button button--outline" type="button" (click)="restarted.emit()">Faire une autre demande</button>
+</div>

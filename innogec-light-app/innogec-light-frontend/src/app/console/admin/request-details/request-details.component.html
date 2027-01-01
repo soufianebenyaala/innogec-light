@@ -1,0 +1,94 @@
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a routerLink="/administration/demandes">Demandes</a></nav>
+<app-load-state [resource]="resource" missingTitle="Demande introuvable" missingText="Cette référence n’existe pas.">
+  <a class="button button--outline" routerLink="/administration/demandes">Voir les demandes</a>
+</app-load-state>
+@if (request(); as request) {
+  <div class="page-head">
+    <div>
+      <h1>Demande {{ request.reference }}</h1>
+      <p class="page-head__lead">{{ request.form.organization }}, plan {{ planName(plans(), request.planId) }}, envoyée le {{ date(request.submittedAt!) }}</p>
+    </div>
+    <p><app-badge [status]="statuses[request.status]" /></p>
+  </div>
+  <section class="panel decision">
+    <h2>Décision</h2>
+    @if (hints[request.status]; as hint) {
+      <p class="callout">{{ hint }}</p>
+    }
+    <div class="actions">
+      @for (button of buttons(); track button.id) {
+        <button class="button {{ button.style }}" type="button" (click)="open(button.id)"><app-icon [name]="button.icon" /><span>{{ button.label }}</span></button>
+      }
+    </div>
+    <p class="help">Vos décisions changent le statut de la demande et préviennent le client. Elles ne contrôlent aucune opération bancaire et n’activent aucune instance.</p>
+  </section>
+  <section class="panel" aria-label="Avancement"><app-tracker [request]="request" /></section>
+  <div class="split">
+    <div class="split__main">
+      <section class="panel">
+        <div class="panel__head">
+          <h2>Paiement</h2>
+          <app-badge [status]="paymentStatuses[request.paymentStatus]" />
+        </div>
+        <app-summary-list [rows]="paymentRows()" />
+        @if (hasGap()) {
+          <p class="callout callout--warning">Le montant déclaré est différent du montant demandé.</p>
+        }
+        <h3>Justificatif</h3>
+        @if (proof(); as proof) {
+          <p>{{ proof.name }}, {{ typeLabel(proof.mime) }}, {{ size(proof.size) }}</p>
+          @if (proof.sample) {
+            <p class="callout" id="proof-unavailable">Donnée fictive de démonstration : aucun fichier n’est joint.</p>
+          } @else {
+            @if (imageUrl()) {
+              <img class="proof-image" [src]="imageUrl()" alt="Justificatif envoyé par le client" />
+            }
+            <button class="button button--outline" id="proof-open" type="button" (click)="opener.open(proof)">Ouvrir le justificatif</button>
+          }
+        } @else {
+          <p>Le client n’a pas encore envoyé de justificatif.</p>
+        }
+      </section>
+      <section class="panel">
+        <h2>Échanges avec le client</h2>
+        <app-conversation viewer="ADMIN" [request]="request" />
+        <form class="reply" novalidate (submit)="$event.preventDefault(); send(false)">
+          <app-field fieldId="comment" label="Message visible par le client" type="textarea" [maxlength]="4000" [control]="comment" />
+          <button class="button button--outline" type="submit" [disabled]="isBusy()">Envoyer au client</button>
+        </form>
+      </section>
+      <app-detail-cards [request]="request" [names]="sections" />
+    </div>
+    <div class="split__side">
+      <section class="panel internal">
+        <div class="panel__head">
+          <h2>Commentaires internes</h2>
+          <span class="tag tag--private"><app-icon name="lock" />Privé</span>
+        </div>
+        <p class="help">Le client ne les voit jamais.</p>
+        <ul class="internal__list">
+          @for (item of request.internalComments; track $index) {
+            <li>
+              <p>{{ item.text }}</p>
+              <span class="muted">{{ dateTime(item.at) }}</span>
+            </li>
+          } @empty {
+            <li class="muted">Aucun commentaire interne.</li>
+          }
+        </ul>
+        <form class="reply" novalidate (submit)="$event.preventDefault(); send(true)">
+          <app-field fieldId="internal" label="Nouveau commentaire interne" type="textarea" [rows]="2" [maxlength]="4000" [control]="internal" />
+          <button class="button button--outline" type="submit" [disabled]="isBusy()">Ajouter</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Documents</h2>
+        <app-document-list [request]="request" [withInstructions]="false" />
+      </section>
+      <section class="panel">
+        <h2>Historique</h2>
+        <app-timeline [request]="request" />
+      </section>
+    </div>
+  </div>
+}

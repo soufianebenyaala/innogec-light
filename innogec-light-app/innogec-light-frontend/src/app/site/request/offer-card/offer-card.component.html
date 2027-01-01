@@ -1,0 +1,12 @@
+<p class="offer-card__label">Offre simulée</p>
+<p class="offer-card__plan">{{ offer.plan().name }}</p>
+<p>{{ details() }}</p>
+<a routerLink="/" fragment="simulateur">Modifier la simulation</a>
+<div class="progress">
+  <div class="progress__people" aria-hidden="true">
+    @for (isFilled of required(); track $index) {
+      <span class="person" [class.is-lit]="isFilled"></span>
+    }
+  </div>
+  <p>{{ progressText() }}</p>
+</div>

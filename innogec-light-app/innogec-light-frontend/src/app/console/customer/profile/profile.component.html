@@ -1,0 +1,29 @@
+<div class="page-head">
+  <div>
+    <h1>Profil</h1>
+    <p class="page-head__lead">Ces coordonnées préremplissent vos prochaines demandes.</p>
+  </div>
+</div>
+<form class="panel form-panel" [formGroup]="form" novalidate (ngSubmit)="save()">
+  <div class="fields">
+    <app-field fieldId="fullName" label="Nom du contact" autocomplete="name" [maxlength]="160" [required]="true" [control]="form.controls.fullName" />
+    <app-field fieldId="organization" label="Organisation" autocomplete="organization" [maxlength]="160" [required]="true" [control]="form.controls.organization" />
+    <app-field
+      fieldId="contactEmail"
+      label="E-mail de contact"
+      type="email"
+      autocomplete="email"
+      [required]="true"
+      [control]="form.controls.contactEmail"
+      [hint]="'Votre e-mail de connexion reste ' + session.account()?.email + '.'"
+    />
+    <app-field fieldId="phone" label="Téléphone" type="tel" autocomplete="tel" [maxlength]="40" [control]="form.controls.phone" />
+    <app-field fieldId="address" label="Adresse" autocomplete="street-address" [maxlength]="300" [control]="form.controls.address" />
+    <app-field fieldId="country" label="Pays" autocomplete="country-name" [maxlength]="100" [required]="true" [control]="form.controls.country" />
+  </div>
+  <p class="form-status" role="alert">{{ status() }}</p>
+  <div class="actions">
+    <button class="button button--primary" type="submit" [disabled]="isBusy()">Enregistrer</button>
+    <button class="button button--outline" type="button" (click)="reset()">Annuler les modifications</button>
+  </div>
+</form>

@@ -1,0 +1,7 @@
+@for (label of labels(); track label) {
+  <li [class.is-done]="$index < position() || isDone()" [class.is-current]="$index === position() && !isDone()" [attr.aria-current]="$index === position() ? 'step' : null">
+    <button class="form-progress__button" type="button" [disabled]="isDone() || $index > furthest()" (click)="opened.emit($index)">
+      <span class="form-progress__mark" aria-hidden="true"></span><span>{{ label }}</span>
+    </button>
+  </li>
+}

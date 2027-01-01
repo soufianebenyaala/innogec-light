@@ -1,0 +1,55 @@
+.stats--admin .stat {
+  padding-inline: 14px;
+}
+.dashboard__wide {
+  grid-column: 1 / -1;
+}
+
+.queue li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border);
+}
+.queue li:first-child {
+  border-top: 0;
+}
+.queue li > div {
+  display: grid;
+}
+.breakdown a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  color: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+}
+.breakdown a:hover .breakdown__label {
+  text-decoration: underline;
+}
+.breakdown strong {
+  text-align: right;
+}
+.bar {
+  height: 12px;
+  border-left: 1px solid var(--control-border);
+}
+.bar__fill {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--bar, var(--primary));
+}
+.timeline--columns {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  column-gap: 24px;
+}
+.timeline--columns .timeline__item::after {
+  display: none;
+}

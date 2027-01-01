@@ -1,0 +1,35 @@
+:host {
+  grid-column: 1 / -1;
+}
+.logo-preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 14px;
+}
+.logo-preview img {
+  width: 120px;
+  height: 64px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  object-fit: contain;
+}
+.logo-drop input[type='file']:not(.visually-hidden) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.logo-drop:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.logo-preview:not([hidden]) {
+  animation: rise var(--medium) var(--ease);
+}

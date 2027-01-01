@@ -1,0 +1,98 @@
+<app-skip-link />
+<header class="topbar">
+  <button
+    class="icon-button topbar__toggle"
+    type="button"
+    aria-controls="sidebar"
+    [attr.aria-label]="isMenuOpen() ? 'Fermer le menu' : 'Ouvrir le menu'"
+    [attr.aria-expanded]="isMenuOpen()"
+    (click)="isMenuOpen.set(!isMenuOpen())"
+  >
+    <app-icon name="menu" />
+  </button>
+  <a class="topbar__brand" [routerLink]="session.home()"><img src="assets/logo-console.svg" alt="Innogec Light, tableau de bord" height="32" /></a>
+  <span class="topbar__space">{{ space() }}</span>
+  <span class="topbar__organization">{{ account()?.profile?.organization }}</span>
+  @if (isCustomer()) {
+    <a class="icon-button topbar__bell" routerLink="/espace/notifications" [attr.aria-label]="bellLabel()">
+      <app-icon name="bell" />
+      @if (unread()) {
+        <span class="count" aria-hidden="true">{{ unread() }}</span>
+      }
+    </a>
+  }
+  <!-- Échap est saisi ici pour tout le menu, dont les boutons reçoivent le focus. -->
+  <!-- eslint-disable-next-line @angular-eslint/template/interactive-supports-focus -->
+  <div #userMenu class="user-menu" (keydown.escape)="isUserMenuOpen.set(false); userButton.focus()">
+    <button
+      #userButton
+      class="user-menu__button"
+      type="button"
+      aria-controls="user-menu"
+      [attr.aria-expanded]="isUserMenuOpen()"
+      [attr.aria-label]="'Menu de ' + name()"
+      (click)="isUserMenuOpen.set(!isUserMenuOpen())"
+    >
+      <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+      <span class="user-menu__name">{{ name() }}</span>
+    </button>
+    <!-- Choisir une entrée, au clic ou au clavier, ferme le menu. -->
+    <!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+    <div class="user-menu__panel" id="user-menu" [hidden]="!isUserMenuOpen()" (click)="isUserMenuOpen.set(false)">
+      <p class="user-menu__identity">
+        <strong>{{ name() }}</strong>
+        <span>{{ account()?.email }}</span>
+      </p>
+      @if (isCustomer()) {
+        <a routerLink="/espace/profil"><app-icon name="user" />Mon profil</a>
+      }
+      <a routerLink="/"><app-icon name="external" />Voir le site public</a>
+      <button class="user-menu__logout" type="button" (click)="logout()"><app-icon name="logout" /><span>Déconnexion</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- Choisir une entrée, au clic ou au clavier, ferme le menu. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<aside class="sidebar" id="sidebar" (click)="isMenuOpen.set(false)">
+  <nav aria-label="Menu de la console">
+    <ul>
+      @for (item of menu(); track item.path) {
+        <li>
+          <a [routerLink]="item.path" routerLinkActive ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: item.path === session.home() }">
+            <app-icon [name]="item.icon" />
+            <span>{{ item.label }}</span>
+            @if (item.hasCount && unread()) {
+              <span class="count">{{ unread() }}</span>
+            }
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+  <div class="sidebar__foot">
+    @if (isCustomer()) {
+      <a class="sidebar__action" routerLink="/" fragment="simulateur"><app-icon name="plus" /><span>Nouvelle demande</span></a>
+    }
+    <button class="sidebar__logout" type="button" (click)="logout()"><app-icon name="logout" /><span>Déconnexion</span></button>
+  </div>
+</aside>
+
+<main #content class="content" id="contenu" tabindex="-1">
+  @if (config().demo) {
+    <p class="demo-banner">
+      <app-icon name="info" />
+      <span>Environnement de démonstration : données fictives et mots de passe publics. N’y déposez aucun vrai document.</span>
+    </p>
+  }
+  @if (isCustomer() && !account()?.emailVerified) {
+    <app-email-banner />
+  }
+  <router-outlet />
+</main>
+<!-- Au clavier, le menu se ferme avec Échap ou son bouton. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<div class="scrim" (click)="isMenuOpen.set(false)"></div>
+@if (dialogs.current(); as options) {
+  <app-dialog [options]="options" />
+}

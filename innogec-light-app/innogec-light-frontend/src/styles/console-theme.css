@@ -5,13 +5,6 @@
   --count-bg: var(--primary);
   --stat-icon: var(--primary);
 }
-.console { grid-template: 'sidebar topbar' var(--topbar-height) 'sidebar content' 1fr / var(--sidebar-width) minmax(0, 1fr); }
-.topbar { background: none; background-color: color-mix(in srgb, var(--background) 92%, transparent); backdrop-filter: blur(8px); }
-@media (min-width: 1024px) { .topbar__brand { flex: none; width: var(--sidebar-width); margin-left: calc(var(--sidebar-width) * -1); } .topbar__space { padding-left: 0; border-left: 0; } }
-.sidebar { top: 0; height: 100dvh; padding-top: 88px; border-right: 1px solid var(--border); }
-.sidebar nav a[aria-current] { box-shadow: inset 4px 0 0 var(--primary); }
-.sidebar__action { justify-content: center; background: var(--primary); color: #fff; }
-.sidebar__action:hover { background: var(--primary-dark); }
 .panel, .stat, .table-wrap, .notification { border-color: var(--border); }
 
 /* Chiffres clés : une seule bande, sans cartes séparées. */
@@ -24,43 +17,19 @@
 
 .current { border-color: var(--primary); }
 .step--todo { margin-bottom: 8px; padding: 18px; border: 0; border-radius: var(--radius-control); background: var(--warning-bg); }
-.step--todo:first-child { padding-top: 18px; }
-.step--todo .muted { color: inherit; }
 
 /* Avancement : la ligne d’arches du logo, colorée jusqu’à l’étape en cours. */
 .tracker__step { justify-items: center; padding-inline: 4px; text-align: center; }
-.tracker__step:not(:last-child)::before { content: ''; position: absolute; top: 4px; left: calc(50% + 14px); width: calc(100% - 28px); height: 24px; background: #c5ddd1; mask: var(--wave) center / 36px 24px repeat-x; }
-.tracker__step.is-done:not(:last-child)::before { background: var(--primary); }
 .is-entering .tracker__step.is-done::before { animation: link .6s .4s var(--ease) backwards; }
 @keyframes link { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-.tracker__mark { width: 18px; height: 18px; margin-block: 7px 14px; border-color: var(--accent); }
-.is-done > .tracker__mark { width: 24px; height: 24px; margin-block: 4px 11px; }
-.is-current > .tracker__mark { width: 32px; height: 32px; margin-block: 0 7px; border-width: 8px; border-color: var(--primary); background: #fff; }
-
-@media (max-width: 1023px) {
-  .console { grid-template: 'topbar' var(--topbar-height) 'content' 1fr / minmax(0, 1fr); }
-  .topbar { background-color: var(--surface); backdrop-filter: none; border-bottom: 1px solid var(--border); }
-  .sidebar { top: var(--topbar-height); height: calc(100dvh - var(--topbar-height)); padding-top: 20px; }
-}
-@media (max-width: 899px) {
-  .tracker__step { justify-items: start; text-align: left; }
-  .tracker__step:not(:last-child)::before { top: 50%; left: 14px; width: 4px; height: 100%; mask: none; }
-  .tracker__mark, .is-done > .tracker__mark, .is-current > .tracker__mark { justify-self: center; margin-block: 0; }
-}
 
 /* ---------- Finitions : profondeur douce, dégradés légers ---------- */
-.console { background: radial-gradient(900px circle at 100% 0, #dcf1e6, transparent) no-repeat var(--background); }
 .panel, .stats, .table-wrap, .notification { box-shadow: 0 2px 4px rgb(12 59 46 / 3%), 0 10px 26px rgb(12 59 46 / 6%); }
 .notification:hover { border-color: #7cc7a4; transform: translateY(-2px); }
-.sidebar nav a, .sidebar__logout { border-radius: 23px; }
-.sidebar nav a[aria-current] { background: linear-gradient(90deg, #cdebdc, var(--primary-light)); box-shadow: none; }
-.sidebar__action { background: linear-gradient(120deg, var(--primary), var(--primary-dark)); box-shadow: 0 8px 20px rgb(8 128 90 / 24%); }
 .button--primary { box-shadow: 0 6px 16px rgb(8 128 90 / 24%); }
 .button--primary:hover { box-shadow: 0 10px 24px rgb(8 128 90 / 36%); }
 .current { border-color: #7cc7a4; background: linear-gradient(180deg, #edf8f2, var(--surface) 46%); }
 .dropzone { border-radius: 26px; }
-.payment-state.is-confirmed { border-color: var(--primary); background: radial-gradient(420px circle at 0 0, #cdebdc, transparent), var(--surface); }
-.bank-detail--key { background: linear-gradient(110deg, #d8efe4, var(--primary-light)); }
 
 .stat .icon { width: 40px; height: 44px; margin-top: 0; padding: 9px; border-radius: var(--arch); background: var(--primary-light); transition: border-radius var(--medium) var(--ease), background-color var(--medium), color var(--medium); }
 .stat:hover .icon { border-radius: var(--arch-turned); background: var(--primary); color: #fff; transform: none; }
@@ -71,10 +40,6 @@ h1, h2 { letter-spacing: -0.03em; }
 .gauge small { margin-top: 8px; }
 
 /* ---------- Connexion : le logo en grand, tracé à l’ouverture ---------- */
-.login__aside { position: relative; overflow: hidden; background: radial-gradient(620px circle at 80% 12%, #10825e, transparent), radial-gradient(560px circle at 10% 100%, #0b6b4e, transparent), var(--forest); }
-.login__aside::before { content: ''; position: absolute; right: 0; bottom: -20px; left: 0; height: 210px; background: rgb(147 226 182 / 14%); mask: var(--wave-large) 0 0 / 300px auto repeat-x; animation: link 1.8s .5s var(--ease) backwards; }
-.login__art { width: min(56%, 300px); }
 .login__art .logo { width: 100%; height: auto; }
 .login__art .logo__trace { animation-duration: 1.2s; animation-delay: .3s; }
 .login__art mask + mask .logo__trace { animation-delay: .9s; }
-.login__aside p { font-weight: 500; }

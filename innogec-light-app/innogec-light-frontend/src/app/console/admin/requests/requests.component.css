@@ -1,0 +1,26 @@
+.stack {
+  display: grid;
+}
+.stack small {
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 16px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+.filters__search {
+  grid-column: span 2;
+}
+.filters .link-button {
+  justify-self: start;
+}
+@media (max-width: 899px) {
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

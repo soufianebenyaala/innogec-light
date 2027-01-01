@@ -1,0 +1,101 @@
+.tracker {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+.tracker__step small {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+.tracker__step.is-todo strong,
+.tracker__step.is-stopped strong {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.tracker__mark {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 10px;
+  border: 3px solid var(--control-border);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.is-done > .tracker__mark {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+.is-current > .tracker__mark {
+  border-color: var(--primary);
+}
+.is-stopped > .tracker__mark {
+  border-style: dashed;
+}
+@media (max-width: 899px) {
+  .tracker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tracker__mark {
+    margin: 0;
+  }
+}
+.is-current > .tracker__mark::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: var(--primary);
+  opacity: 0;
+  animation: pulse 1.6s ease-out 3;
+}
+.tracker__step:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 14px);
+  width: calc(100% - 28px);
+  height: 24px;
+  background: #c5ddd1;
+  mask: var(--wave) center / 36px 24px repeat-x;
+}
+.tracker__step.is-done:not(:last-child)::before {
+  background: var(--primary);
+}
+.tracker__mark {
+  width: 18px;
+  height: 18px;
+  margin-block: 7px 14px;
+  border-color: var(--accent);
+}
+.is-done > .tracker__mark {
+  width: 24px;
+  height: 24px;
+  margin-block: 4px 11px;
+}
+.is-current > .tracker__mark {
+  width: 32px;
+  height: 32px;
+  margin-block: 0 7px;
+  border-width: 8px;
+  border-color: var(--primary);
+  background: #fff;
+}
+@media (max-width: 899px) {
+  .tracker__step {
+    justify-items: start;
+    text-align: left;
+  }
+  .tracker__step:not(:last-child)::before {
+    top: 50%;
+    left: 14px;
+    width: 4px;
+    height: 100%;
+    mask: none;
+  }
+  .tracker__mark,
+  .is-done > .tracker__mark,
+  .is-current > .tracker__mark {
+    justify-self: center;
+    margin-block: 0;
+  }
+}

@@ -5,7 +5,7 @@ import { ApplicationConfig, LOCALE_ID, inject, provideAppInitializer, provideBro
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 
 import { routes } from './app.routes';
-import { authInterceptor } from './core/auth';
+import { authInterceptor } from './core/auth.interceptor';
 import { ConfigStore } from './core/config.store';
 import { SessionStore } from './core/session.store';
 

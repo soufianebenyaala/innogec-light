@@ -1,0 +1,8 @@
+:host svg {
+  fill: none;
+  stroke: color-mix(in srgb, var(--primary) 16%, var(--surface));
+}
+:host strong {
+  font: 600 1.25rem/1 var(--title-font);
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,175 @@
+.plan__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.plan__head h3 {
+  font-size: 1.5rem;
+}
+.plan__limits {
+  min-height: 3.2em;
+  margin-top: 8px;
+}
+.plan__price {
+  margin-top: 18px;
+  font: 700 1.875rem/1.2 var(--title-font);
+}
+.plan__note {
+  font-size: 0.9375rem;
+}
+.plan__features {
+  display: grid;
+  gap: 10px;
+  margin-block: 20px 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.plan__features li {
+  position: relative;
+  padding-left: 28px;
+}
+.plan__features li::before {
+  content: '';
+  position: absolute;
+  top: 0.45em;
+  left: 3px;
+  width: 13px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+}
+.plan .button {
+  margin-top: auto;
+}
+.plan__selected {
+  visibility: hidden;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+}
+.plan.is-selected .plan__selected {
+  visibility: visible;
+}
+@media (max-width: 899px) {
+  .plan__limits {
+    min-height: 0;
+  }
+  .plan__selected {
+    display: none;
+  }
+  .plan.is-selected .plan__selected {
+    display: block;
+  }
+}
+.plan.is-selected .plan__selected {
+  animation: pop var(--medium) var(--ease);
+}
+.plan.is-selected .plan__price {
+  animation: rise var(--medium) var(--ease);
+}
+.plan:hover .plan__features li {
+  translate: 4px 0;
+}
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 68px;
+}
+.plan::before {
+  border-radius: 26px;
+}
+.plan:hover {
+  --lift: -8px;
+  border-color: #7cc7a4;
+  box-shadow: var(--shadow-lift);
+}
+.plan--highlighted {
+  margin-block: -18px;
+  padding-block: 48px;
+  border-color: var(--primary);
+  background: linear-gradient(180deg, #e1f4ea, #fff 62%);
+  box-shadow:
+    0 0 0 7px rgb(84 196 146 / 20%),
+    var(--shadow-soft);
+}
+.plan--highlighted:hover {
+  border-color: var(--primary-dark);
+  box-shadow:
+    0 0 0 10px rgb(84 196 146 / 26%),
+    var(--shadow-lift);
+}
+.plan.is-selected {
+  border-color: var(--primary-dark);
+}
+.plan.is-selected::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  right: 26px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary-dark)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E")
+    center / 20px no-repeat;
+  animation: pop var(--medium) var(--ease);
+}
+.plan .tag {
+  animation: pop 0.5s 0.5s var(--ease) backwards;
+}
+.plan__price {
+  font-size: 2rem;
+  font-weight: 600;
+}
+.plan__features {
+  border-color: #cfe0d7;
+}
+.plan__features li::before {
+  color: var(--primary);
+}
+.plan__selected {
+  color: var(--primary-dark);
+}
+/* Chaîne d’arches : plus le plan est grand, plus elle est longue. */
+.plan-chain {
+  margin-bottom: 24px;
+}
+.plan-chain svg {
+  display: block;
+  width: 100%;
+  fill: none;
+  stroke: #d5e6dd;
+  stroke-width: 8;
+}
+.plan-chain path + path {
+  stroke: var(--primary);
+  stroke-dasharray: var(--ratio) 2;
+}
+.plan:hover .plan-chain path + path {
+  animation-name: chain-again;
+  animation-delay: 0s;
+}
+@media (max-width: 899px) {
+  .plans {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .plans {
+    margin-top: 44px;
+  }
+  .plan--highlighted {
+    margin-block: 0;
+    padding-block: 34px;
+  }
+}
+@keyframes chain-again {
+  from {
+    stroke-dasharray: 0 2;
+  }
+}

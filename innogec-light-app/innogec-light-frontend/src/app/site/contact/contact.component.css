@@ -1,0 +1,12 @@
+.contact .section__lead + p {
+  margin-top: 16px;
+}
+.contact__done {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.contact__form {
+  box-shadow: var(--shadow-lift);
+}

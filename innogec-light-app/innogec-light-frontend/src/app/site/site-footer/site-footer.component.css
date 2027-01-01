@@ -1,0 +1,24 @@
+:host {
+  padding-block: 40px;
+}
+:host a {
+  color: inherit;
+}
+.footer__inner,
+:host ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
+}
+:host ul {
+  margin-left: auto;
+}
+@media (max-width: 599px) {
+  :host ul {
+    margin-left: 0;
+  }
+}
+:host :focus-visible {
+  outline-color: #fff;
+}

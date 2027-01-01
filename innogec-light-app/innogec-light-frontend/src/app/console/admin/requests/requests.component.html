@@ -1,0 +1,54 @@
+<div class="page-head">
+  <div>
+    <h1>Demandes</h1>
+    <p class="page-head__lead" role="status">{{ count() }}</p>
+  </div>
+</div>
+<form class="panel filters" role="search" [formGroup]="form">
+  <app-field class="filters__search" fieldId="search" label="Référence, organisation ou e-mail" type="search" [control]="form.controls.search" />
+  <app-field fieldId="status" label="Statut" type="select" [options]="statusOptions" [control]="form.controls.status" />
+  <app-field fieldId="payment" label="Paiement" type="select" [options]="paymentOptions" [control]="form.controls.payment" />
+  <app-field fieldId="plan" label="Plan" type="select" [options]="planOptions()" [control]="form.controls.plan" />
+  <app-field fieldId="organization" label="Organisation" type="select" [options]="organizationOptions()" [control]="form.controls.organization" />
+  <app-field fieldId="from" label="Du" type="date" [control]="form.controls.from" />
+  <app-field fieldId="to" label="Au" type="date" [control]="form.controls.to" />
+  <button class="link-button" type="button" (click)="form.reset()">Effacer les filtres</button>
+</form>
+<app-load-state [resource]="resource" />
+@if (results().length) {
+  <div class="table-wrap">
+    <table class="table">
+      <caption class="visually-hidden">Demandes des clients</caption>
+      <thead>
+        <tr>
+          <th scope="col">Référence</th>
+          <th scope="col">Organisation</th>
+          <th scope="col">Contact</th>
+          <th scope="col">Plan</th>
+          <th scope="col">Date</th>
+          <th scope="col">Paiement</th>
+          <th scope="col">Statut</th>
+          <th scope="col">Mise à jour</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (request of results(); track request.reference) {
+          <tr>
+            <td data-label="Référence"><a class="text-link" [routerLink]="request.reference">{{ request.reference }}</a></td>
+            <td data-label="Organisation">{{ request.organization }}</td>
+            <td data-label="Contact"><span class="stack"><span>{{ request.fullName }}</span><small>{{ request.email }}</small></span></td>
+            <td data-label="Plan">{{ planName(plans(), request.planId) }}</td>
+            <td data-label="Date">{{ date(request.createdAt) }}</td>
+            <td data-label="Paiement"><app-badge [status]="paymentStatuses[request.paymentStatus]" /></td>
+            <td data-label="Statut"><app-badge [status]="statuses[request.status]" /></td>
+            <td data-label="Mise à jour">{{ date(request.updatedAt) }}</td>
+            <td data-label="Action"><a class="text-link" [routerLink]="request.reference" [attr.aria-label]="'Ouvrir ' + request.reference">Ouvrir</a></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+} @else if (resource.hasValue()) {
+  <app-empty-state icon="search" title="Aucune demande trouvée" text="Modifiez votre recherche ou effacez les filtres." />
+}

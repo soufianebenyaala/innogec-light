@@ -1,0 +1,17 @@
+@if (rows().length) {
+  <ul class="document-list">
+    @for (row of rows(); track row.id) {
+      <li>
+        <app-icon name="file" />
+        <div>
+          <strong>{{ row.name }}</strong>
+          <span>{{ row.type }}, {{ date(row.at) }}</span>
+        </div>
+        <app-badge [status]="row.status" />
+        <app-document-action [row]="row" />
+      </li>
+    }
+  </ul>
+} @else {
+  <p class="muted">Aucun document pour le moment.</p>
+}

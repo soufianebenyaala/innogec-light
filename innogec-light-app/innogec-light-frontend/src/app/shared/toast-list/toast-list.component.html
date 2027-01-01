@@ -1,0 +1,8 @@
+<div class="toasts" role="status">
+  @for (toast of toasts.list(); track toast.id) {
+    <p class="toast toast--{{ toast.tone }}">
+      <app-icon [name]="toast.tone === 'success' ? 'check' : 'alert'" />
+      <span>{{ toast.text }}</span>
+    </p>
+  }
+</div>

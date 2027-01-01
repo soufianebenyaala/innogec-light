@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>Ce que comprend Innogec Light</h2>
+  <p class="section__lead">L’essentiel dès le premier plan, le reste quand vous en avez besoin.</p>
+  <ul class="features" id="feature-list">
+    @for (feature of features(); track feature.title) {
+      <li class="feature" [attr.data-from]="feature.fromPlan">
+        <span class="feature__icon"><app-icon [name]="feature.icon" /></span>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.text }}</p>
+        <span class="feature__plan">{{ feature.note }}</span>
+      </li>
+    }
+  </ul>
+</div>
