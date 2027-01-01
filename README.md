@@ -3,6 +3,10 @@
 Site de présentation et de demande d'instance pour Innogec Light, version simplifiée et plus accessible d'Innogec.
 HTML, CSS et JavaScript, sans dépendance ni étape de build.
 
+## Application
+
+La vraie application, avec comptes, base de données et e-mails, est dans [innogec-light-app](innogec-light-app/README.md) (Angular, Spring Boot, MySQL). Elle reprend la proposition B.
+
 ## Trois propositions à comparer
 
 Chaque dossier contient un site public, une console client et une console d'administration. Le parcours, les règles, les comptes et les données de démonstration sont identiques. L'identité visuelle change. B et C ajoutent des questions fréquentes, des sous-menus et un aperçu des fichiers, et C un comparatif des plans.
