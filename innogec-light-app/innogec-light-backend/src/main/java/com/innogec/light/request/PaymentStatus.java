@@ -1,0 +1,5 @@
+package com.innogec.light.request;
+
+public enum PaymentStatus {
+	NOT_REQUESTED, AWAITING_PAYMENT, PROOF_SUBMITTED, UNDER_VERIFICATION, APPROVED, REJECTED, INFO_REQUESTED
+}

@@ -1,0 +1,79 @@
+# Toute l'application : docker compose up --build
+# Les réglages viennent du fichier .env (modèle : .env.example).
+name: innogec-light
+
+services:
+  database:
+    image: mysql:9.7
+    environment:
+      MYSQL_DATABASE: innogec_light
+      MYSQL_USER: innogec
+      MYSQL_PASSWORD: ${INNOGEC_DB_PASSWORD:?Copiez .env.example vers .env}
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    ports:
+      - "127.0.0.1:${INNOGEC_DB_PORT:-3306}:3306"
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u innogec -p$$MYSQL_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  backend:
+    build: innogec-light-backend
+    environment:
+      SPRING_PROFILES_ACTIVE: ${INNOGEC_PROFILE:-}
+      INNOGEC_DB_URL: jdbc:mysql://database:3306/innogec_light?connectionTimeZone=UTC&allowPublicKeyRetrieval=true
+      INNOGEC_DB_USER: innogec
+      INNOGEC_DB_PASSWORD: ${INNOGEC_DB_PASSWORD}
+      INNOGEC_SITE_URL: ${INNOGEC_SITE_URL:-http://localhost:8080}
+      INNOGEC_SIGNING_KEY: ${INNOGEC_SIGNING_KEY:-}
+      INNOGEC_SECURE_COOKIES: ${INNOGEC_SECURE_COOKIES:-false}
+      INNOGEC_ADMIN_EMAIL: ${INNOGEC_ADMIN_EMAIL:-}
+      INNOGEC_ADMIN_PASSWORD: ${INNOGEC_ADMIN_PASSWORD:-}
+      INNOGEC_GOOGLE_CLIENT_ID: ${INNOGEC_GOOGLE_CLIENT_ID:-}
+      INNOGEC_GOOGLE_CLIENT_SECRET: ${INNOGEC_GOOGLE_CLIENT_SECRET:-}
+      # Sans messagerie réglée dans .env, les e-mails arrivent dans Mailpit.
+      INNOGEC_SMTP_HOST: ${INNOGEC_SMTP_HOST:-mailpit}
+      INNOGEC_SMTP_PORT: ${INNOGEC_SMTP_PORT:-1025}
+      INNOGEC_SMTP_USER: ${INNOGEC_SMTP_USER:-}
+      INNOGEC_SMTP_PASSWORD: ${INNOGEC_SMTP_PASSWORD:-}
+      INNOGEC_SMTP_SECURE: ${INNOGEC_SMTP_SECURE:-false}
+      INNOGEC_MAIL_FROM: ${INNOGEC_MAIL_FROM:-ne-pas-repondre@innogec-light.example}
+      INNOGEC_MAIL_REDIRECT_TO: ${INNOGEC_MAIL_REDIRECT_TO:-}
+      INNOGEC_BANK_NAME: ${INNOGEC_BANK_NAME:-}
+      INNOGEC_BANK_HOLDER: ${INNOGEC_BANK_HOLDER:-}
+      INNOGEC_BANK_IBAN: ${INNOGEC_BANK_IBAN:-}
+      INNOGEC_BANK_ACCOUNT: ${INNOGEC_BANK_ACCOUNT:-}
+      INNOGEC_BANK_BIC: ${INNOGEC_BANK_BIC:-}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "< /dev/tcp/127.0.0.1/8080"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  frontend:
+    build: innogec-light-frontend
+    ports:
+      - "${INNOGEC_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Boîte de réception locale pour les essais : http://localhost:8025. Rien n'est envoyé sur Internet.
+  mailpit:
+    image: axllent/mailpit:v1
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+    restart: unless-stopped
+
+volumes:
+  database:

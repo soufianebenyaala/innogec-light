@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: innogec-light-backend
+  datasource:
+    url: ${INNOGEC_DB_URL:jdbc:mysql://localhost:3306/innogec_light?connectionTimeZone=UTC}
+    username: ${INNOGEC_DB_USER:innogec}
+    password: ${INNOGEC_DB_PASSWORD:innogec}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.default_batch_fetch_size: 50
+      hibernate.jdbc.time_zone: UTC
+      hibernate.type.preferred_uuid_jdbc_type: CHAR
+      hibernate.type.prefer_native_enum_types: false
+  mail:
+    # Sans serveur d'envoi, aucun e-mail ne part et l'application fonctionne quand même.
+    host: ${INNOGEC_SMTP_HOST:}
+    port: ${INNOGEC_SMTP_PORT:587}
+    username: ${INNOGEC_SMTP_USER:}
+    password: ${INNOGEC_SMTP_PASSWORD:}
+    properties:
+      # Connexion chiffrée et authentifiée, à activer avec une vraie messagerie.
+      mail.smtp.auth: ${INNOGEC_SMTP_SECURE:false}
+      mail.smtp.starttls.enable: ${INNOGEC_SMTP_SECURE:false}
+      mail.smtp.starttls.required: ${INNOGEC_SMTP_SECURE:false}
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 11MB
+
+server:
+  port: ${PORT:8080}
+  # Adresse réelle du visiteur, transmise par le serveur web placé devant l'API.
+  forward-headers-strategy: native
+
+innogec:
+  # Adresse du site, pour les liens des e-mails et le retour de Google.
+  site-url: ${INNOGEC_SITE_URL:http://localhost:4200}
+
+  login:
+    access-token-lifetime: 15m
+    refresh-token-lifetime: 14d
+    # 32 caractères au moins. Vide : clé tirée au hasard à chaque démarrage, ce qui convient à un seul serveur.
+    signing-key: ${INNOGEC_SIGNING_KEY:}
+    # À activer en production, où le site est servi en HTTPS.
+    secure-cookies: ${INNOGEC_SECURE_COOKIES:false}
+    # Sans ces deux valeurs, le bouton Google n'est pas proposé.
+    google-client-id: ${INNOGEC_GOOGLE_CLIENT_ID:}
+    google-client-secret: ${INNOGEC_GOOGLE_CLIENT_SECRET:}
+
+  # Premier compte d'administration, créé au démarrage s'il n'existe pas encore.
+  admin:
+    email: ${INNOGEC_ADMIN_EMAIL:}
+    password: ${INNOGEC_ADMIN_PASSWORD:}
+
+  mail:
+    from: ${INNOGEC_MAIL_FROM:}
+    # Reçoit les nouvelles demandes, justificatifs, réponses et messages.
+    admin: ${INNOGEC_ADMIN_EMAIL:}
+    # Pour les essais : tous les e-mails partent vers cette seule adresse.
+    redirect-to: ${INNOGEC_MAIL_REDIRECT_TO:}
+
+  # Les plans vont du plus petit au plus grand. Le premier dont les limites sont respectées est retenu.
+  # Une limite absente signifie « sans limite ». Un prix absent s'affiche « Tarif à définir ».
+  plans:
+    - id: essentiel
+      name: Essentiel
+      max-trials: 10
+      max-users: 10
+      # monthly-price: à valider par Innosoft
+    - id: pro
+      name: Pro
+      max-trials: 50
+      max-users: 50
+      # monthly-price: à valider par Innosoft
+    - id: entreprise
+      name: Entreprise
+      on-quote: true
+
+  # À valider par Innosoft. Une valeur vide s'affiche « à renseigner ».
+  payment:
+    months-billed: 1
+    bank-details:
+      - label: Banque
+        value: ${INNOGEC_BANK_NAME:}
+      - label: Titulaire du compte
+        value: ${INNOGEC_BANK_HOLDER:}
+      - label: IBAN / RIB
+        value: ${INNOGEC_BANK_IBAN:}
+      - label: Numéro de compte
+        value: ${INNOGEC_BANK_ACCOUNT:}
+      - label: SWIFT / BIC
+        value: ${INNOGEC_BANK_BIC:}
