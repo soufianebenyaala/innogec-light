@@ -1,0 +1,12 @@
+<h3 class="form-step__title" id="step-title-4" tabindex="-1">Un dernier mot avant de relire</h3>
+<fieldset class="panel">
+  <legend>Informations complémentaires</legend>
+  <app-field fieldId="message" label="Besoins particuliers ou commentaire" type="textarea" [rows]="4" [maxlength]="4000" [control]="form().controls.message" />
+  <div class="field">
+    <label class="check" for="consent">
+      <input id="consent" type="checkbox" required aria-describedby="consent-error" [formControl]="form().controls.consent" [attr.aria-invalid]="consentError() ? 'true' : null" />
+      <span>J’accepte que ces informations soient utilisées pour traiter ma demande. <span class="required" aria-hidden="true">*</span></span>
+    </label>
+    <p class="error" id="consent-error">{{ consentError() }}</p>
+  </div>
+</fieldset>

@@ -1,0 +1,19 @@
+.conversation {
+  display: grid;
+  gap: 12px;
+}
+.message--mine {
+  justify-self: end;
+  background: var(--primary-light);
+  color: var(--text-primary);
+}
+.message__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-size: 0.875rem;
+}
+.message__context {
+  font-size: 0.875rem;
+  font-weight: 700;
+}

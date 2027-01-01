@@ -1,28 +1,28 @@
 import { Routes } from '@angular/router';
 
-import { CustomerArea } from './customer-area';
-import { CustomerDashboard } from './dashboard';
-import { CustomerDocuments } from './documents';
-import { CustomerNotifications } from './notifications';
-import { CustomerOrders } from './orders';
-import { CustomerPayments } from './payments';
-import { CustomerProfile } from './profile';
-import { CustomerRequestDetails } from './request-details';
-import { CustomerRequests } from './requests';
+import { CustomerAreaComponent } from './customer-area/customer-area.component';
+import { CustomerDashboardComponent } from './dashboard/dashboard.component';
+import { CustomerDocumentsComponent } from './documents/documents.component';
+import { CustomerNotificationsComponent } from './notifications/notifications.component';
+import { CustomerOrdersComponent } from './orders/orders.component';
+import { CustomerPaymentsComponent } from './payments/payments.component';
+import { CustomerProfileComponent } from './profile/profile.component';
+import { CustomerRequestDetailsComponent } from './request-details/request-details.component';
+import { CustomerRequestsComponent } from './requests/requests.component';
 
 export const customerRoutes: Routes = [
   {
     path: '',
-    component: CustomerArea,
+    component: CustomerAreaComponent,
     children: [
-      { path: '', title: 'Tableau de bord, Innogec Light', component: CustomerDashboard },
-      { path: 'demandes', title: 'Mes demandes, Innogec Light', component: CustomerRequests },
-      { path: 'demandes/:reference', title: ({ params }) => `Demande ${params['reference']}, Innogec Light`, component: CustomerRequestDetails },
-      { path: 'commandes', title: 'Commandes, Innogec Light', component: CustomerOrders },
-      { path: 'paiements', title: 'Paiements, Innogec Light', component: CustomerPayments },
-      { path: 'documents', title: 'Documents, Innogec Light', component: CustomerDocuments },
-      { path: 'notifications', title: 'Notifications, Innogec Light', component: CustomerNotifications },
-      { path: 'profil', title: 'Profil, Innogec Light', component: CustomerProfile },
+      { path: '', title: 'Tableau de bord, Innogec Light', component: CustomerDashboardComponent },
+      { path: 'demandes', title: 'Mes demandes, Innogec Light', component: CustomerRequestsComponent },
+      { path: 'demandes/:reference', title: ({ params }) => `Demande ${params['reference']}, Innogec Light`, component: CustomerRequestDetailsComponent },
+      { path: 'commandes', title: 'Commandes, Innogec Light', component: CustomerOrdersComponent },
+      { path: 'paiements', title: 'Paiements, Innogec Light', component: CustomerPaymentsComponent },
+      { path: 'documents', title: 'Documents, Innogec Light', component: CustomerDocumentsComponent },
+      { path: 'notifications', title: 'Notifications, Innogec Light', component: CustomerNotificationsComponent },
+      { path: 'profil', title: 'Profil, Innogec Light', component: CustomerProfileComponent },
     ],
   },
 ];

@@ -1,0 +1,12 @@
+.panel__intro {
+  margin-bottom: 14px;
+}
+.checks {
+  display: grid;
+  gap: 4px;
+}
+.color {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}

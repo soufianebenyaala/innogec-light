@@ -1,0 +1,20 @@
+.badge--neutral {
+  background: var(--neutral-bg);
+  color: var(--neutral-text);
+}
+.badge--active {
+  background: var(--active-bg);
+  color: var(--active-text);
+}
+.badge--warning {
+  background: var(--warning-bg);
+  color: var(--warning-text);
+}
+.badge--success {
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+.badge--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}

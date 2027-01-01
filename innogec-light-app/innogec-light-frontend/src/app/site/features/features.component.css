@@ -1,0 +1,31 @@
+.feature:hover {
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-5px);
+}
+.feature[data-from='pro'] {
+  background: #d0eadd;
+}
+.feature[data-from='entreprise'] {
+  background: linear-gradient(140deg, var(--forest), var(--primary-dark));
+  color: #fff;
+}
+.feature[data-from='entreprise'] h3 {
+  color: #fff;
+}
+.feature:hover .feature__icon {
+  border-radius: var(--arch-turned);
+}
+.feature[data-from='entreprise'] .feature__icon {
+  background: rgb(255 255 255 / 14%);
+  color: var(--mint);
+}
+.feature h3 {
+  margin-top: 16px;
+}
+.feature p {
+  margin-top: 4px;
+}
+.feature__plan {
+  margin-top: 20px;
+  font-weight: 700;
+}

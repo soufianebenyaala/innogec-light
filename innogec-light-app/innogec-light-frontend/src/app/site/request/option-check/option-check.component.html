@@ -1,0 +1,5 @@
+<input type="checkbox" [id]="option().id" [formControl]="control()" [attr.aria-describedby]="option().id + '-note'" />
+<span>
+  <span>{{ option().label }}</span>
+  <small [id]="option().id + '-note'">{{ note(plans(), option(), offer.plan()) }}</small>
+</span>

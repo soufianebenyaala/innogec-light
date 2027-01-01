@@ -1,0 +1,8 @@
+<ol class="timeline">
+  @for (event of events(); track $index) {
+    <li class="timeline__item tone-{{ statuses[event.status].tone }}">
+      <strong>{{ event.label }}</strong>
+      <span>{{ dateTime(event.at) }}, {{ event.by === 'ADMIN' ? 'Équipe Innogec Light' : 'Client' }}</span>
+    </li>
+  }
+</ol>

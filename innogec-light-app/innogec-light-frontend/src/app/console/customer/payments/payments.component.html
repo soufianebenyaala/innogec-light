@@ -1,0 +1,132 @@
+<div class="page-head">
+  <div>
+    <h1>Paiements</h1>
+    <p class="page-head__lead">Consultez les instructions, puis envoyez votre justificatif.</p>
+  </div>
+  @if (store.orders().length > 1) {
+    <div class="field page-head__picker">
+      <label for="payment-picker">Commande</label>
+      <select id="payment-picker" #picker (change)="select(picker.value)">
+        @for (order of store.orders(); track order.reference) {
+          <option [value]="order.reference" [selected]="order.reference === request()?.reference">{{ order.reference }}, plan {{ planName(plans(), order.planId) }}</option>
+        }
+      </select>
+    </div>
+  }
+</div>
+<app-load-state [resource]="store.requests" />
+@if (request(); as request) {
+  <section #state class="panel payment-state" [class.is-confirmed]="isConfirmed()" aria-label="État du paiement">
+    @if (isConfirmed()) {
+      <span class="confirm-mark" aria-hidden="true"><app-icon name="check" /></span>
+    }
+    <app-badge [status]="statuses[request.paymentStatus]" />
+    <p>{{ describe(request).text }}</p>
+  </section>
+  @if (request.paymentStatus === 'REJECTED' && lastReason()) {
+    <div class="callout callout--danger">
+      <strong>Motif du refus</strong>
+      <p>{{ lastReason() }}</p>
+    </div>
+  }
+  <div class="split">
+    <div class="split__main">
+      <section class="panel">
+        <h2>Instructions de paiement</h2>
+        <p>
+          Effectuez votre virement avec les informations ci-dessous. Une fois le virement réalisé, ajoutez votre justificatif pour que notre équipe puisse vérifier votre
+          paiement.
+        </p>
+        <dl class="bank-details" id="payment-details">
+          @for (row of instructions(); track row.label) {
+            <div class="bank-detail" [class.bank-detail--key]="row.isKey">
+              <dt>{{ row.label }}</dt>
+              <dd [class.is-placeholder]="!row.value">{{ row.value || row.placeholder || '[' + row.label + ' à renseigner]' }}</dd>
+              @if (row.help) {
+                <dd class="help">{{ row.help }}</dd>
+              }
+              @if (row.value) {
+                <dd class="bank-detail__action"><app-copy-button [label]="row.label" [text]="row.value" /></dd>
+              }
+            </div>
+          }
+        </dl>
+        @if (request.payment.instructions) {
+          <div class="callout">
+            <strong>Précisions de notre équipe</strong>
+            <p>{{ request.payment.instructions }}</p>
+          </div>
+        }
+        @if (isIncomplete()) {
+          <p class="callout callout--warning" id="payment-placeholder-note">Coordonnées bancaires à renseigner par Innosoft. N’effectuez aucun virement.</p>
+        }
+      </section>
+      @if (canSubmit()) {
+        <section class="panel">
+          <h2>Envoyer mon justificatif</h2>
+          <form id="proof-form" [formGroup]="form" novalidate (ngSubmit)="submit()">
+            <app-dropzone
+              fieldId="proof-input"
+              label="Justificatif de paiement, obligatoire"
+              missingMessage="Ajoutez votre justificatif de paiement pour continuer."
+              [refuse]="refuseDuplicate"
+            />
+            <h3>Informations sur le paiement</h3>
+            <p class="muted">Facultatif, mais utile pour retrouver votre règlement plus vite.</p>
+            <div class="fields">
+              <app-field fieldId="method" label="Moyen de paiement" type="select" [options]="methods" [control]="form.controls.method" />
+              <app-field fieldId="paidOn" label="Date du paiement" type="date" [max]="today" [control]="form.controls.paidOn" />
+              <app-field fieldId="transferReference" label="Référence du virement" [maxlength]="60" [control]="form.controls.transferReference" />
+              <app-field fieldId="accountHolder" label="Titulaire du compte" [maxlength]="80" [control]="form.controls.accountHolder" />
+              <app-field fieldId="paidAmount" label="Montant versé" inputmode="decimal" placeholder="1200,50" [control]="form.controls.paidAmount" />
+            </div>
+            @if (isDifferent()) {
+              <div class="callout callout--warning" role="status">
+                <p>
+                  Vous indiquez {{ amount(paid()) }}, alors que le montant à payer est de {{ amount(request.payment.amount) }}. Corrigez le montant ou confirmez-le.
+                </p>
+                <label class="check" for="amountConfirmed">
+                  <input #confirmation id="amountConfirmed" type="checkbox" aria-describedby="amountConfirmed-error" [checked]="isAmountConfirmed()" (change)="isAmountConfirmed.set(confirmation.checked)" />
+                  <span>Je confirme avoir versé ce montant.</span>
+                </label>
+                <p class="error" id="amountConfirmed-error">{{ needsConfirmation() && !isAmountConfirmed() ? 'Confirmez ce montant ou corrigez-le ci-dessus.' : '' }}</p>
+              </div>
+            }
+            <app-field fieldId="comment" label="Commentaire" type="textarea" [maxlength]="4000" [control]="form.controls.comment" />
+            <p class="form-status" role="alert">{{ status() }}</p>
+            <button class="button button--primary" type="submit">Envoyer mon justificatif</button>
+          </form>
+        </section>
+      }
+    </div>
+    <section class="panel split__side">
+      <h2>Justificatifs envoyés</h2>
+      @if (history().length) {
+        <ul class="submission-list">
+          @for (item of history(); track item.submission.at) {
+            <li>
+              <p class="muted">Envoyé le {{ dateTime(item.submission.at) }}</p>
+              @if (item.row; as row) {
+                <ul class="document-list">
+                  <li>
+                    <app-icon name="file" />
+                    <div><strong>{{ row.name }}</strong></div>
+                    <app-badge [status]="row.status" />
+                    <app-document-action [row]="row" />
+                  </li>
+                </ul>
+              }
+              <app-summary-list [rows]="item.facts" />
+            </li>
+          }
+        </ul>
+      } @else {
+        <p class="muted">Aucun justificatif envoyé pour cette demande.</p>
+      }
+    </section>
+  </div>
+} @else if (store.requests.hasValue()) {
+  <app-empty-state icon="card" title="Aucun paiement à effectuer" text="Les instructions apparaissent ici dès que notre équipe a examiné votre demande.">
+    <a class="button button--outline" routerLink="/espace/demandes">Voir mes demandes</a>
+  </app-empty-state>
+}

@@ -1,0 +1,27 @@
+.current__head h2 {
+  font-size: 1.375rem;
+}
+.current__text {
+  margin-top: 10px;
+  font-size: 1.0625rem;
+}
+.current > .text-link {
+  margin-top: 18px;
+}
+.next__list {
+  display: grid;
+}
+.step > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.step .button {
+  margin-top: 10px;
+}
+.step--todo:first-child {
+  padding-top: 18px;
+}
+.step--todo .muted {
+  color: inherit;
+}

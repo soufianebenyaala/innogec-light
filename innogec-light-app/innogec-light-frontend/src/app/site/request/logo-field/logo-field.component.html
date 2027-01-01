@@ -1,0 +1,18 @@
+<label for="logo">Logo</label>
+<div class="logo-drop" [class.is-dragging]="isDragging()" (dragenter)="isDragging.set(true)" (dragleave)="isDragging.set(false)" (drop)="isDragging.set(false)">
+  <app-icon name="upload" />
+  <strong>Déposez votre logo ici</strong>
+  <span>ou cliquez pour choisir une image</span>
+  <input #input id="logo" type="file" aria-describedby="logo-help logo-error" [accept]="accept" [attr.aria-invalid]="error() ? 'true' : null" (change)="pick()" />
+</div>
+<p class="help" id="logo-help">PNG ou JPG, 2 Mo maximum. Il est joint à votre demande.</p>
+<p class="error" id="logo-error" role="alert">{{ error() }}</p>
+@if (name()) {
+  <div class="logo-preview">
+    @if (url()) {
+      <img alt="Aperçu de votre logo" [src]="url()" />
+    }
+    <span id="logo-name">{{ name() }}</span>
+    <button class="link-button" type="button" (click)="removed.emit(); input.focus()">Retirer le logo</button>
+  </div>
+}

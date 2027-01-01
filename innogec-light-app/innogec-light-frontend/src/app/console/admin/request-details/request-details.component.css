@@ -1,0 +1,33 @@
+.button--danger-outline:hover {
+  background: var(--danger-bg);
+}
+.panel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 10px;
+}
+.decision .help {
+  margin-top: 14px;
+}
+.decision .callout {
+  margin-bottom: 14px;
+}
+.proof-image {
+  display: block;
+  max-height: 320px;
+  margin-block: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+.internal__list {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+.internal__list li {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}

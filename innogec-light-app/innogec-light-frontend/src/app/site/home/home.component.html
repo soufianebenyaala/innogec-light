@@ -1,0 +1,16 @@
+<app-skip-link />
+<header class="header" appSiteHeader></header>
+<main id="contenu" tabindex="-1">
+  <section class="hero" id="accueil" data-ambient appHero></section>
+  <section class="section" id="avantages" appBenefits></section>
+  <section class="section section--tint demo" id="vocabulaire" appVocabulary></section>
+  <section class="section" id="fonctionnalites" appFeatures></section>
+  <section class="section section--soft" id="etapes" appSteps></section>
+  <section class="section" id="tarifs" appPlans></section>
+  <section class="section section--soft simulation" id="simulateur" appSimulator></section>
+  <section class="section" id="offre" appComparison></section>
+  <section class="section" id="faq" appFaq></section>
+  <section class="section section--soft" id="demande" appRequestSection [draft]="brouillon()" [resume]="reprendre()"></section>
+  <section class="section" id="contact" appContact></section>
+</main>
+<footer class="footer" appSiteFooter></footer>

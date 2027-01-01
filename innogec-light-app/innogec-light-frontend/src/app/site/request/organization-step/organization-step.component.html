@@ -1,0 +1,18 @@
+<h3 class="form-step__title" id="step-title-1" tabindex="-1">Votre organisation et votre contact</h3>
+<fieldset class="panel">
+  <legend>Votre organisation</legend>
+  <div class="fields">
+    <app-field fieldId="organization" label="Nom de l’organisation" autocomplete="organization" [maxlength]="160" [required]="true" [control]="form().controls.organization" />
+    <app-field fieldId="structureType" label="Type de structure" type="select" [options]="structureTypes" [control]="form().controls.structureType" />
+    <app-field fieldId="country" label="Pays" autocomplete="country-name" [maxlength]="100" [required]="true" [control]="form().controls.country" />
+    <app-field fieldId="address" label="Adresse" autocomplete="street-address" [maxlength]="300" [control]="form().controls.address" />
+  </div>
+</fieldset>
+<fieldset class="panel">
+  <legend>Votre contact</legend>
+  <div class="fields">
+    <app-field fieldId="fullName" label="Nom complet" autocomplete="name" [maxlength]="160" [required]="true" [control]="form().controls.fullName" />
+    <app-field fieldId="email" label="E-mail professionnel" type="email" autocomplete="email" [required]="true" [control]="form().controls.email" />
+    <app-field fieldId="phone" label="Téléphone" type="tel" autocomplete="tel" [maxlength]="40" [control]="form().controls.phone" />
+  </div>
+</fieldset>

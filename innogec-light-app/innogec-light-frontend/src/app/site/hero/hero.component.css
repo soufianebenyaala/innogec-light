@@ -1,0 +1,378 @@
+.footnote {
+  text-decoration: none;
+}
+.motion-toggle {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-button);
+  background: none;
+  color: inherit;
+  font: 600 0.875rem var(--body-font);
+  cursor: pointer;
+}
+:host {
+  --shift-x: 0;
+  --shift-y: 0;
+  --scrolled: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+:host {
+  background: linear-gradient(160deg, #f7fbf9 0%, #e6f4ed 60%, #d6eee2 100%);
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+}
+/* Deux arches reliées, tracées à l’ouverture derrière l’application */
+.arches {
+  --depth: -14;
+  position: absolute;
+  top: 50%;
+  right: max(-150px, calc(50% - 830px));
+  width: min(860px, 64vw);
+  margin-top: max(-430px, -32vw);
+  fill: none;
+  stroke-width: 160;
+}
+.arches path {
+  stroke-dasharray: 1.01 2;
+  animation: arch-draw 1.5s 0.2s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+}
+.arches__one {
+  stroke: #bfe5d2;
+}
+.arches .arches__two {
+  stroke: #a2dabd;
+  animation-delay: 0.75s;
+}
+.arches .arches__light {
+  stroke: rgb(255 255 255 / 60%);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 2;
+  stroke-dashoffset: 0.1;
+  animation: arch-light 2.4s 2.1s ease-in-out 2;
+}
+.arches .arches__light--two {
+  animation-delay: 2.9s;
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 56px clamp(40px, 6vw, 88px);
+  align-items: center;
+  padding-block: clamp(48px, 7vh, 88px) clamp(56px, 9vh, 104px);
+}
+:host h1 {
+  margin-top: 14px;
+  color: var(--forest);
+  font-size: clamp(2.25rem, 1.2rem + 3.3vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+.hero__origin {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+.status-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+.status-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0;
+  animation: pulse 1.6s ease-out 3;
+}
+.hero__lead {
+  max-width: 52ch;
+  margin-block: 20px 28px;
+  font-size: 1.125rem;
+}
+.hero__note {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+}
+.footnote {
+  color: var(--primary);
+}
+.hero__stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 12px 32px;
+  margin-top: 36px;
+}
+.hero__stats li {
+  max-width: 17ch;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.hero__stats li + li {
+  padding-left: 32px;
+  border-left: 1px solid #a9d3be;
+}
+.hero__stats strong {
+  display: block;
+  color: var(--forest);
+  font-size: 2.125rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stage {
+  animation: rise 0.9s 0.25s var(--ease) backwards;
+}
+.stage__scene {
+  position: relative;
+  padding: 34px 0 58px;
+}
+.stage figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  font-size: 0.875rem;
+}
+.app {
+  --depth: 5;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 90%);
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: 0 40px 80px rgb(12 59 46 / 20%);
+}
+.app__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 20px;
+  background: var(--forest);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.app__bar i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4f8f74;
+}
+.app__bar i:first-child {
+  background: #8fe0b8;
+}
+.app__bar span {
+  margin-left: 8px;
+}
+.app__body {
+  min-height: 400px;
+  padding: 22px clamp(14px, 2.2vw, 28px) 30px;
+}
+.float-card {
+  position: absolute;
+  animation: settle 0.7s 1.3s var(--spring) backwards;
+}
+.float-card--next {
+  animation-delay: 1.5s;
+}
+.float-card > div {
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+}
+.float-card--ring {
+  --depth: 20;
+  top: -4px;
+  right: -26px;
+}
+.float-card--ring > div {
+  display: grid;
+  justify-items: center;
+  padding: 14px 18px;
+}
+.float-card--next {
+  --depth: 14;
+  bottom: 8px;
+  left: -28px;
+}
+.float-card--next > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px 12px 14px;
+}
+.next-visit__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 48px;
+  border-radius: var(--arch);
+  background: var(--primary);
+  color: #fff;
+}
+
+.schedule__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-bottom: 14px;
+  padding-right: 74px;
+}
+.schedule__head strong {
+  font-size: 1.25rem;
+}
+.schedule__count {
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.schedule__grid {
+  display: grid;
+  grid-template-columns: 58px repeat(7, minmax(0, 1fr));
+  row-gap: 2px;
+}
+.schedule__label {
+  align-self: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.schedule__label.is-now {
+  color: var(--primary-dark);
+  font-weight: 600;
+}
+.schedule__column {
+  text-align: center;
+}
+.visit {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+}
+.visit::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #dbe9e2;
+}
+.visit:nth-child(8n + 2)::before {
+  left: 50%;
+}
+.visit:nth-child(8n)::before {
+  right: 50%;
+}
+.visit.is-done::before {
+  background: #8fcdb0;
+}
+.visit::after {
+  content: '';
+  position: relative;
+  width: 28px;
+  height: 28px;
+  border: 6px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: scale(0.5);
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.3s,
+    border-color 0.3s;
+}
+.visit.is-done::after {
+  border-color: var(--primary);
+  background: var(--primary);
+  transform: scale(0.7);
+}
+.visit.is-now::after {
+  border-color: #bfe0d0;
+  background: var(--primary-dark);
+  transform: none;
+}
+
+@media (max-width: 1259px) {
+  .float-card--ring {
+    right: -8px;
+  }
+  .float-card--next {
+    left: -8px;
+  }
+}
+@media (max-width: 1023px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage {
+    width: 100%;
+    max-width: 640px;
+  }
+}
+@media (max-width: 699px) {
+  .hero__stats {
+    gap: 12px 16px;
+  }
+  .hero__stats li + li {
+    padding-left: 16px;
+  }
+  .hero__stats li {
+    font-size: 0.875rem;
+  }
+  .hero__stats strong {
+    font-size: 1.75rem;
+  }
+  .schedule__grid {
+    grid-template-columns: 44px repeat(7, minmax(0, 1fr));
+  }
+  .schedule__label {
+    font-size: 0.75rem;
+  }
+  .schedule__head {
+    padding-right: 84px;
+  }
+}
+@keyframes arch-draw {
+  from {
+    stroke-dashoffset: 1.01;
+  }
+}
+@keyframes arch-light {
+  from {
+    stroke-dashoffset: 0.1;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}

@@ -1,0 +1,84 @@
+:host li {
+  position: relative;
+  counter-increment: progress;
+}
+.form-progress__button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font: 600 0.9375rem/1.3 var(--body-font);
+  cursor: pointer;
+}
+.form-progress__button:disabled {
+  cursor: default;
+}
+.is-current > .form-progress__button {
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+.is-done > .form-progress__button {
+  color: var(--text-primary);
+}
+@media (max-width: 899px) {
+  :host li:not(.is-current) .form-progress__button > :last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  :host .form-progress__button > :last-child {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 599px) {
+  .form-progress__button {
+    min-width: 40px;
+  }
+  :host .is-current .form-progress__button > :last-child {
+    position: absolute;
+    top: 46px;
+  }
+  :host li:first-child .form-progress__button > :last-child {
+    left: 0;
+  }
+  :host li:last-child .form-progress__button > :last-child {
+    right: 0;
+  }
+}
+:host::before,
+:host::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(100% / 12);
+  right: calc(100% / 12);
+  height: 24px;
+  background: #bcdccc;
+  mask: var(--wave) 0 0 / 36px 24px repeat-x;
+}
+:host::after {
+  background: linear-gradient(90deg, var(--forest), var(--primary));
+  clip-path: inset(0 calc(100% - var(--progress, 0) * 100%) 0 0);
+  transition: clip-path 0.7s var(--ease);
+}
+:host li {
+  z-index: 1;
+}
+.form-progress__button:not(:disabled):hover .form-progress__mark {
+  scale: 1.12;
+}
+@media (max-width: 899px) {
+  :host::before,
+  :host::after {
+    left: 20px;
+    right: 20px;
+  }
+}

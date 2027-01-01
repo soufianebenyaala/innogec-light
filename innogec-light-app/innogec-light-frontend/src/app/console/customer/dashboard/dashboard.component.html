@@ -1,0 +1,67 @@
+<div class="page-head">
+  <div>
+    <h1>Bonjour {{ profile()?.fullName }}</h1>
+    <p class="page-head__lead">{{ profile()?.organization }}</p>
+  </div>
+  <a class="button button--outline" routerLink="/" fragment="simulateur">Nouvelle demande</a>
+</div>
+<app-load-state [resource]="store.requests" />
+@if (store.requests.hasValue()) {
+  <ul class="stats">
+    @for (card of cards(); track card.label) {
+      <li>
+        <a class="stat" [routerLink]="card.path">
+          <app-icon [name]="card.icon" />
+          <span class="stat__value" [appCount]="card.value"></span>
+          <span class="stat__label">{{ card.label }}</span>
+        </a>
+      </li>
+    }
+  </ul>
+  <div class="dashboard">
+    <section class="panel current" [class.has-gauge]="current()" aria-label="Demande en cours">
+      @if (current(); as request) {
+        <div class="current__head">
+          <h2>Demande {{ request.reference }}</h2>
+          <app-badge [status]="describe(request)" />
+          <app-gauge [ratio]="progress().ratio" [value]="progress().value" label="étapes franchies" />
+        </div>
+        <p class="current__text">{{ describe(request).text }}</p>
+        <app-summary-list look="facts" [rows]="factsOf(request)" />
+        <app-tracker [request]="request" />
+        <a class="text-link" [routerLink]="['/espace/demandes', request.reference]">Voir le détail</a>
+      } @else {
+        <app-empty-state icon="requests" title="Aucune demande" text="Configurez votre abonnement pour commencer.">
+          <a class="button button--outline" routerLink="/" fragment="tarifs">Choisir un plan</a>
+        </app-empty-state>
+      }
+    </section>
+    <section class="panel next">
+      <h2>Prochaines étapes</h2>
+      <ul class="next__list">
+        @for (request of store.open(); track request.reference) {
+          @let action = actionOf(request);
+          <li class="step" [class.step--todo]="action">
+            <app-icon [name]="action ? 'alert' : 'clock'" />
+            <div>
+              <strong>{{ action ? 'À faire de votre côté' : 'Côté équipe Innogec Light' }}</strong>
+              <p>{{ describe(request).next }}</p>
+              <span class="muted">{{ request.reference }}</span>
+              @if (action) {
+                <a class="button button--primary" [routerLink]="action.path" [queryParams]="action.queryParams" [fragment]="action.fragment">{{ action.label }}</a>
+              }
+            </div>
+          </li>
+        } @empty {
+          <li class="step">
+            <app-icon name="check" />
+            <div>
+              <strong>Rien à faire pour le moment</strong>
+              <p>Vous n’avez aucune demande en cours.</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+  </div>
+}

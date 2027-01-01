@@ -1,0 +1,10 @@
+@if (config.isReady()) {
+  <router-outlet />
+} @else {
+  <main class="empty">
+    <h1>Service momentanément indisponible</h1>
+    <p>Le serveur d’Innogec Light ne répond pas.</p>
+    <button class="button button--primary" type="button" (click)="retry()">Réessayer</button>
+  </main>
+}
+<app-toasts />

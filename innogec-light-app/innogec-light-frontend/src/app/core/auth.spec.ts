@@ -1,14 +1,16 @@
 import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
+import { ActivatedRouteSnapshot, Router, RouterStateSnapshot, UrlTree, provideRouter } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { authInterceptor, roleGuard } from './auth';
+import { authInterceptor } from './auth.interceptor';
+import { roleGuard } from './role.guard';
 import { Role } from './models';
 import { SessionStore } from './session.store';
 
 const REFUSED = { status: 401, statusText: 'Unauthorized' };
+const addressOf = (result: unknown) => TestBed.inject(Router).serializeUrl(result as UrlTree);
 const settle = () => new Promise((resolve) => setTimeout(resolve));
 
 describe('connexion', () => {
@@ -93,9 +95,9 @@ describe('connexion', () => {
   it('réserve chaque console à son rôle', async () => {
     const open = (role: Role) =>
       TestBed.runInInjectionContext(() => roleGuard(role)({} as ActivatedRouteSnapshot, { url: '/espace/demandes' } as RouterStateSnapshot));
-    expect(String(open('CUSTOMER') as UrlTree)).toBe('/connexion?suite=%2Fespace%2Fdemandes');
+    expect(addressOf(open('CUSTOMER'))).toBe('/connexion?suite=%2Fespace%2Fdemandes');
     await loginAs('CUSTOMER');
     expect(open('CUSTOMER')).toBe(true);
-    expect(String(open('ADMIN') as UrlTree)).toBe('/espace');
+    expect(addressOf(open('ADMIN'))).toBe('/espace');
   });
 });

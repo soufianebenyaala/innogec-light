@@ -1,0 +1,89 @@
+.callout--danger {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+.page-head__picker {
+  width: min(100%, 300px);
+}
+.payment-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.payment-state + .callout {
+  margin-top: 20px;
+}
+.bank-details {
+  margin-top: 18px;
+}
+.bank-detail {
+  position: relative;
+  min-height: 68px;
+  padding: 10px 124px 10px 0;
+  border-top: 1px solid var(--border);
+}
+.bank-detail .help {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.bank-detail__action {
+  position: absolute;
+  top: 12px;
+  right: 0;
+}
+.bank-detail--key {
+  padding: 14px 140px 14px 16px;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-control);
+  background: var(--primary-light);
+}
+.bank-detail--key + .bank-detail {
+  border-top: 0;
+}
+.bank-detail--key dd:not(.help) {
+  font-size: 1.25rem;
+}
+.bank-detail--key .bank-detail__action {
+  right: 12px;
+}
+#payment-details + .callout,
+.callout + #payment-placeholder-note {
+  margin-top: 14px;
+}
+#proof-form > .button {
+  width: auto;
+}
+#proof-form h3 {
+  margin-block: 8px -10px;
+}
+.submission-list {
+  display: grid;
+  gap: 20px;
+}
+@media (max-width: 699px) {
+  .bank-detail,
+  .bank-detail--key {
+    padding-right: 0;
+  }
+  .bank-detail--key {
+    padding-right: 16px;
+  }
+  .bank-detail__action,
+  .bank-detail--key .bank-detail__action {
+    position: static;
+    margin-top: 8px;
+  }
+}
+.payment-state.is-confirmed > p {
+  flex-basis: 100%;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.payment-state.is-confirmed {
+  border-color: var(--primary);
+  background: radial-gradient(420px circle at 0 0, #cdebdc, transparent), var(--surface);
+}
+.bank-detail--key {
+  background: linear-gradient(110deg, #d8efe4, var(--primary-light));
+}

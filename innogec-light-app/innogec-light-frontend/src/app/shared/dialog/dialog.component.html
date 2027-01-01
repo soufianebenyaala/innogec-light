@@ -1,0 +1,26 @@
+<dialog #dialog class="dialog" aria-labelledby="dialog-title" (close)="dialogs.close()">
+  <h2 id="dialog-title">{{ options().title }}</h2>
+  <p>{{ options().text }}</p>
+  <form [formGroup]="form()" novalidate (ngSubmit)="confirm()">
+    @for (field of fields(); track field.id) {
+      <app-field
+        [fieldId]="'dialog-' + field.id"
+        [label]="field.label"
+        [type]="field.type"
+        [control]="form().controls[field.id]"
+        [options]="field.options ?? []"
+        [required]="field.required ?? false"
+        [hint]="field.help ?? ''"
+        [rows]="4"
+        [maxlength]="field.type === 'textarea' ? 3800 : null"
+      />
+    }
+    <p class="form-status" role="alert">{{ status() }}</p>
+    <div class="actions">
+      <button class="button" [class]="options().danger ? 'button--danger' : 'button--primary'" type="submit" [disabled]="isBusy()">
+        {{ options().confirmLabel }}
+      </button>
+      <button class="button button--outline" type="button" (click)="dialog.close()">Annuler</button>
+    </div>
+  </form>
+</dialog>

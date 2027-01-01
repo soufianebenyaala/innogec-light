@@ -1,0 +1,24 @@
+<h3>{{ isNew() ? 'Créez votre espace client' : 'Connectez-vous à votre espace client' }}</h3>
+<p>Vous y suivrez votre demande, vos paiements et vos documents.</p>
+<p class="choice-line">
+  {{ isNew() ? 'Vous avez déjà un compte ?' : 'Pas encore de compte ?' }}
+  <button class="link-button" type="button" (click)="isNew.set(!isNew())">{{ isNew() ? 'Me connecter' : 'Créer un compte' }}</button>
+</p>
+<div class="fields">
+  <app-field fieldId="account-email" label="E-mail de connexion" type="email" autocomplete="username" [required]="true" [control]="email" />
+  <app-field
+    fieldId="account-password"
+    label="Mot de passe"
+    type="password"
+    [autocomplete]="isNew() ? 'new-password' : 'current-password'"
+    [hint]="isNew() ? '10 caractères minimum.' : ''"
+    [required]="true"
+    [control]="password"
+  />
+</div>
+@if (!isNew() && config().emails) {
+  <p class="forgot"><a href="/mot-de-passe-oublie" target="_blank">Mot de passe oublié ? (nouvel onglet)</a></p>
+}
+@if (config().googleLogin) {
+  <app-google-button [next]="next()" (leaving)="leaving.emit()" />
+}

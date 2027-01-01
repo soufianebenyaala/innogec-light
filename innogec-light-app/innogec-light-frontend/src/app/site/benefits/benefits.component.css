@@ -1,0 +1,82 @@
+.benefit:hover {
+  border-color: #7cc7a4;
+  box-shadow:
+    0 0 0 5px rgb(84 196 146 / 16%),
+    var(--shadow-lift);
+  transform: translateY(-6px);
+}
+/* L’arche se retourne, comme la seconde moitié du logo. */
+.benefit:hover .benefit__icon {
+  border-radius: var(--arch-turned);
+  background: var(--primary);
+  color: #fff;
+}
+.benefit p {
+  margin-top: 6px;
+}
+.benefit--large {
+  grid-column: span 2;
+}
+.benefit--large h3 {
+  font-size: 1.625rem;
+}
+.benefit--large p {
+  max-width: 26ch;
+}
+.benefit--large:first-child {
+  border-color: transparent;
+  background: linear-gradient(130deg, var(--forest), var(--primary-dark) 60%, var(--primary));
+  color: #e3f4ec;
+}
+.benefit--large:first-child h3 {
+  color: #fff;
+}
+.benefit .benefit__figure {
+  position: absolute;
+  right: 26px;
+  bottom: 6px;
+  color: #fff;
+  font-size: clamp(5rem, 8.5vw, 7.5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  opacity: 0.95;
+}
+.benefit__figure small {
+  margin-left: 0.2em;
+  font-size: 0.35em;
+  letter-spacing: 0;
+}
+.benefit .growth {
+  position: absolute;
+  right: 34px;
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.growth i {
+  width: 62px;
+  height: 62px;
+  border: 15px solid #bfe5d2;
+  border-bottom: 0;
+  border-radius: 31px 31px 0 0;
+  transform-origin: bottom;
+}
+.growth i:nth-child(2) {
+  height: 112px;
+  border-color: #57bb8e;
+}
+.growth i:nth-child(3) {
+  height: 170px;
+  border-color: var(--primary-dark);
+}
+@media (max-width: 699px) {
+  .benefit {
+    min-height: 0;
+  }
+  .benefit--large {
+    grid-column: auto;
+    min-height: 270px;
+  }
+}

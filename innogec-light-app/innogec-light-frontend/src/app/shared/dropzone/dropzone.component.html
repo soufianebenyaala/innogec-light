@@ -1,0 +1,62 @@
+<div
+  class="dropzone"
+  [class.is-dragging]="depth() > 0"
+  (dragenter)="$event.preventDefault(); depth.set(depth() + 1)"
+  (dragover)="$event.preventDefault()"
+  (dragleave)="depth.set(depth() - 1)"
+  (drop)="drop($event)"
+>
+  <input
+    #input
+    class="visually-hidden"
+    type="file"
+    [id]="fieldId()"
+    [accept]="accept"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="fieldId() + '-help ' + fieldId() + '-error'"
+    [attr.aria-invalid]="error() ? 'true' : null"
+    (change)="pick(input)"
+  />
+  @if (file(); as chosen) {
+    <div class="dropzone__file">
+      @if (isImage()) {
+        <img [src]="url()" alt="Aperçu du fichier choisi" />
+      } @else {
+        <span class="dropzone__file-icon"><app-icon name="file" /></span>
+      }
+      <div class="dropzone__text">
+        <strong>{{ chosen.name }}</strong>
+        <span>{{ typeLabel(chosen.type) }}, {{ size(chosen.size) }}. Prêt à être envoyé.</span>
+        <button class="link-button file-preview" type="button" (click)="preview.showModal()">Aperçu</button>
+      </div>
+      <div class="dropzone__actions">
+        <button class="link-button" type="button" (click)="input.click()">Remplacer</button>
+        <button class="link-button" type="button" (click)="file.set(null); input.focus()">Retirer</button>
+      </div>
+    </div>
+  } @else {
+    <div class="dropzone__empty">
+      <app-icon name="upload" />
+      <p><strong>Déposez votre fichier ici</strong> ou</p>
+      <label class="button button--outline" [for]="fieldId()">Parcourir mes fichiers</label>
+    </div>
+  }
+</div>
+<p class="help" [id]="fieldId() + '-help'">PDF, JPG, JPEG ou PNG, {{ size(maxBytes) }} maximum.</p>
+<p class="error" [id]="fieldId() + '-error'" role="alert">{{ error() }}</p>
+
+<!-- Cliquer autour de la fenêtre la ferme. Au clavier : Échap ou le bouton Fermer. -->
+<!-- eslint-disable-next-line @angular-eslint/template/click-events-have-key-events, @angular-eslint/template/interactive-supports-focus -->
+<dialog #preview class="dialog preview" [attr.aria-label]="'Aperçu de ' + file()?.name" (click)="$event.target === preview && preview.close()">
+  <div class="preview__head">
+    <h2>{{ file()?.name }}</h2>
+    <button class="icon-button" type="button" aria-label="Fermer l’aperçu" (click)="preview.close()"><app-icon name="close" /></button>
+  </div>
+  <div class="preview__view">
+    @if (isImage()) {
+      <img [src]="url()" [alt]="'Aperçu de ' + file()?.name" />
+    } @else if (frameUrl()) {
+      <iframe [src]="frameUrl()" [title]="'Aperçu de ' + file()?.name"></iframe>
+    }
+  </div>
+</dialog>

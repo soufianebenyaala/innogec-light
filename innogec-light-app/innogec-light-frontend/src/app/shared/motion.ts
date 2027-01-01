@@ -1,5 +1,3 @@
-import { Directive, ElementRef, effect, inject, input } from '@angular/core';
-
 /** Outils de mouvement. Sans effet si le système demande moins d'animations. */
 export const canMove = () => window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
 
@@ -22,48 +20,4 @@ export function countTo(from: number, to: number, duration: number, show: (value
   show(from);
   frame = requestAnimationFrame(step);
   return () => cancelAnimationFrame(frame);
-}
-
-/** Affiche un nombre qui défile à chaque changement : <strong [appCount]="12"></strong> */
-@Directive({ selector: '[appCount]' })
-export class Count {
-  readonly appCount = input.required<number>();
-  readonly countDuration = input(700);
-  readonly countSuffix = input('');
-
-  constructor() {
-    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    let shown = 0;
-    effect((onCleanup) => {
-      onCleanup(
-        countTo(shown, this.appCount(), this.countDuration(), (value) => {
-          shown = value;
-          element.textContent = `${value}${this.countSuffix()}`;
-        }),
-      );
-    });
-  }
-}
-
-/** Rejoue l'animation CSS d'une classe quand la valeur change, sauf à l'affichage initial. */
-@Directive({ selector: '[appReplay]' })
-export class Replay {
-  readonly appReplay = input.required<unknown>();
-  readonly replayClass = input('is-new');
-
-  constructor() {
-    const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-    let previous: unknown;
-    let isFirst = true;
-    effect(() => {
-      const value = this.appReplay();
-      if (!isFirst && value !== previous) {
-        element.classList.remove(this.replayClass());
-        void element.offsetWidth; // Force le navigateur à repartir du début.
-        element.classList.add(this.replayClass());
-      }
-      isFirst = false;
-      previous = value;
-    });
-  }
 }

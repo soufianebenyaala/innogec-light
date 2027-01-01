@@ -1,0 +1,6 @@
+@for (section of sections(); track section.title) {
+  <section class="panel">
+    <h2>{{ section.title }}</h2>
+    <app-summary-list [rows]="section.rows" />
+  </section>
+}

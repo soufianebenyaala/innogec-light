@@ -1,0 +1,71 @@
+.offer__intro p {
+  margin-top: 16px;
+}
+.offer .table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.compare th,
+.compare td {
+  padding: 15px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.compare thead th {
+  font: 700 1.125rem var(--title-font);
+}
+.compare tbody th {
+  padding-left: 0;
+  font-weight: 700;
+}
+.compare tr > :nth-child(2) {
+  background: var(--primary-light);
+}
+.limits {
+  grid-column: 1 / -1;
+  padding: 24px 28px;
+}
+.limits ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 32px;
+  margin-top: 10px;
+}
+@media (max-width: 899px) {
+  .limits ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .compare th,
+  .compare td {
+    padding: 12px 8px;
+    font-size: 0.9375rem;
+  }
+  .limits {
+    padding: 20px 18px;
+  }
+}
+.limits {
+  border: 0;
+  background: var(--primary-light);
+  box-shadow: none;
+}
+
+.compare thead tr > :nth-child(2) {
+  border-radius: 18px 18px 0 0;
+  background: var(--primary);
+  color: #fff;
+}
+.compare tbody tr:hover > * {
+  background: #f4faf7;
+}
+.compare tbody tr:hover > :nth-child(2) {
+  background: #d8eee3;
+}

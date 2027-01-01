@@ -1,0 +1,18 @@
+@if (messages().length) {
+  <ol class="conversation">
+    @for (message of messages(); track $index) {
+      <li class="message" [class.message--mine]="message.by === viewer()">
+        <p class="message__meta">
+          <strong>{{ authorOf(message.by) }}</strong>
+          <span>{{ dateTime(message.at) }}</span>
+        </p>
+        @if (message.context) {
+          <p class="message__context">{{ message.context }}</p>
+        }
+        <p class="message__text">{{ message.text }}</p>
+      </li>
+    }
+  </ol>
+} @else {
+  <p class="muted">Aucun message pour le moment.</p>
+}

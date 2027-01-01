@@ -1,0 +1,12 @@
+<ol class="tracker" aria-label="Avancement de la demande">
+  @for (step of steps(); track step.label) {
+    <li class="tracker__step is-{{ step.state }}" [attr.aria-current]="step.state === 'current' ? 'step' : null">
+      <span class="tracker__mark" aria-hidden="true"></span>
+      <strong>{{ step.label }}</strong>
+      <small>{{ step.at ? date(step.at) : notes[step.state] }}</small>
+      @if (step.at) {
+        <span class="visually-hidden">{{ notes[step.state] }}</span>
+      }
+    </li>
+  }
+</ol>

@@ -1,0 +1,33 @@
+<div class="container faq">
+  <div class="faq__intro">
+    <h2>Vos questions, nos réponses</h2>
+    <p class="section__lead">Il en reste une ? <a routerLink="/" fragment="contact">Écrivez-nous</a>.</p>
+  </div>
+  <div class="faq__list">
+    @for (item of questions(); track item.question) {
+      <div class="faq__item">
+        <h3>
+          <button
+            type="button"
+            [id]="'faq-question-' + $index"
+            [attr.aria-controls]="'faq-' + $index"
+            [attr.aria-expanded]="opened() === $index"
+            (click)="opened.set(opened() === $index ? null : $index)"
+          >
+            <span>{{ item.question }}</span><i class="faq__mark" aria-hidden="true"></i>
+          </button>
+        </h3>
+        <div class="faq__panel" role="region" [id]="'faq-' + $index" [attr.aria-labelledby]="'faq-question-' + $index">
+          <div>
+            <p>
+              {{ item.answer }}
+              @if (item.link; as link) {
+                <a routerLink="/" [fragment]="link.fragment">{{ link.text }}</a>
+              }
+            </p>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

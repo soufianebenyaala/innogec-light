@@ -1,0 +1,42 @@
+.done-reference {
+  margin-block: 16px;
+  font-size: 1.25rem;
+}
+.done-actions {
+  margin-top: 26px;
+}
+:host(:not([hidden])) > * {
+  animation: rise var(--medium) 0.5s var(--ease) backwards;
+}
+:host > .confirm-mark {
+  margin-bottom: 24px;
+  animation: pop 0.5s var(--ease) backwards !important;
+}
+:host {
+  position: relative;
+  overflow: hidden;
+}
+:host::after {
+  content: '';
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 130px;
+  height: 91px;
+  background: #8fd3b0;
+  mask: var(--wave-pair) 0 0 / 100% 100% no-repeat;
+  animation: link-up 1.2s 0.4s var(--ease) backwards !important;
+  pointer-events: none;
+}
+:host > * {
+  z-index: 1;
+  position: relative;
+}
+@keyframes link-up {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

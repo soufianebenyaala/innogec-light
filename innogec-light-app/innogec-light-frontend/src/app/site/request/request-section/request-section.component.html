@@ -1,0 +1,80 @@
+<div class="container">
+  <ol
+    #progress
+    class="form-progress"
+    appRequestProgress
+    aria-label="Étapes de la demande"
+    [style.--progress]="position() / (labels.length - 1)"
+    [labels]="labels"
+    [position]="position()"
+    [furthest]="furthest()"
+    [isDone]="done() !== null"
+    (opened)="open($event)"
+  ></ol>
+
+  @if (done(); as done) {
+    <div class="request-success" appRequestDone [result]="done" (restarted)="restart()"></div>
+  } @else if (isReviewing()) {
+    <div
+      class="request-review"
+      appRequestReview
+      [sections]="sections()"
+      [profile]="newProfile()"
+      [isLogoLost]="logo.isLost()"
+      [isBusy]="isBusy()"
+      [status]="status()"
+      (saved)="save($event)"
+      (edited)="open(0)"
+      (leaving)="saveForReturn()"
+    ></div>
+  }
+
+  <div class="request" [hidden]="isReviewing() || done()">
+    <div class="request__head">
+      <h2>Votre demande</h2>
+      <p class="section__lead">Décrivez l’instance souhaitée. Vous relisez tout avant d’envoyer.</p>
+      @if (notice()) {
+        <p class="notice" role="status">{{ notice() }}</p>
+      }
+    </div>
+
+    <form class="request__form" novalidate [formGroup]="form" [attr.data-direction]="direction()" (ngSubmit)="next()">
+      <p class="required-note">Les champs marqués <span class="required">*</span> sont obligatoires.</p>
+
+      <section class="form-step" appOrganizationStep aria-labelledby="step-title-1" [hidden]="step() !== 0" [form]="form"></section>
+      <section class="form-step" appSubscriptionStep aria-labelledby="step-title-2" [hidden]="step() !== 1" [form]="form"></section>
+      <section
+        class="form-step"
+        appCustomizationStep
+        aria-labelledby="step-title-3"
+        [hidden]="step() !== 2"
+        [form]="form"
+        [values]="values()"
+        [settings]="settings()"
+        [isCompact]="isCompact()"
+      ></section>
+      <section class="form-step" appFinalStep aria-labelledby="step-title-4" [hidden]="step() !== 3" [form]="form" [consentError]="consentError()"></section>
+
+      <div class="submit">
+        @if (step() > 0) {
+          <button class="button button--outline" type="button" (click)="show(step() - 1)">Précédent</button>
+        }
+        <button class="button button--primary" type="submit">
+          @if (step() < last) {
+            Continuer <app-icon name="chevron" />
+          } @else {
+            Relire ma demande
+          }
+        </button>
+        <p class="form-status" role="alert">{{ status() }}</p>
+      </div>
+    </form>
+
+    <aside class="request__aside" aria-label="Récapitulatif de l’offre">
+      <div class="offer-card" appOfferCard [required]="required()"></div>
+      @if (!isCompact()) {
+        <div class="preview-panel" appRequestPreview [settings]="settings()"></div>
+      }
+    </aside>
+  </div>
+</div>

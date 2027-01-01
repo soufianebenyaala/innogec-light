@@ -1,0 +1,31 @@
+<h3 class="form-step__title" id="step-title-2" tabindex="-1">Votre abonnement et votre instance</h3>
+<fieldset class="panel">
+  <legend>Votre abonnement</legend>
+  <div class="fields">
+    <div class="field">
+      <label for="request-trials">Essais cliniques</label>
+      <input id="request-trials" type="number" appVolume="trials" />
+    </div>
+    <div class="field">
+      <label for="request-users">Utilisateurs</label>
+      <input id="request-users" type="number" appVolume="users" />
+    </div>
+  </div>
+  <p class="request-plan" role="status" [appReplay]="offer.plan().id">Plan {{ offer.plan().name }}. {{ offer.reason() }}</p>
+</fieldset>
+<fieldset class="panel">
+  <legend>Instance</legend>
+  <div class="fields">
+    <app-field fieldId="instanceName" label="Nom de l’instance" placeholder="CHU Exemple" [maxlength]="80" [required]="true" [control]="form().controls.instanceName" />
+    <app-field
+      fieldId="subdomain"
+      label="Sous-domaine souhaité"
+      placeholder="chu-exemple"
+      hint="Minuscules, chiffres et tirets. Disponibilité à confirmer."
+      [required]="true"
+      [control]="form().controls.subdomain"
+    />
+    <app-field fieldId="language" label="Langue" type="select" [options]="languages" [control]="form().controls.language" />
+    <app-field fieldId="startDate" label="Date de mise en service souhaitée" type="date" [min]="today" [control]="form().controls.startDate" />
+  </div>
+</fieldset>

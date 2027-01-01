@@ -1,0 +1,65 @@
+<div class="hero__backdrop" aria-hidden="true">
+  <span class="blob blob--one ambient"></span>
+  <span class="blob blob--two ambient"></span>
+  <svg class="arches layer" viewBox="0 0 960 960">
+    <path class="arches__one" pathLength="1" d="M120 680V360a240 240 0 0 1 480 0v320"/>
+    <path class="arches__two" pathLength="1" d="M360 280v320a240 240 0 0 0 480 0V280"/>
+    <path class="arches__light" pathLength="1" d="M120 680V360a240 240 0 0 1 480 0v320"/>
+    <path class="arches__light arches__light--two" pathLength="1" d="M360 280v320a240 240 0 0 0 480 0V280"/>
+  </svg>
+</div>
+<div class="container hero__inner">
+  <div class="hero__text">
+    <p class="hero__origin"><span class="status-dot"></span>Une solution Innosoft</p>
+    <h1>Votre instance Innogec, prête en 24&nbsp;heures<a class="footnote" routerLink="/" fragment="note-delai" aria-label="Voir la note sur le délai">*</a></h1>
+    <p class="hero__lead">Innogec Light, c’est la solution Innogec et ses fonctionnalités, dans une offre plus simple et plus abordable pour les petites structures de recherche clinique. Gérez vos essais cliniques sur votre propre espace, dimensionné selon vos études et vos équipes, et adapté à votre vocabulaire.</p>
+    <div class="actions">
+      <a class="button button--primary" routerLink="/" fragment="tarifs">Découvrir nos plans <app-icon name="chevron" /></a>
+      <a class="button button--outline" routerLink="/" fragment="demande">Commencer</a>
+    </div>
+    <ul class="hero__stats">
+      <li><strong [appCount]="plans().length" [countDuration]="1200"></strong> plans selon vos volumes</li>
+      @if (proTrials(); as trials) {
+        <li><strong [appCount]="trials" [countDuration]="1200"></strong> essais possibles avec le plan Pro</li>
+      }
+      <li><strong [appCount]="8" [countDuration]="1200"></strong> étapes, du choix au démarrage</li>
+    </ul>
+    <p class="hero__note" id="note-delai">* Délai indicatif après validation de l’offre par un commercial.</p>
+  </div>
+  <figure class="stage">
+    <div class="stage__scene" aria-hidden="true">
+      <div class="app layer">
+        <div class="app__bar"><i></i><i></i><i></i><span>Suivi des visites</span></div>
+        <div class="app__body" id="schedule">
+          <div class="schedule__head">
+            <strong>CARDIO-01</strong>
+            <span class="schedule__count">{{ state().done }} visites sur {{ total }}</span>
+          </div>
+          <div #grid class="schedule__grid" (pointermove)="follow($event, grid)">
+            <span></span>
+            @for (visit of visits; track visit) {
+              <span class="schedule__label schedule__column" [class.is-now]="$index === column()">{{ visit }}</span>
+            }
+            @for (row of state().rows; track row.name) {
+              <span class="schedule__label">{{ row.name }}</span>
+              @for (visit of visits; track visit) {
+                <span class="visit" [class.is-done]="$index < row.reached" [class.is-now]="$index === row.reached"></span>
+              }
+            }
+          </div>
+        </div>
+      </div>
+      <div class="float-card float-card--ring layer"><div class="ambient" id="visit-ring"><app-gauge [ratio]="state().percent / 100" [value]="shownPercent() + ' %'" label="visites faites" /></div></div>
+      <div class="float-card float-card--next layer"><div class="ambient" id="next-visit">
+          <span class="next-visit__icon"><app-icon name="clock" /></span>
+          <div><small>Prochaine visite</small><strong>{{ state().next }}</strong></div>
+        </div></div>
+    </div>
+    <figcaption>
+      <span>Illustration interactive avec données fictives.</span>
+      @if (canMove) {
+        <button class="motion-toggle" type="button" (click)="isPaused.set(!isPaused())">{{ isPaused() ? 'Relancer l’animation' : 'Arrêter l’animation' }}</button>
+      }
+    </figcaption>
+  </figure>
+</div>

@@ -1,0 +1,17 @@
+<app-auth-page>
+  @if (isDone()) {
+    <h1>Votre adresse est confirmée</h1>
+    <p role="status">Si vous aviez envoyé une demande, notre équipe vient de la recevoir.</p>
+    <a class="button button--primary" [routerLink]="session.home()">Accéder à mon espace client</a>
+  } @else {
+    <h1>Confirmez votre adresse</h1>
+    <p class="page-head__lead">Votre demande part à notre équipe dès que votre adresse est confirmée.</p>
+    <p class="form-status" role="alert">{{ status() }}</p>
+    @if (isRefused()) {
+      <p>Ouvrez votre espace client pour recevoir un nouvel e-mail, si votre adresse n’est pas déjà confirmée.</p>
+      <a class="button button--primary" [routerLink]="session.home()">Accéder à mon espace client</a>
+    } @else {
+      <button class="button button--primary" type="button" [disabled]="isBusy()" (click)="confirm()">Confirmer mon adresse</button>
+    }
+  }
+</app-auth-page>

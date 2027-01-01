@@ -1,0 +1,8 @@
+<div class="email-banner">
+  <app-icon name="alert" />
+  <p>
+    <strong>Confirmez votre adresse e-mail.</strong>
+    Ouvrez le lien envoyé à {{ session.account()?.email }}. Notre équipe reçoit vos demandes une fois l’adresse confirmée.
+  </p>
+  <button class="link-button" type="button" [disabled]="isBusy()" (click)="resend()">Renvoyer l’e-mail</button>
+</div>

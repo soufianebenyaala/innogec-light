@@ -1,0 +1,80 @@
+<nav class="breadcrumb" aria-label="Fil d’Ariane"><a routerLink="/espace/demandes">Mes demandes</a></nav>
+<app-load-state [resource]="resource" missingTitle="Demande introuvable" missingText="Cette référence n’existe pas dans votre espace.">
+  <a class="button button--outline" routerLink="/espace/demandes">Voir mes demandes</a>
+</app-load-state>
+@if (request(); as request) {
+  <div class="page-head">
+    <div>
+      <h1>Demande {{ request.reference }}</h1>
+      <p class="page-head__lead">{{ request.form.organization }}, créée le {{ date(request.createdAt) }}</p>
+    </div>
+  </div>
+  <section class="panel status-card" aria-label="Statut actuel">
+    <app-badge [status]="describe(request)" />
+    <p class="status-card__text">{{ describe(request).text }}</p>
+    @if (teamMessage(); as message) {
+      <div class="callout callout--warning">
+        <strong>Message de notre équipe</strong>
+        <p>{{ message }}</p>
+      </div>
+    }
+    <p class="status-card__next"><strong>Et maintenant ? </strong>{{ describe(request).next }}</p>
+    <div class="actions">
+      @switch (request.status) {
+        @case ('DRAFT') {
+          @if (!request.awaitingEmail) {
+            <button class="button button--primary" type="button" (click)="confirmSubmit()">Envoyer la demande</button>
+          }
+          <a class="button button--outline" routerLink="/" [queryParams]="{ brouillon: request.reference }" fragment="demande">Modifier</a>
+          <button class="link-button" type="button" (click)="confirmDelete()">Supprimer le brouillon</button>
+        }
+        @case ('AWAITING_PAYMENT') {
+          <a class="button button--primary" routerLink="/espace/paiements" [queryParams]="{ ref: request.reference }">Voir les instructions de paiement</a>
+        }
+        @case ('INFO_REQUESTED') {
+          <a class="button button--primary" [routerLink]="[]" fragment="echanges">Répondre</a>
+        }
+      }
+    </div>
+  </section>
+  <section class="panel" aria-label="Avancement"><app-tracker [request]="request" /></section>
+  <div class="split">
+    <div class="split__main">
+      <section class="panel" id="echanges">
+        <h2>Échanges avec notre équipe</h2>
+        <app-conversation viewer="CUSTOMER" [request]="request" />
+        @if (request.status !== 'DRAFT') {
+          <form class="reply" novalidate (submit)="$event.preventDefault(); reply()">
+            <app-field fieldId="reply" type="textarea" [maxlength]="4000" [label]="isAnswer() ? 'Votre réponse' : 'Ajouter un commentaire'" [control]="text" />
+            @if (isAnswer()) {
+              <div class="field">
+                <p class="field__title">Document (facultatif)</p>
+                <app-dropzone fieldId="reply-document" label="Document à joindre, facultatif" />
+              </div>
+            }
+            <button class="button button--primary" type="submit" [disabled]="isBusy()">{{ isAnswer() ? 'Envoyer ma réponse' : 'Envoyer le commentaire' }}</button>
+          </form>
+        }
+      </section>
+      <app-detail-cards [request]="request" [names]="sections" />
+    </div>
+    <div class="split__side">
+      <section class="panel">
+        <h2>Paiement</h2>
+        <p><app-badge [status]="paymentStatuses[request.paymentStatus]" /></p>
+        <app-summary-list [rows]="paymentRows()" />
+        @if (request.payment.requestedAt) {
+          <a class="text-link" routerLink="/espace/paiements" [queryParams]="{ ref: request.reference }">Voir le paiement</a>
+        }
+      </section>
+      <section class="panel">
+        <h2>Documents</h2>
+        <app-document-list [request]="request" />
+      </section>
+      <section class="panel">
+        <h2>Historique</h2>
+        <app-timeline [request]="request" />
+      </section>
+    </div>
+  </div>
+}

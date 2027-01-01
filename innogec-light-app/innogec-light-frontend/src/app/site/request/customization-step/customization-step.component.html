@@ -1,0 +1,45 @@
+<h3 class="form-step__title" id="step-title-3" tabindex="-1">Vos mots, vos options, votre affichage</h3>
+<fieldset class="panel">
+  <legend>Wording</legend>
+  <p class="panel__intro">Remplacez nos termes par les vôtres. Laissez vide pour garder le terme d’origine.</p>
+  <div class="fields fields--three">
+    <app-field fieldId="trialLabel" label="Libellé « Essai »" placeholder="Étude, Protocole..." [maxlength]="30" [control]="form().controls.trialLabel" />
+    <app-field fieldId="patientLabel" label="Libellé « Patient »" placeholder="Participant, Sujet..." [maxlength]="30" [control]="form().controls.patientLabel" />
+    <app-field fieldId="visitLabel" label="Libellé « Visite »" placeholder="Consultation..." [maxlength]="30" [control]="form().controls.visitLabel" />
+  </div>
+</fieldset>
+<fieldset class="panel">
+  <legend>Comportement</legend>
+  <div class="checks">
+    @for (option of behaviors; track option.id) {
+      <label class="check" appOptionCheck [for]="option.id" [option]="option" [control]="form().controls[option.id]"></label>
+    }
+  </div>
+</fieldset>
+<fieldset class="panel">
+  <legend>Préfacturation</legend>
+  <p class="panel__intro">Les modalités et le tarif de cette option restent à confirmer avec un commercial.</p>
+  <div class="checks"><label class="check" appOptionCheck [for]="preBilling.id" [option]="preBilling" [control]="form().controls[preBilling.id]"></label></div>
+  @if (values().preBilling) {
+    <div id="pre-billing-needs">
+      <app-field fieldId="preBillingNeeds" label="Vos besoins" type="textarea" [maxlength]="4000" [control]="form().controls.preBillingNeeds" />
+    </div>
+  }
+</fieldset>
+<fieldset class="panel">
+  <legend>Affichage</legend>
+  <div class="fields">
+    <div class="field">
+      <label for="color">Couleur principale</label>
+      <div class="color">
+        <input id="color" type="color" [formControl]="form().controls.color" />
+        <output id="color-value" for="color">{{ values().color.toUpperCase() }}</output>
+      </div>
+    </div>
+    <app-field fieldId="dateFormat" label="Format de date" type="select" [options]="dateFormats" [control]="form().controls.dateFormat" />
+    <app-logo-field [(file)]="logo.file" [name]="logo.name()" [url]="logo.url()" (removed)="logo.remove()" />
+  </div>
+</fieldset>
+@if (isCompact()) {
+  <div class="preview-panel" appRequestPreview [settings]="settings()"></div>
+}

@@ -1,0 +1,10 @@
+<app-auth-page>
+  <h1>Page introuvable</h1>
+  <p class="page-head__lead">Cette adresse n’existe pas, ou la page a été déplacée.</p>
+  <a class="button button--primary" routerLink="/">Retour à l’accueil</a>
+  @if (session.account()) {
+    <a class="text-link" [routerLink]="session.home()">Mon compte</a>
+  } @else {
+    <a class="text-link" routerLink="/connexion">Connexion</a>
+  }
+</app-auth-page>

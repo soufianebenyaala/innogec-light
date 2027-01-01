@@ -1,0 +1,31 @@
+<h2 tabindex="-1">Vérifiez votre demande</h2>
+<div class="recap">
+  @for (section of sections(); track section.title) {
+    <section class="panel">
+      <h3>{{ section.title }}</h3>
+      <app-summary-list [rows]="section.rows" />
+    </section>
+  }
+</div>
+<div class="panel">
+  @if (isAdmin()) {
+    <p class="notice">Vous êtes connecté avec un compte d’administration. Utilisez un compte client pour envoyer une demande.</p>
+  } @else {
+    @if (!session.account()) {
+      <app-account-step next="/?reprendre=1#demande" [profile]="profile()" (leaving)="leaving.emit()" />
+    }
+    @if (isLogoLost()) {
+      <p class="notice">Si vous aviez choisi un logo, ajoutez-le à nouveau à l’étape Personnalisation.</p>
+    }
+  }
+  <div class="submit">
+    @if (!isAdmin()) {
+      <button class="button button--primary" type="button" [disabled]="isBusy()" (click)="saved.emit(true)">Confirmer et envoyer</button>
+    }
+    <button class="button button--outline" type="button" (click)="edited.emit()">Modifier la configuration</button>
+    @if (!isAdmin()) {
+      <button class="link-button" type="button" [disabled]="isBusy()" (click)="saved.emit(false)">Enregistrer comme brouillon</button>
+    }
+    <p class="form-status" role="alert">{{ status() }}</p>
+  </div>
+</div>

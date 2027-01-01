@@ -1,33 +1,33 @@
 import { Routes } from '@angular/router';
 
-import { roleGuard } from './core/auth';
+import { roleGuard } from './core/role.guard';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
     title: 'Innogec Light, la gestion d’essais cliniques pour les petites structures',
-    loadComponent: () => import('./site/home').then(({ Home }) => Home),
+    loadComponent: () => import('./site/home/home.component').then(({ HomeComponent }) => HomeComponent),
   },
   {
     path: 'connexion',
     title: 'Connexion, Innogec Light',
-    loadComponent: () => import('./console/login').then(({ Login }) => Login),
+    loadComponent: () => import('./console/login/login.component').then(({ LoginComponent }) => LoginComponent),
   },
   {
     path: 'mot-de-passe-oublie',
     title: 'Mot de passe oublié, Innogec Light',
-    loadComponent: () => import('./console/forgot-password').then(({ ForgotPassword }) => ForgotPassword),
+    loadComponent: () => import('./console/forgot-password/forgot-password.component').then(({ ForgotPasswordComponent }) => ForgotPasswordComponent),
   },
   {
     path: 'nouveau-mot-de-passe',
     title: 'Nouveau mot de passe, Innogec Light',
-    loadComponent: () => import('./console/new-password').then(({ NewPassword }) => NewPassword),
+    loadComponent: () => import('./console/new-password/new-password.component').then(({ NewPasswordComponent }) => NewPasswordComponent),
   },
   {
     path: 'confirmer-email',
     title: 'Confirmer votre adresse, Innogec Light',
-    loadComponent: () => import('./console/confirm-email').then(({ ConfirmEmail }) => ConfirmEmail),
+    loadComponent: () => import('./console/confirm-email/confirm-email.component').then(({ ConfirmEmailComponent }) => ConfirmEmailComponent),
   },
   {
     path: 'espace',
@@ -39,5 +39,9 @@ export const routes: Routes = [
     canActivate: [roleGuard('ADMIN')],
     loadChildren: () => import('./console/admin/admin.routes').then(({ adminRoutes }) => adminRoutes),
   },
-  { path: '**', redirectTo: '' },
+  {
+    path: '**',
+    title: 'Page introuvable, Innogec Light',
+    loadComponent: () => import('./site/not-found/not-found.component').then(({ NotFoundComponent }) => NotFoundComponent),
+  },
 ];

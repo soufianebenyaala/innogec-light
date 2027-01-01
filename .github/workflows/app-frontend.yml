@@ -25,5 +25,6 @@ jobs:
           cache: npm
           cache-dependency-path: innogec-light-app/innogec-light-frontend/package-lock.json
       - run: npm ci
+      - run: npm run lint
       - run: npm test -- --watch=false
       - run: docker build .
