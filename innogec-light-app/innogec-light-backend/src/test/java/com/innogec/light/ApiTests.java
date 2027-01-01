@@ -5,6 +5,7 @@ import static org.hamcrest.Matchers.contains;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.hasSize;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -19,14 +20,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.Properties;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import com.jayway.jsonpath.JsonPath;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MimeMessage;
+import jakarta.mail.internet.MimeMultipart;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -243,6 +249,93 @@ class ApiTests {
 		attemptLogin(email, PASSWORD).andExpect(status().isTooManyRequests());
 	}
 
+	/* ---------- Confirmation de l'e-mail et mot de passe oublié ---------- */
+
+	@Test
+	void sendsTheRequestOnlyOnceTheEmailIsConfirmed() throws Exception {
+		String address = UUID.randomUUID() + "@client.example.org";
+		Login login = registerUnverified(address);
+		String token = receiveToken(address, "/confirmer-email#");
+		mvc.perform(get("/api/auth/session").cookie(login.access())).andExpect(jsonPath("$.account.emailVerified").value(false));
+		String waiting = createRequest(login, true, null);
+		String draft = createRequest(login, false, null);
+		find(login, waiting).andExpect(jsonPath("$.status").value("DRAFT")).andExpect(jsonPath("$.awaitingEmail").value(true));
+		find(admin, "/api/admin/requests/", waiting).andExpect(status().isNotFound());
+
+		resetPassword(token, PASSWORD).andExpect(status().isGone()); // Un lien ne sert qu'à son propre usage
+		String body = "{\"token\": \"%s\"}".formatted(token);
+		use("verify-email", body).andExpect(status().isNoContent());
+		use("verify-email", body).andExpect(status().isGone());
+
+		mvc.perform(get("/api/auth/session").cookie(login.access())).andExpect(jsonPath("$.account.emailVerified").value(true));
+		find(login, waiting).andExpect(jsonPath("$.status").value("SUBMITTED")).andExpect(jsonPath("$.awaitingEmail").value(false));
+		find(login, draft).andExpect(jsonPath("$.status").value("DRAFT"));
+		find(admin, "/api/admin/requests/", waiting).andExpect(status().isOk());
+	}
+
+	@Test
+	void limitsTheNumberOfConfirmationEmails() throws Exception {
+		String address = UUID.randomUUID() + "@client.example.org";
+		Login login = registerUnverified(address);
+		send(null, post("/api/verification-email")).andExpect(status().isUnauthorized());
+		send(login, post("/api/verification-email")).andExpect(status().isNoContent());
+		send(login, post("/api/verification-email")).andExpect(status().isNoContent());
+		send(login, post("/api/verification-email")).andExpect(status().isTooManyRequests());
+	}
+
+	@Test
+	void replacesAForgottenPasswordAndEndsEveryLogin() throws Exception {
+		for (int attempt = 0; attempt < 5; attempt++) {
+			attemptLogin(email, "mauvais");
+		}
+		forgotPassword(email.toUpperCase()).andExpect(status().isNoContent());
+		String token = receiveToken(email, "/nouveau-mot-de-passe#");
+		resetPassword(token, "court").andExpect(status().isBadRequest());
+		resetPassword(token, "un-nouveau-mot-de-passe").andExpect(status().isNoContent());
+		resetPassword(token, "encore-un-mot-de-passe").andExpect(status().isGone());
+
+		refresh(customer.refresh()).andExpect(status().isUnauthorized());
+		attemptLogin(email, PASSWORD).andExpect(status().isUnauthorized());
+		login(email, "un-nouveau-mot-de-passe");
+	}
+
+	@Test
+	void resettingThePasswordAlsoConfirmsTheEmail() throws Exception {
+		String address = UUID.randomUUID() + "@client.example.org";
+		String reference = createRequest(registerUnverified(address), true, null);
+		forgotPassword(address);
+		resetPassword(receiveToken(address, "/nouveau-mot-de-passe#"), "un-nouveau-mot-de-passe").andExpect(status().isNoContent());
+		find(login(address, "un-nouveau-mot-de-passe"), reference).andExpect(jsonPath("$.status").value("SUBMITTED"));
+	}
+
+	@Test
+	void anExpiredLinkChangesNothing() throws Exception {
+		forgotPassword(email);
+		String token = receiveToken(email, "/nouveau-mot-de-passe#");
+		database.sql("update email_link set expires_at = now(6) - interval 1 day where purpose = 'RESET_PASSWORD'").update();
+		resetPassword(token, "un-nouveau-mot-de-passe").andExpect(status().isGone());
+		login(email, PASSWORD);
+	}
+
+	@Test
+	void neverTellsWhetherAnAccountExists() throws Exception {
+		String unknown = UUID.randomUUID() + "@client.example.org";
+		forgotPassword(unknown).andExpect(status().isNoContent());
+		for (int attempt = 0; attempt < 5; attempt++) {
+			forgotPassword(email).andExpect(status().isNoContent());
+		}
+		assertThat(database.sql("select count(*) from email_link link join account on account.id = link.account_id where account.email = ? and purpose = 'RESET_PASSWORD'")
+			.param(email).query(Integer.class).single()).isEqualTo(3);
+	}
+
+	@Test
+	void anAdministratorNeedsALongerPassword() throws Exception {
+		forgotPassword("admin@test.example.org");
+		String token = receiveToken("admin@test.example.org", "/nouveau-mot-de-passe#");
+		resetPassword(token, "dix-caract").andExpect(status().isBadRequest());
+		login("admin@test.example.org", "un-mot-de-passe-long");
+	}
+
 	@Test
 	void refusesASecondAccountWithTheSameEmail() throws Exception {
 		attemptRegistration(email.toUpperCase(), PASSWORD).andExpect(status().isConflict());
@@ -287,8 +380,8 @@ class ApiTests {
 		mvc.perform(get("/api/notifications").cookie(customer.access())).andExpect(jsonPath("$[*].read", contains(true, false)));
 
 		ArgumentCaptor<MimeMessage> sent = ArgumentCaptor.forClass(MimeMessage.class);
-		verify(mail, timeout(5000).times(3)).send(sent.capture());
-		List<String> recipients = sent.getAllValues().stream().flatMap(ApiTests::recipients).toList();
+		verify(mail, timeout(5000).times(4)).send(sent.capture());
+		List<String> recipients = sent.getAllValues().stream().filter(message -> !isLinkMail(message)).flatMap(ApiTests::recipients).toList();
 		assertThat(recipients).containsExactlyInAnyOrder("camille@client.example.org", "camille@client.example.org", "admin@test.example.org");
 	}
 
@@ -311,6 +404,10 @@ class ApiTests {
 
 	/* ---------- Outils ---------- */
 
+	private static boolean isLinkMail(MimeMessage message) {
+		return text(message).contains("/confirmer-email#");
+	}
+
 	private static Stream<String> recipients(MimeMessage message) {
 		try {
 			return Stream.of(message.getAllRecipients()).map(Object::toString);
@@ -320,8 +417,55 @@ class ApiTests {
 	}
 
 	private Login register(String address) throws Exception {
+		Login login = registerUnverified(address);
+		use("verify-email", "{\"token\": \"%s\"}".formatted(receiveToken(address, "/confirmer-email#"))).andExpect(status().isNoContent());
+		return login;
+	}
+
+	private Login registerUnverified(String address) throws Exception {
 		attemptRegistration(address, PASSWORD).andExpect(status().isCreated());
 		return login(address, PASSWORD);
+	}
+
+	private ResultActions use(String endpoint, String body) throws Exception {
+		return send(null, json(post("/api/auth/" + endpoint), body));
+	}
+
+	private ResultActions forgotPassword(String address) throws Exception {
+		return use("forgot-password", "{\"email\": \"%s\"}".formatted(address));
+	}
+
+	private ResultActions resetPassword(String token, String password) throws Exception {
+		return use("reset-password", "{\"token\": \"%s\", \"password\": \"%s\"}".formatted(token, password));
+	}
+
+	/** Attend l'e-mail envoyé à cette adresse et lit le jeton de son lien. */
+	private String receiveToken(String address, String path) {
+		AtomicReference<String> token = new AtomicReference<>();
+		verify(mail, timeout(5000).atLeastOnce()).send(argThat((MimeMessage message) -> {
+			if (message == null || !recipients(message).toList().contains(address)) {
+				return false;
+			}
+			Matcher link = Pattern.compile(Pattern.quote(path) + "([\\w-]{43})").matcher(text(message));
+			if (!link.find()) {
+				return false;
+			}
+			token.set(link.group(1));
+			return true;
+		}));
+		return token.get();
+	}
+
+	private static String text(MimeMessage message) {
+		try {
+			Object content = message.getContent();
+			while (content instanceof MimeMultipart parts) {
+				content = parts.getBodyPart(0).getContent();
+			}
+			return content.toString();
+		} catch (jakarta.mail.MessagingException | IOException exception) {
+			throw new IllegalStateException(exception);
+		}
 	}
 
 	private ResultActions attemptRegistration(String address, String password) throws Exception {

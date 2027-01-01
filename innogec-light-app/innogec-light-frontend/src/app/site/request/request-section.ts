@@ -31,6 +31,21 @@ const LABELS = [...STEPS, 'Récapitulatif', 'Envoi'];
 const REVIEW = STEPS.length;
 const LAST = STEPS.length - 1;
 
+const DONE = {
+  submitted: {
+    title: 'Votre demande est envoyée',
+    text: 'Notre équipe l’examine, puis vous donne les instructions de paiement dans votre espace client.',
+  },
+  awaitingEmail: {
+    title: 'Confirmez votre adresse e-mail',
+    text: 'Votre demande est enregistrée. Ouvrez le lien que nous venons de vous envoyer par e-mail : elle part alors à notre équipe.',
+  },
+  draft: {
+    title: 'Votre brouillon est enregistré',
+    text: 'Retrouvez-le dans votre espace client pour le compléter et l’envoyer.',
+  },
+};
+
 /** Demande d'abonnement : quatre étapes, récapitulatif, puis envoi ou brouillon. */
 @Component({
   selector: 'section[appRequestSection]',
@@ -50,15 +65,9 @@ const LAST = STEPS.length - 1;
       @if (done(); as done) {
         <div class="request-success">
           <span class="confirm-mark" aria-hidden="true"><app-icon name="check" /></span>
-          <h2 tabindex="-1">{{ done.isSubmitted ? 'Votre demande est envoyée' : 'Votre brouillon est enregistré' }}</h2>
+          <h2 tabindex="-1">{{ done.title }}</h2>
           <p class="done-reference">Référence <strong id="done-reference">{{ done.reference }}</strong></p>
-          <p>
-            {{
-              done.isSubmitted
-                ? 'Notre équipe l’examine, puis vous donne les instructions de paiement dans votre espace client.'
-                : 'Retrouvez-le dans votre espace client pour le compléter et l’envoyer.'
-            }}
-          </p>
+          <p>{{ done.text }}</p>
           <div class="actions done-actions">
             <a class="button button--primary" [routerLink]="['/espace/demandes', done.reference]">Accéder à mon espace client</a>
             <button class="button button--outline" type="button" (click)="restart()">Faire une autre demande</button>
@@ -346,7 +355,7 @@ export class RequestSection {
   protected readonly furthest = signal(0);
   protected readonly direction = signal<'forward' | 'back'>('forward');
   protected readonly isReviewing = signal(false);
-  protected readonly done = signal<{ reference: string; isSubmitted: boolean } | null>(null);
+  protected readonly done = signal<{ reference: string; title: string; text: string } | null>(null);
   protected readonly position = computed(() => (this.done() ? LABELS.length - 1 : this.isReviewing() ? REVIEW : this.step()));
   protected readonly status = signal('');
   protected readonly notice = signal('');
@@ -465,9 +474,9 @@ export class RequestSection {
       if (!this.session.account() && !(await this.accountStep()?.connect())) return;
       if (!this.session.isCustomer()) return; // Un compte d'administration ne peut pas commander : la page l'explique.
       const order = { ...this.offer.volumes(), form: this.readForm(), consent: this.form.controls.consent.value, keepLogo: this.savedLogo() !== null, submit };
-      const { reference } = await this.api.saveOrder(this.draftReference, order, this.logoFile());
+      const { reference, awaitingEmail } = await this.api.saveOrder(this.draftReference, order, this.logoFile());
       this.reset();
-      this.done.set({ reference, isSubmitted: submit });
+      this.done.set({ reference, ...DONE[awaitingEmail ? 'awaitingEmail' : submit ? 'submitted' : 'draft'] });
       this.focus('.request-success h2', '.form-progress');
     } catch (error) {
       this.status.set(errorMessage(error));

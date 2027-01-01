@@ -9,6 +9,7 @@ import java.util.UUID;
 
 import com.innogec.light.account.AccountPrincipal;
 import com.innogec.light.account.AccountService;
+import com.innogec.light.account.EmailVerified;
 import com.innogec.light.account.Role;
 import com.innogec.light.config.BusinessException;
 import com.innogec.light.config.InnogecProperties;
@@ -18,6 +19,7 @@ import com.innogec.light.document.Upload;
 import com.innogec.light.mail.MailMessage;
 import com.innogec.light.notification.NotificationService;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Limit;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -94,16 +96,24 @@ public class RequestService {
 			request.addDocument(documents.store(request, Document.Type.LOGO, logo, at));
 		}
 		accounts.saveProfile(customer.accountId(), order.form().toProfile());
+		request.setSubmitOnVerification(false);
 		if (order.submit()) {
-			perform(request, Action.SUBMIT, customer, "", at);
+			submit(request, customer, at);
 		}
 		return request.toView(Role.CUSTOMER);
 	}
 
 	RequestViews.Detail submit(Actor customer, String reference, Instant at) {
 		SubscriptionRequest request = lock(customer, reference);
-		perform(request, Action.SUBMIT, customer, "", at);
+		submit(request, customer, at);
 		return request.toView(Role.CUSTOMER);
+	}
+
+	/** Dans la même transaction que la confirmation : les demandes en attente partent, ou rien ne change. */
+	@EventListener
+	void submitAwaiting(EmailVerified event) {
+		Actor customer = new Actor(Role.CUSTOMER, event.accountId());
+		requests.lockAwaitingEmail(event.accountId()).forEach(request -> submit(request, customer, Instant.now()));
 	}
 
 	void deleteDraft(Actor customer, String reference) {
@@ -170,6 +180,16 @@ public class RequestService {
 	}
 
 	/* ---------- Outils ---------- */
+
+	/** Notre équipe ne reçoit que des demandes dont l'adresse est confirmée. */
+	private void submit(SubscriptionRequest request, Actor customer, Instant at) {
+		if (request.getCustomer().isEmailVerified()) {
+			perform(request, Action.SUBMIT, customer, "", at);
+		} else {
+			request.requirePossible(Action.SUBMIT, customer.role());
+			request.setSubmitOnVerification(true);
+		}
+	}
 
 	private void perform(SubscriptionRequest request, Action action, Actor actor, String message, Instant at) {
 		request.perform(action, actor, message, at);

@@ -17,6 +17,7 @@ import { GoogleButton } from '../../shared/google-button';
     :host { display: block; margin-bottom: 22px; }
     h3 { margin-bottom: 4px; }
     .choice-line { margin-block: 10px 16px; }
+    .forgot { margin-top: 10px; }
     app-google-button { display: block; max-width: 360px; margin-top: 18px; }
   `,
   template: `
@@ -38,6 +39,9 @@ import { GoogleButton } from '../../shared/google-button';
         [control]="password"
       />
     </div>
+    @if (!isNew() && config().emails) {
+      <p class="forgot"><a href="/mot-de-passe-oublie" target="_blank">Mot de passe oublié ? (nouvel onglet)</a></p>
+    }
     @if (config().googleLogin) {
       <app-google-button [next]="next()" (leaving)="leaving.emit()" />
     }

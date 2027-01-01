@@ -35,6 +35,8 @@
 .content { grid-area: content; width: 100%; max-width: 1360px; padding: 24px clamp(16px, 3vw, 40px) 72px; }
 .demo-banner { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 24px; padding: 10px 16px; border-radius: var(--radius-control); background: var(--neutral-bg); color: var(--neutral-text); font-size: .9375rem; }
 .demo-banner .icon { margin-top: 2px; }
+.email-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 24px; padding: 14px 18px; border-radius: var(--radius-control); background: var(--warning-bg); color: var(--warning-text); }
+.email-banner p { flex: 1 1 300px; overflow-wrap: anywhere; }
 /* Élément hôte d’une page : ses blocs se placent directement dans .content. */
 .page { display: contents; }
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; margin-bottom: 24px; }

@@ -46,8 +46,8 @@ public class AccountService {
 
 	/**
 	 * Compte correspondant à une identité Google, créé au besoin.
-	 * Un compte client existant avec un mot de passe n'est pas relié : son e-mail n'a pas été vérifié, une autre
-	 * personne a pu l'inscrire pour attendre la venue de son propriétaire. Un compte d'administration vient
+	 * Un compte client existant n'est pas relié, même confirmé : une autre personne a pu le créer et en garder le
+	 * mot de passe. « Mot de passe oublié » permet au propriétaire de l'adresse de le reprendre. Un compte d'administration vient
 	 * de la configuration du serveur, il est donc relié si Google fait autorité sur l'adresse.
 	 */
 	public Account forGoogle(GoogleIdentity identity) {
@@ -58,6 +58,7 @@ public class AccountService {
 			Account account = accounts.findByEmail(Account.normalize(identity.email())).orElse(null);
 			if (account == null) {
 				account = accounts.save(new Account(Role.CUSTOMER, identity.email(), null, new Profile(identity.name(), "", identity.email(), "", "", "")));
+				account.markEmailVerified();
 			} else if (account.getRole() != Role.ADMIN || !identity.isEmailManagedByGoogle()) {
 				throw BusinessException.conflict("Un compte existe déjà avec cet e-mail. Connectez-vous avec votre mot de passe.");
 			}
@@ -71,9 +72,18 @@ public class AccountService {
 		return accounts.findById(id).orElseThrow(() -> BusinessException.notFound("Ce compte n’existe plus."));
 	}
 
+	/** Compte créé par l'application elle-même, dont l'adresse est connue. */
 	public Account create(Role role, String email, String password, Profile profile) {
+		return create(role, email, password, profile, true);
+	}
+
+	Account create(Role role, String email, String password, Profile profile, boolean isVerified) {
+		Account account = new Account(role, email, passwords.encode(password), profile);
+		if (isVerified) {
+			account.markEmailVerified();
+		}
 		try {
-			return accounts.saveAndFlush(new Account(role, email, passwords.encode(password), profile));
+			return accounts.saveAndFlush(account);
 		} catch (DataIntegrityViolationException exception) {
 			throw BusinessException.conflict("Un compte existe déjà avec cet e-mail. Connectez-vous pour continuer.");
 		}

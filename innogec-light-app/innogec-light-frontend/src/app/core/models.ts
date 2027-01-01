@@ -49,6 +49,8 @@ export interface Plan {
 export interface AppConfig {
   demo: boolean;
   googleLogin: boolean;
+  /** Faux sans serveur d'envoi : ni confirmation d'adresse, ni mot de passe oublié. */
+  emails: boolean;
   plans: Plan[];
   payment: { monthsBilled: number; bankDetails: { label: string; value: string | null }[] };
 }
@@ -65,6 +67,7 @@ export interface Profile {
 export interface Account {
   role: Role;
   email: string;
+  emailVerified: boolean;
   profile: Profile;
 }
 
@@ -151,6 +154,8 @@ export interface RequestComment {
 export interface SubscriptionRequest extends Volumes {
   reference: string;
   status: RequestStatus;
+  /** Brouillon qui partira à l'équipe dès que l'e-mail sera confirmé. */
+  awaitingEmail: boolean;
   paymentStatus: PaymentStatus;
   resumeStatus: RequestStatus | null;
   planId: string;

@@ -16,8 +16,8 @@ final class RequestViews {
 	private RequestViews() {
 	}
 
-	/** « internalComments » est absent des réponses faites au client. */
-	record Detail(String reference, RequestStatus status, PaymentStatus paymentStatus, RequestStatus resumeStatus, String planId, int trials, int users,
+	/** awaitingEmail : brouillon qui partira à la confirmation de l'e-mail. « internalComments » est absent des réponses faites au client. */
+	record Detail(String reference, RequestStatus status, boolean awaitingEmail, PaymentStatus paymentStatus, RequestStatus resumeStatus, String planId, int trials, int users,
 			RequestForm form, Instant createdAt, Instant submittedAt, Instant updatedAt, Payment payment, List<Event> timeline, List<Comment> comments,
 			@JsonInclude(JsonInclude.Include.NON_NULL) List<Comment> internalComments, List<Document.View> documents, List<Action> actions) {
 	}

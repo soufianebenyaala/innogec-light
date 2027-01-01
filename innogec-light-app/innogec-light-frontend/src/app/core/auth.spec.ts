@@ -29,7 +29,7 @@ describe('connexion', () => {
 
   async function loginAs(role: Role): Promise<void> {
     const loading = session.load();
-    server.expectOne('/api/auth/session').flush({ account: { role, email: 'a@b.fr', profile: {} }, canRefresh: true });
+    server.expectOne('/api/auth/session').flush({ account: { role, email: 'a@b.fr', emailVerified: false, profile: {} }, canRefresh: true });
     await loading;
   }
 
@@ -60,6 +60,34 @@ describe('connexion', () => {
     server.expectOne('/api/auth/refresh').flush(null, { status: 502, statusText: 'Bad Gateway' });
     await expect(answer).rejects.toBeTruthy();
     expect(session.account()).not.toBeNull();
+  });
+
+  it('reconnaît l’adresse confirmée sans fermer la connexion', async () => {
+    await loginAs('CUSTOMER');
+    const confirming = session.confirmEmail('jeton');
+    const request = server.expectOne('/api/auth/verify-email');
+    expect(request.request.body).toEqual({ token: 'jeton' });
+    request.flush(null);
+    await settle();
+    server.expectOne('/api/auth/session').flush({ account: { role: 'CUSTOMER', email: 'a@b.fr', emailVerified: true, profile: {} }, canRefresh: false });
+    await confirming;
+    expect(session.account()?.emailVerified).toBe(true);
+  });
+
+  it('garde le compte si sa relecture échoue', async () => {
+    await loginAs('CUSTOMER');
+    const updating = session.update();
+    server.expectOne('/api/auth/session').flush(null, { status: 502, statusText: 'Bad Gateway' });
+    await updating;
+    expect(session.account()).not.toBeNull();
+  });
+
+  it('oublie le compte après un changement de mot de passe', async () => {
+    await loginAs('CUSTOMER');
+    const resetting = session.resetPassword('jeton', 'un-nouveau-mot-de-passe');
+    server.expectOne('/api/auth/reset-password').flush(null);
+    await resetting;
+    expect(session.account()).toBeNull();
   });
 
   it('réserve chaque console à son rôle', async () => {

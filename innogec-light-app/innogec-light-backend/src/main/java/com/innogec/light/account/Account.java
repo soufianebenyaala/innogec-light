@@ -27,6 +27,9 @@ public class Account {
 
 	private String googleId;
 
+	/** null tant que la personne n'a pas prouvé que l'adresse est la sienne. */
+	private Instant emailVerifiedAt;
+
 	@Embedded
 	private Profile profile;
 
@@ -62,6 +65,18 @@ public class Account {
 
 	String getPasswordHash() {
 		return passwordHash;
+	}
+
+	void setPasswordHash(String passwordHash) {
+		this.passwordHash = passwordHash;
+	}
+
+	public boolean isEmailVerified() {
+		return emailVerifiedAt != null;
+	}
+
+	void markEmailVerified() {
+		emailVerifiedAt = Instant.now();
 	}
 
 	void setGoogleId(String googleId) {

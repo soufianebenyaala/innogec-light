@@ -1,12 +1,7 @@
 package com.innogec.light.account;
 
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.time.Instant;
-import java.util.Base64;
-import java.util.HexFormat;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -48,7 +43,6 @@ public class TokenService {
 	private final InnogecProperties.Login settings;
 	private final JwtEncoder encoder;
 	private final JwtDecoder decoder;
-	private final SecureRandom random = new SecureRandom();
 
 	TokenService(RefreshTokenRepository refreshTokens, InnogecProperties properties) {
 		this.refreshTokens = refreshTokens;
@@ -66,7 +60,7 @@ public class TokenService {
 	/** Vide si la connexion est terminée. Ne lève pas d'erreur, qui annulerait la suppression des jetons volés. */
 	Optional<Tokens> refresh(String refreshToken) {
 		Instant now = Instant.now();
-		RefreshToken token = refreshTokens.lockByHash(hash(refreshToken)).orElse(null);
+		RefreshToken token = refreshTokens.lockByHash(SecretToken.hash(refreshToken)).orElse(null);
 		if (token == null) {
 			return Optional.empty();
 		}
@@ -79,7 +73,7 @@ public class TokenService {
 	}
 
 	void close(String refreshToken) {
-		refreshTokens.lockByHash(hash(refreshToken)).ifPresent(token -> refreshTokens.deleteFamily(token.getFamily()));
+		refreshTokens.lockByHash(SecretToken.hash(refreshToken)).ifPresent(token -> refreshTokens.deleteFamily(token.getFamily()));
 	}
 
 	@Transactional(propagation = Propagation.SUPPORTS)
@@ -101,34 +95,19 @@ public class TokenService {
 			.expiresAt(now.plus(settings.accessTokenLifetime()))
 			.build();
 		String access = encoder.encode(JwtEncoderParameters.from(JwsHeader.with(MacAlgorithm.HS256).build(), claims)).getTokenValue();
-		String refresh = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes());
-		refreshTokens.save(new RefreshToken(hash(refresh), family, account, now.plus(settings.refreshTokenLifetime())));
+		String refresh = SecretToken.create();
+		refreshTokens.save(new RefreshToken(SecretToken.hash(refresh), family, account, now.plus(settings.refreshTokenLifetime())));
 		return new Tokens(access, refresh);
 	}
 
 	private byte[] signingKey() {
 		if (!StringUtils.hasText(settings.signingKey())) {
-			return randomBytes();
+			return SecretToken.randomBytes();
 		}
 		byte[] key = settings.signingKey().getBytes(StandardCharsets.UTF_8);
 		if (key.length < MIN_KEY_LENGTH) {
 			throw new IllegalStateException("INNOGEC_SIGNING_KEY doit contenir au moins 32 caractères.");
 		}
 		return key;
-	}
-
-	private byte[] randomBytes() {
-		byte[] bytes = new byte[MIN_KEY_LENGTH];
-		random.nextBytes(bytes);
-		return bytes;
-	}
-
-	/** Le jeton est long et aléatoire : une empreinte simple suffit, sans le sel nécessaire à un mot de passe. */
-	private static String hash(String token) {
-		try {
-			return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8)));
-		} catch (NoSuchAlgorithmException exception) {
-			throw new IllegalStateException(exception);
-		}
 	}
 }

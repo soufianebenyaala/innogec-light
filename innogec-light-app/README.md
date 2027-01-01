@@ -95,6 +95,10 @@ Sur GitHub, les workflows « Backend » et « Frontend » lancent ces tests sép
 - Jeton d'accès de 15 minutes et jeton de renouvellement de 14 jours, tous deux dans des cookies `HttpOnly` : aucun script de la page ne peut les lire.
 - Le jeton de renouvellement est remplacé à chaque usage. Si un ancien jeton réapparaît, toute la connexion est annulée. La base n'en garde qu'une empreinte.
 - Les écritures demandent en plus un jeton anti-CSRF.
+- À l'inscription, un e-mail demande de confirmer l'adresse (lien valable 3 jours). Une demande envoyée avant la confirmation attend, puis part seule à l'équipe.
+- « Mot de passe oublié » envoie un lien valable 1 heure, qui ne sert qu'une fois. Le nouveau mot de passe déconnecte tous les appareils.
+- Trois e-mails de ce type au plus par quart d'heure et par compte.
+- Sans serveur d'e-mails réglé (`INNOGEC_SMTP_HOST` vide, hors Docker Compose), la confirmation n'est pas demandée et « Mot de passe oublié » est masqué.
 - Cinq échecs en dix minutes bloquent les essais suivants pour cette adresse.
 
 ## Avant une mise en production
@@ -102,4 +106,5 @@ Sur GitHub, les workflows « Backend » et « Frontend » lancent ces tests sép
 - HTTPS, puis `INNOGEC_SITE_URL` en `https://` et `INNOGEC_SECURE_COOKIES=true`.
 - `INNOGEC_SIGNING_KEY` fixe, `INNOGEC_PROFILE` vide, mot de passe de base de données fort et sauvegardes.
 - À valider par Innosoft : prix, durée facturée, coordonnées bancaires, mentions légales, hébergement des données de santé.
-- Pas encore prévu : mot de passe oublié, vérification de l'e-mail à l'inscription, documents PDF.
+- Un vrai serveur d'e-mails : sans lui, les clients ne peuvent ni confirmer leur adresse ni retrouver leur mot de passe.
+- Pas encore prévu : documents PDF.

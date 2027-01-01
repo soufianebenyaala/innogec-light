@@ -41,6 +41,7 @@ class GoogleAccountTests {
 		Account account = service.forGoogle(identity(true, false));
 		assertThat(account.getRole()).isEqualTo(Role.CUSTOMER);
 		assertThat(account.getPasswordHash()).isNull();
+		assertThat(account.isEmailVerified()).isTrue();
 	}
 
 	@Test

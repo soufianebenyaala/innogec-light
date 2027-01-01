@@ -21,6 +21,10 @@ interface RefreshTokenRepository extends JpaRepository<RefreshToken, String> {
 	void deleteFamily(UUID family);
 
 	@Modifying
+	@Query("delete from RefreshToken where account.id = :accountId")
+	void deleteAllOf(UUID accountId);
+
+	@Modifying
 	@Query("delete from RefreshToken where account.id = :accountId and expiresAt < :now")
 	void deleteExpired(UUID accountId, Instant now);
 }

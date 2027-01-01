@@ -15,6 +15,21 @@ export const routes: Routes = [
     loadComponent: () => import('./console/login').then(({ Login }) => Login),
   },
   {
+    path: 'mot-de-passe-oublie',
+    title: 'Mot de passe oublié, Innogec Light',
+    loadComponent: () => import('./console/forgot-password').then(({ ForgotPassword }) => ForgotPassword),
+  },
+  {
+    path: 'nouveau-mot-de-passe',
+    title: 'Nouveau mot de passe, Innogec Light',
+    loadComponent: () => import('./console/new-password').then(({ NewPassword }) => NewPassword),
+  },
+  {
+    path: 'confirmer-email',
+    title: 'Confirmer votre adresse, Innogec Light',
+    loadComponent: () => import('./console/confirm-email').then(({ ConfirmEmail }) => ConfirmEmail),
+  },
+  {
     path: 'espace',
     canActivate: [roleGuard('CUSTOMER')],
     loadChildren: () => import('./console/customer/customer.routes').then(({ customerRoutes }) => customerRoutes),

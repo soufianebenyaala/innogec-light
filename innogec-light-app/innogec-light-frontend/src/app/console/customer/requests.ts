@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { ConfigStore } from '../../core/config.store';
 import { formatDate, formatDateTime } from '../../core/format';
 import { planName } from '../../core/plans';
-import { REQUEST_STATUSES } from '../../core/workflow';
+import { describeStatus } from '../../core/workflow';
 import { Badge } from '../../shared/badge';
 import { EmptyState } from '../../shared/empty-state';
 import { LoadState } from '../../shared/load-state';
@@ -45,7 +45,7 @@ import { CustomerStore } from './customer-area';
                 <td data-label="Date">{{ date(request.createdAt) }}</td>
                 <td data-label="Organisation">{{ request.form.organization }}</td>
                 <td data-label="Plan">{{ planName(plans(), request.planId) }}</td>
-                <td data-label="Statut"><app-badge [status]="statuses[request.status]" /></td>
+                <td data-label="Statut"><app-badge [status]="describe(request)" /></td>
                 <td data-label="Mise à jour">{{ dateTime(request.updatedAt) }}</td>
                 <td data-label="Action"><a class="text-link" [routerLink]="request.reference" [attr.aria-label]="'Voir le détail de ' + request.reference">Voir le détail</a></td>
               </tr>
@@ -64,7 +64,7 @@ export class CustomerRequests {
   protected readonly store = inject(CustomerStore);
   protected readonly plans = inject(ConfigStore).plans;
   protected readonly planName = planName;
-  protected readonly statuses = REQUEST_STATUSES;
+  protected readonly describe = describeStatus;
   protected readonly date = formatDate;
   protected readonly dateTime = formatDateTime;
 }

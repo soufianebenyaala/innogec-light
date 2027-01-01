@@ -58,6 +58,9 @@ public class SubscriptionRequest {
 
 	private Instant consentAt;
 
+	/** Le client a confirmé l'envoi avant son e-mail : la demande part à la confirmation. */
+	private boolean submitOnVerification;
+
 	private BigDecimal amount;
 
 	private String instructions = "";
@@ -115,7 +118,10 @@ public class SubscriptionRequest {
 			throw BusinessException.invalid("Un message est nécessaire pour cette action.");
 		}
 		switch (action) {
-			case SUBMIT -> submittedAt = at;
+			case SUBMIT -> {
+				submittedAt = at;
+				submitOnVerification = false;
+			}
 			case REQUEST_PAYMENT -> {
 				instructions = message;
 				paymentRequestedAt = at;
@@ -213,6 +219,10 @@ public class SubscriptionRequest {
 		return status;
 	}
 
+	void setSubmitOnVerification(boolean submitOnVerification) {
+		this.submitOnVerification = submitOnVerification;
+	}
+
 	void setAmount(BigDecimal amount) {
 		this.amount = amount;
 	}
@@ -223,7 +233,7 @@ public class SubscriptionRequest {
 
 	RequestViews.Detail toView(Role viewer) {
 		boolean isAdmin = viewer == Role.ADMIN;
-		return new RequestViews.Detail(reference, status, paymentStatus, resumeStatus, planId, trials, users, form, createdAt, submittedAt, updatedAt,
+		return new RequestViews.Detail(reference, status, submitOnVerification && !customer.isEmailVerified(), paymentStatus, resumeStatus, planId, trials, users, form, createdAt, submittedAt, updatedAt,
 				new RequestViews.Payment("PAY-" + reference, amount, instructions, paymentRequestedAt,
 						submissions.stream().map(PaymentSubmission::toView).toList()),
 				timeline.stream().map(TimelineEvent::toView).toList(),

@@ -29,7 +29,7 @@ class AdminInitializer implements ApplicationRunner {
 		if (!StringUtils.hasText(admin.email()) || accounts.existsByEmail(Account.normalize(admin.email()))) {
 			return;
 		}
-		if (admin.password() == null || admin.password().length() < 12) {
+		if (admin.password() == null || admin.password().length() < AccountEmailService.ADMIN_PASSWORD_LENGTH) {
 			throw new IllegalStateException("INNOGEC_ADMIN_PASSWORD doit contenir au moins 12 caractères.");
 		}
 		service.create(Role.ADMIN, admin.email(), admin.password(), new Profile("Administration", "Innogec Light", admin.email(), "", "", ""));

@@ -11,6 +11,7 @@ import { Dialog, Dialogs } from '../shared/dialog';
 import { Icon } from '../shared/icon';
 import { SkipLink } from '../shared/skip-link';
 import { Toasts } from '../shared/toasts';
+import { EmailBanner } from './email-banner';
 
 export interface MenuItem {
   label: string;
@@ -23,7 +24,7 @@ export interface MenuItem {
 /** Cadre commun des deux consoles : en-tête, menu latéral, déconnexion et fenêtre de confirmation. */
 @Component({
   selector: 'app-shell',
-  imports: [Dialog, Icon, RouterLink, RouterLinkActive, RouterOutlet, SkipLink],
+  imports: [Dialog, EmailBanner, Icon, RouterLink, RouterLinkActive, RouterOutlet, SkipLink],
   encapsulation: ViewEncapsulation.None,
   styleUrls: ['../../styles/console.css', '../../styles/motion.css', '../../styles/console-theme.css'],
   host: {
@@ -113,6 +114,9 @@ export interface MenuItem {
           <app-icon name="info" />
           <span>Environnement de démonstration : données fictives et mots de passe publics. N’y déposez aucun vrai document.</span>
         </p>
+      }
+      @if (isCustomer() && !account()?.emailVerified) {
+        <app-email-banner />
       }
       <router-outlet />
     </main>

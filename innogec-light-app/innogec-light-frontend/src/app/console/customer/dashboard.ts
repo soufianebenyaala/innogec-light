@@ -7,7 +7,7 @@ import { IconName } from '../../core/icons';
 import { SubscriptionRequest } from '../../core/models';
 import { planName } from '../../core/plans';
 import { SessionStore } from '../../core/session.store';
-import { REQUEST_STATUSES, describeStatus, isClosed, progressOf } from '../../core/workflow';
+import { describeStatus, isClosed, progressOf } from '../../core/workflow';
 import { Badge } from '../../shared/badge';
 import { EmptyState } from '../../shared/empty-state';
 import { Gauge } from '../../shared/gauge';
@@ -56,7 +56,7 @@ interface NextAction {
           @if (current(); as request) {
             <div class="current__head">
               <h2>Demande {{ request.reference }}</h2>
-              <app-badge [status]="statuses[request.status]" />
+              <app-badge [status]="describe(request)" />
               <app-gauge [ratio]="progress().ratio" [value]="progress().value" label="étapes franchies" />
             </div>
             <p class="current__text">{{ describe(request).text }}</p>
@@ -105,7 +105,6 @@ export class CustomerDashboard {
   private readonly session = inject(SessionStore);
   private readonly plans = inject(ConfigStore).plans;
 
-  protected readonly statuses = REQUEST_STATUSES;
   protected readonly describe = describeStatus;
   protected readonly profile = computed(() => this.session.account()?.profile);
   /** Demande mise en avant : la dernière qui avance encore, sinon la plus récente. */
@@ -133,7 +132,8 @@ export class CustomerDashboard {
     ];
   }
 
-  protected actionOf({ status, reference }: SubscriptionRequest): NextAction | null {
+  protected actionOf({ status, reference, awaitingEmail }: SubscriptionRequest): NextAction | null {
+    if (awaitingEmail) return { label: 'Voir la demande', path: `/espace/demandes/${reference}` };
     if (status === 'DRAFT') return { label: 'Compléter le brouillon', path: '/', queryParams: { brouillon: reference }, fragment: 'demande' };
     if (status === 'AWAITING_PAYMENT') return { label: 'Voir les instructions de paiement', path: '/espace/paiements', queryParams: { ref: reference } };
     if (status === 'INFO_REQUESTED') return { label: 'Répondre à la demande', path: `/espace/demandes/${reference}`, fragment: 'echanges' };

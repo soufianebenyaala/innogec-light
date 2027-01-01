@@ -72,6 +72,13 @@ const PAYMENT_REJECTED = {
   next: 'Corrigez le point signalé, puis envoyez un nouveau justificatif.',
 };
 
+/** Remplace le statut « Brouillon » quand la demande attend la confirmation de l'e-mail. */
+const AWAITING_EMAIL: RequestStatusLook = {
+  label: 'E-mail à confirmer', tone: 'warning', icon: 'alert',
+  text: 'Votre demande est prête. Elle part à notre équipe dès que votre adresse e-mail est confirmée.',
+  next: 'Ouvrez le lien de confirmation reçu par e-mail.',
+};
+
 export const PAYMENT_STATUSES: Record<PaymentStatus, StatusLook> = {
   NOT_REQUESTED: { label: 'Pas encore demandé', tone: 'neutral', icon: 'clock' },
   AWAITING_PAYMENT: { label: 'En attente de paiement', tone: 'warning', icon: 'card' },
@@ -169,8 +176,9 @@ const MILESTONES: { label: string; status: RequestStatus }[] = [
 
 export const isClosed = ({ status }: { status: RequestStatus }) => status === 'COMPLETED' || status === 'REJECTED';
 
-/** Statut affiché, en tenant compte d'un paiement refusé. */
+/** Statut affiché, en tenant compte d'un paiement refusé ou d'un e-mail à confirmer. */
 export function describeStatus(request: SubscriptionRequest): RequestStatusLook {
+  if (request.awaitingEmail) return AWAITING_EMAIL;
   const isPaymentRejected = request.status === 'AWAITING_PAYMENT' && request.paymentStatus === 'REJECTED';
   return { ...REQUEST_STATUSES[request.status], ...(isPaymentRejected ? PAYMENT_REJECTED : {}) };
 }

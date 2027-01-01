@@ -50,6 +50,31 @@ export class SessionStore {
     await this.load();
   }
 
+  async confirmEmail(token: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/auth/verify-email', { token }));
+    await this.update();
+  }
+
+  async resendConfirmation(): Promise<void> {
+    await firstValueFrom(this.http.post('/api/verification-email', null));
+  }
+
+  async forgotPassword(email: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/auth/forgot-password', { email }));
+  }
+
+  /** Termine toutes les connexions du compte, y compris celle de ce navigateur. */
+  async resetPassword(token: string, password: string): Promise<void> {
+    await firstValueFrom(this.http.post('/api/auth/reset-password', { token, password }));
+    this.current.set(null);
+  }
+
+  /** Relit le compte connecté. Un échec passager ne change rien. */
+  async update(): Promise<void> {
+    const session = await this.fetchSession().catch(() => null);
+    if (session?.account) this.current.set(session.account);
+  }
+
   /** Renouvelle les jetons. Les appels simultanés partagent la même demande. Renvoie false si la connexion est terminée. */
   refresh(): Promise<boolean> {
     this.refreshing ??= firstValueFrom(this.http.post('/api/auth/refresh', null))

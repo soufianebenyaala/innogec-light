@@ -7,7 +7,7 @@ import { errorMessage } from '../../core/auth';
 import { SectionName } from '../../core/describe';
 import { formatAmount, formatDate } from '../../core/format';
 import { SubscriptionRequest } from '../../core/models';
-import { PAYMENT_STATUSES, REQUEST_STATUSES, describeStatus } from '../../core/workflow';
+import { PAYMENT_STATUSES, describeStatus } from '../../core/workflow';
 import { Badge } from '../../shared/badge';
 import { Dialogs } from '../../shared/dialog';
 import { Dropzone } from '../../shared/dropzone';
@@ -39,19 +39,21 @@ import { CustomerStore } from './customer-area';
         </div>
       </div>
       <section class="panel status-card" aria-label="Statut actuel">
-        <app-badge [status]="statuses[request.status]" />
-        <p class="status-card__text">{{ status()?.text }}</p>
+        <app-badge [status]="describe(request)" />
+        <p class="status-card__text">{{ describe(request).text }}</p>
         @if (teamMessage(); as message) {
           <div class="callout callout--warning">
             <strong>Message de notre équipe</strong>
             <p>{{ message }}</p>
           </div>
         }
-        <p class="status-card__next"><strong>Et maintenant ? </strong>{{ status()?.next }}</p>
+        <p class="status-card__next"><strong>Et maintenant ? </strong>{{ describe(request).next }}</p>
         <div class="actions">
           @switch (request.status) {
             @case ('DRAFT') {
-              <button class="button button--primary" type="button" (click)="confirmSubmit()">Envoyer la demande</button>
+              @if (!request.awaitingEmail) {
+                <button class="button button--primary" type="button" (click)="confirmSubmit()">Envoyer la demande</button>
+              }
               <a class="button button--outline" routerLink="/" [queryParams]="{ brouillon: request.reference }" fragment="demande">Modifier</a>
               <button class="link-button" type="button" (click)="confirmDelete()">Supprimer le brouillon</button>
             }
@@ -113,14 +115,10 @@ export class CustomerRequestDetails {
 
   protected readonly resource = liveResource<SubscriptionRequest>(() => `/api/requests/${this.reference()}`);
   protected readonly request = computed(() => (this.resource.hasValue() ? this.resource.value() : null));
-  protected readonly statuses = REQUEST_STATUSES;
+  protected readonly describe = describeStatus;
   protected readonly paymentStatuses = PAYMENT_STATUSES;
   protected readonly date = formatDate;
   protected readonly sections: SectionName[] = ['subscription', 'organization', 'contact', 'configuration', 'message'];
-  protected readonly status = computed(() => {
-    const request = this.request();
-    return request && describeStatus(request);
-  });
   protected readonly isAnswer = computed(() => this.request()?.status === 'INFO_REQUESTED');
   /** Le motif ou la question de l'équipe reste visible tant que le client doit agir. */
   protected readonly teamMessage = computed(() => {
@@ -153,8 +151,8 @@ export class CustomerRequestDetails {
       text: 'Notre équipe pourra alors l’examiner. Vous ne pourrez plus la modifier.',
       confirmLabel: 'Envoyer',
       onConfirm: async () => {
-        await this.api.submit(this.reference());
-        this.reload('Votre demande est envoyée.');
+        const { awaitingEmail } = await this.api.submit(this.reference());
+        this.reload(awaitingEmail ? 'Confirmez votre e-mail pour que la demande parte.' : 'Votre demande est envoyée.');
       },
     });
   }

@@ -22,8 +22,8 @@ export class Api {
     return firstValueFrom(this.http.get<SubscriptionRequest>(`/api/requests/${reference}`));
   }
 
-  submit(reference: string) {
-    return this.post(`/api/requests/${reference}/submit`);
+  submit(reference: string): Promise<SubscriptionRequest> {
+    return firstValueFrom(this.http.post<SubscriptionRequest>(`/api/requests/${reference}/submit`, null));
   }
 
   deleteDraft(reference: string) {

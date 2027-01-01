@@ -20,6 +20,10 @@ interface RequestRepository extends JpaRepository<SubscriptionRequest, UUID> {
 	@Query("select request from SubscriptionRequest request where request.reference = :reference")
 	Optional<SubscriptionRequest> lockByReference(String reference);
 
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select request from SubscriptionRequest request where request.customer.id = :customerId and request.submitOnVerification = true order by request.createdAt")
+	List<SubscriptionRequest> lockAwaitingEmail(UUID customerId);
+
 	List<SubscriptionRequest> findByCustomerIdOrderByUpdatedAtDesc(UUID customerId);
 
 	List<SubscriptionRequest> findByStatusNotOrderByUpdatedAtDesc(RequestStatus status);

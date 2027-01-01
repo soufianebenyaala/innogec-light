@@ -24,7 +24,7 @@ import org.springframework.web.util.HtmlUtils;
  * Un échec est noté dans le journal et ne bloque jamais le parcours : la notification reste visible sur le site.
  */
 @Component
-class Mailer {
+public class Mailer {
 
 	private static final Logger log = LoggerFactory.getLogger(Mailer.class);
 
@@ -47,6 +47,11 @@ class Mailer {
 		if (!isConfigured) {
 			log.warn("Aucun e-mail ne sera envoyé : renseignez INNOGEC_SMTP_HOST et INNOGEC_MAIL_FROM.");
 		}
+	}
+
+	/** Sans serveur d'envoi, le site ne demande pas de confirmation et masque « Mot de passe oublié ». */
+	public boolean isConfigured() {
+		return isConfigured;
 	}
 
 	@EventListener(ApplicationReadyEvent.class)

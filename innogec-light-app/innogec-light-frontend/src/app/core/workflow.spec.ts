@@ -25,6 +25,11 @@ describe('suivi d’une demande', () => {
     expect(describeStatus(requestOf({ status: 'AWAITING_PAYMENT', paymentStatus: 'REJECTED' })).text).toContain('refusé');
   });
 
+  it('distingue un brouillon d’une demande qui attend la confirmation de l’e-mail', () => {
+    expect(describeStatus(requestOf({ status: 'DRAFT', awaitingEmail: false })).label).toBe('Brouillon');
+    expect(describeStatus(requestOf({ status: 'DRAFT', awaitingEmail: true })).label).toBe('E-mail à confirmer');
+  });
+
   it('réunit commentaires et messages des décisions dans l’ordre', () => {
     const messages = conversationOf(
       requestOf({ comments: [{ by: 'CUSTOMER', text: 'Bonjour', at: '2027-01-02T10:00:00Z' }], timeline: [event('SUBMITTED', 1), event('AWAITING_PAYMENT', 3, 'Merci')] }),
